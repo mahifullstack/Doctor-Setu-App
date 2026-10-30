@@ -1,0 +1,391 @@
+/* Emergency & Doorstep Lab CTA Section Styles */
+
+.sectionWrap {
+  padding: 3rem 0 5.5rem 0;
+  position: relative;
+}
+
+.ambientGlow {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 350px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 75%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bannerCard {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 22%, #0f766e 68%, #0e7490 100%);
+  border-radius: var(--radius-card-lg);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 3.5rem 3.5rem;
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  align-items: center;
+  gap: 3.5rem;
+  box-shadow: 0 24px 60px -15px rgba(6, 78, 59, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  overflow: hidden;
+}
+
+/* Background floating radial elements inside banner */
+.bannerCard::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bannerCard::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: 30%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Left Content Column */
+.leftContent {
+  position: relative;
+  z-index: 2;
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 1.4rem;
+}
+
+.livePulseDot {
+  width: 9px;
+  height: 9px;
+  background: #ef4444;
+  border-radius: 50%;
+  animation: pulseLiveDot 1.8s infinite;
+}
+
+.bannerTitle {
+  font-family: var(--font-display);
+  font-size: 2.45rem;
+  font-weight: 800;
+  line-height: 1.22;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.1rem;
+}
+
+.bannerSubtitle {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 2rem;
+  max-width: 580px;
+}
+
+/* Action Buttons Container */
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+/* Emergency Call Button with Animated Phone */
+.btnEmergency {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #ffffff;
+  color: #064e3b !important;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 800;
+  padding: 0.95rem 1.85rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: all var(--transition-normal);
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.btnEmergency:hover {
+  background: #f0fdf4;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
+}
+
+.phoneIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  animation: phoneRing 2.2s infinite ease-in-out;
+}
+
+.btnEmergency:hover .phoneIconWrap {
+  animation: phoneRing 0.9s infinite ease-in-out;
+}
+
+/* Browse Specialists Secondary Button */
+.btnSpecialists {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff !important;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.95rem 1.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-normal);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btnSpecialists:hover {
+  background: rgba(255, 255, 255, 0.26);
+  border-color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.arrowSlide {
+  transition: transform var(--transition-fast);
+}
+
+.btnSpecialists:hover .arrowSlide {
+  transform: translateX(4px);
+}
+
+/* Live Stats Strip */
+.statsStrip {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.statItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.greenDot {
+  width: 7px;
+  height: 7px;
+  background: #34d399;
+  border-radius: 50%;
+  animation: pulseGreenDot 2s infinite;
+}
+
+/* ---------------- RIGHT COLUMN: LAB & AMBULANCE CARD ---------------- */
+.rightCardWrap {
+  position: relative;
+  z-index: 2;
+  perspective: 1000px;
+}
+
+.labServiceCard {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-card);
+  padding: 2.2rem 2rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.labServiceCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* Animated Ambulance / Siren Top Bar */
+.cardTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.ambulanceFloat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 2.5rem;
+  animation: floatGentle 3s ease-in-out infinite;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+}
+
+.sirenLight {
+  width: 10px;
+  height: 10px;
+  background: #f87171;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ef4444;
+  animation: sirenFlash 1s infinite alternate;
+}
+
+.pickupBadge {
+  background: #fef08a;
+  color: #854d0e;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.cardTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+
+.cardDesc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 1.4rem;
+}
+
+.labFeaturesList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.6rem;
+}
+
+.labFeatureItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+}
+
+.labFeatureIcon {
+  font-size: 0.95rem;
+}
+
+.btnBookLab {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+  color: #064e3b;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 800;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+  transition: all var(--transition-normal);
+}
+
+.btnBookLab:hover {
+  background: linear-gradient(135deg, #6ee7b7 0%, #34d399 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.5);
+}
+
+/* ---------------- RESPONSIVENESS ---------------- */
+@media (max-width: 1024px) {
+  .bannerCard {
+    grid-template-columns: 1fr;
+    padding: 3rem 2.25rem;
+    gap: 2.5rem;
+  }
+
+  .bannerTitle {
+    font-size: 2.1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .sectionWrap {
+    padding: 2rem 0 4rem 0;
+  }
+
+  .bannerCard {
+    padding: 2.25rem 1.4rem;
+    border-radius: var(--radius-card);
+  }
+
+  .bannerTitle {
+    font-size: 1.7rem;
+  }
+
+  .bannerSubtitle {
+    font-size: 0.95rem;
+  }
+
+  .actionButtons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btnEmergency,
+  .btnSpecialists {
+    width: 100%;
+  }
+
+  .statsStrip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+

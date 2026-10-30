@@ -1,0 +1,444 @@
+.heroSection {
+  position: relative;
+  padding: 3.5rem 0 5.5rem 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 15% 20%, rgba(209, 250, 229, 0.5) 0%, rgba(251, 253, 252, 1) 75%);
+}
+
+/* Ambient glow accents in doctor light green */
+.ambientGlow1 {
+  position: absolute;
+  top: -100px;
+  right: -50px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ambientGlow2 {
+  position: absolute;
+  bottom: -50px;
+  left: -50px;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(13, 148, 136, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------------- LEFT HERO CONTENT ---------------- */
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 5;
+}
+
+.pillBadgeTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border-green);
+  padding: 0.38rem 1.1rem 0.38rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--primary-green-dark);
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.08);
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+
+.badgeAvatarThumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.badgePulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary-green);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulseGreenBadge 2s infinite;
+}
+
+@keyframes pulseGreenBadge {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Editorial Typography */
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.8vw, 4.6rem);
+  line-height: 1.05;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.035em;
+  margin-bottom: 1.35rem;
+}
+
+.heroTitleLine1 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.inlineMediaPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(64px, 6vw, 82px);
+  height: clamp(38px, 4vw, 50px);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.2);
+  vertical-align: middle;
+  transform: translateY(-2px);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.inlineMediaPill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroTitleLine2 {
+  display: block;
+}
+
+.heroTitleItalic {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--primary-green);
+  display: inline-block;
+  letter-spacing: -0.02em;
+}
+
+.heroSubtitle {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin-bottom: 2rem;
+  font-weight: 400;
+}
+
+.heroCtaGroup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.socialProofText {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.starRating {
+  color: var(--accent-amber);
+}
+
+/* ---------------- RIGHT HERO VISUAL COLLAGE ---------------- */
+.heroVisualWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 520px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Base Photo Card */
+.collageCard {
+  position: absolute;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 4px solid #ffffff;
+  background: #ffffff;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.collageCard:hover {
+  transform: scale(1.03) !important;
+  z-index: 25;
+  box-shadow: var(--shadow-float);
+}
+
+/* Card 1 - Top Left Doctor (Dr. Rohan) */
+.cardDocLeft {
+  top: 15px;
+  left: 10px;
+  width: 220px;
+  height: 290px;
+  transform: rotate(-3.5deg);
+  animation: floatSubtle1 6s ease-in-out infinite alternate;
+  z-index: 2;
+}
+
+.cardDocLeft img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Card 2 - Top Right Doctor (Dr. Anjali) */
+.cardDocRight {
+  top: 10px;
+  right: 10px;
+  width: 225px;
+  height: 300px;
+  transform: rotate(3deg);
+  animation: floatSubtle2 7s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+.cardDocRight img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Card 3 - Center Foreground Live Consultation */
+.cardLiveCenter {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) rotate(0deg);
+  width: 260px;
+  height: 345px;
+  z-index: 10;
+  box-shadow: 0 24px 50px -10px rgba(16, 185, 129, 0.2);
+  animation: floatCenter 5s ease-in-out infinite alternate;
+}
+
+.cardLiveCenter img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Live Pulse Badge inside center card */
+.liveBadgeTop {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  z-index: 5;
+}
+
+.liveIndicatorDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--live-red);
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  animation: pulseLive 1.5s infinite;
+}
+
+@keyframes pulseLive {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Bottom pill badges across cards */
+.cardBottomPill {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  width: 90%;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pillSlate {
+  background: rgba(15, 23, 42, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+.pillDoctorGreen {
+  background: rgba(16, 185, 129, 0.94);
+  backdrop-filter: blur(6px);
+}
+
+.pillTeal {
+  background: rgba(13, 148, 136, 0.94);
+  backdrop-filter: blur(6px);
+}
+
+/* Floating interactive feature chips */
+.floatingFeatureChip1 {
+  position: absolute;
+  bottom: 25px;
+  left: -15px;
+  background: #ffffff;
+  border: 1px solid var(--border-green);
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.14);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  z-index: 15;
+  animation: floatSubtle1 6.5s ease-in-out infinite alternate;
+}
+
+.floatingFeatureChip2 {
+  position: absolute;
+  top: 140px;
+  right: -20px;
+  background: #ffffff;
+  border: 1px solid var(--border-green);
+  border-radius: var(--radius-pill);
+  padding: 0.55rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.14);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+  z-index: 15;
+  animation: floatSubtle2 6s ease-in-out infinite alternate;
+}
+
+/* Animations */
+@keyframes floatSubtle1 {
+  0% { transform: rotate(-3.5deg) translateY(0); }
+  100% { transform: rotate(-3.5deg) translateY(-12px); }
+}
+
+@keyframes floatSubtle2 {
+  0% { transform: rotate(3deg) translateY(0); }
+  100% { transform: rotate(3deg) translateY(-10px); }
+}
+
+@keyframes floatCenter {
+  0% { transform: translateX(-50%) translateY(0); }
+  100% { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* ---------------- RESPONSIVE BREAKPOINTS ---------------- */
+@media (max-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 3.5rem;
+  }
+
+  .heroContent {
+    align-items: center;
+  }
+
+  .heroTitleLine1 {
+    justify-content: center;
+  }
+
+  .heroSubtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .heroCtaGroup {
+    justify-content: center;
+  }
+
+  .heroVisualWrapper {
+    max-width: 480px;
+    height: 480px;
+  }
+}
+
+@media (max-width: 640px) {
+  .heroSection {
+    padding: 2.5rem 0 4rem 0;
+  }
+
+  .heroTitle {
+    font-size: 2.6rem;
+  }
+
+  .heroVisualWrapper {
+    max-width: 320px;
+    height: 380px;
+  }
+
+  .cardDocLeft {
+    width: 150px;
+    height: 200px;
+    top: 5px;
+    left: 0;
+  }
+
+  .cardDocRight {
+    width: 155px;
+    height: 210px;
+    top: 5px;
+    right: 0;
+  }
+
+  .cardLiveCenter {
+    width: 190px;
+    height: 250px;
+    bottom: 10px;
+  }
+
+  .floatingFeatureChip1, .floatingFeatureChip2 {
+    display: none;
+  }
+}
