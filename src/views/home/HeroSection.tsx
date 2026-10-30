@@ -1,9 +1,10 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/models/language';
+import { HeroCursorSatellites } from './HeroCursorSatellites/HeroCursorSatellites';
 import styles from './HeroSection.module.css';
 
 interface HeroSectionProps {
@@ -14,8 +15,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBookingModal }) 
   const { language } = useLanguage();
   const t = translations[language].hero;
 
+  // Ref for interactive train trail cursor tracking inside Hero section
+  const heroSectionRef = useRef<HTMLElement>(null);
+  // Ref for visual collage to exclude cursor image animation over the doctor images
+  const visualWrapperRef = useRef<HTMLDivElement>(null);
+
   return (
-    <section className={styles.heroSection} id="home">
+    <section className={styles.heroSection} ref={heroSectionRef} id="home">
+      {/* Interactive Cursor Train Trail (excluded over doctor collage images) */}
+      <HeroCursorSatellites heroRef={heroSectionRef} excludeRef={visualWrapperRef} />
+
       <div className={styles.ambientGlow1}></div>
       <div className={styles.ambientGlow2}></div>
 
@@ -75,7 +84,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBookingModal }) 
               style={{ padding: '0.85rem 1.6rem' }}
             >
               <span>👨‍⚕️</span>
-              <span>{language === 'en' ? 'Find Specialists' : 'विशेषज्ञ खोजें'}</span>
+              <span>
+                {language === 'en'
+                  ? 'Find Specialists'
+                  : language === 'hi'
+                  ? 'विशेषज्ञ खोजें'
+                  : 'નિષ્ણાત તબીબો શોધો'}
+              </span>
             </a>
           </div>
 
@@ -87,7 +102,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBookingModal }) 
         </div>
 
         {/* Right Side: Multi-Card Collage Gallery from Reference */}
-        <div className={styles.heroVisualWrapper}>
+        <div className={styles.heroVisualWrapper} ref={visualWrapperRef}>
           {/* Card 1: Top Left Doctor (Dr. Rohan) */}
           <div className={`${styles.collageCard} ${styles.cardDocLeft}`}>
             <Image
@@ -143,7 +158,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBookingModal }) 
           {/* Floating Feature Chip 2: Verified specialists */}
           <div className={styles.floatingFeatureChip2}>
             <span style={{ fontSize: '1.1rem' }}>🛡️</span>
-            <span>{language === 'en' ? '100% Verified Doctors' : '100% सत्यापित डॉक्टर'}</span>
+            <span>
+              {language === 'en'
+                ? '100% Verified Doctors'
+                : language === 'hi'
+                ? '100% सत्यापित डॉक्टर'
+                : '100% પ્રમાણિત તબીબો'}
+            </span>
           </div>
         </div>
       </div>

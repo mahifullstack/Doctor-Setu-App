@@ -116,6 +116,13 @@ img {
   padding-right: 1.5rem;
 }
 
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
 /* ---------------- BUTTON UTILITIES ---------------- */
 .btn {
   display: inline-flex;
