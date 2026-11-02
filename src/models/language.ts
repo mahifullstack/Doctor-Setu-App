@@ -150,11 +150,11 @@ export const translations: Record<Language, Translations> = {
       step3Desc: 'Visit the clinic or connect via secure 1080p HD video consultation.',
     },
     emergency: {
-      badge: '24/7 EMERGENCY & TELEMEDICINE HELPLINE',
-      title: 'Need Urgent Medical Care or Doorstep Lab Tests?',
+      badge: '24/7 RAPID HEALTHCARE & DIAGNOSTIC HELPLINE',
+      title: 'Need Urgent Medical Consultation or Doorstep Lab Tests?',
       subtitle:
-        'Doctor Setu 24x7 emergency helpline and certified on-duty medical specialists are available right now. Zero wait time for emergency tele-triage.',
-      callBtn: 'Call Emergency Hotline',
+        'Doctor Setu 24x7 medical helpline connects you with certified on-duty medical specialists and verified 30-min doorstep pathology test pickup.',
+      callBtn: 'Call Doctor Helpline',
       callNumber: '(1800) 200-SETU',
       viewDoctorsBtn: 'Browse Specialists',
       labCardTitle: 'Doorstep Lab Sample Pickup',
@@ -162,7 +162,7 @@ export const translations: Record<Language, Translations> = {
       labCardBtn: 'Schedule Doorstep Lab Test',
       activeDoctorsTag: '42+ Doctors Online Now',
       pickupTimeTag: '30-Min Fast Home Pickup',
-      ambulanceAssistTag: 'Priority Ambulance Dispatch',
+      ambulanceAssistTag: '100% NABL Accredited Network',
     },
     bookingModal: {
       title: 'Book an Appointment',
@@ -246,11 +246,11 @@ export const translations: Record<Language, Translations> = {
       step3Desc: 'क्लिनिक पर जाएं या घर बैठे सुरक्षित वीडियो परामर्श और प्रिस्क्रिप्शन प्राप्त करें।',
     },
     emergency: {
-      badge: '24/7 इमरजेंसी व टेलीमेडिसिन हेल्पलाइन',
-      title: 'इमरजेंसी या तुरंत डॉक्टर व होम लैब टेस्ट की आवश्यकता है?',
+      badge: '24/7 त्वरित चिकित्सा व डायग्नोस्टिक हेल्पलाइन',
+      title: 'त्वरित डॉक्टर परामर्श या होम लैब टेस्ट की आवश्यकता है?',
       subtitle:
-        'Doctor Setu की 24x7 इमरजेंसी हेल्पलाइन और ऑन-ड्यूटी विशेषज्ञ डॉक्टर हमेशा तत्पर हैं। किसी भी समय बिना प्रतीक्षा किए परामर्श प्राप्त करें।',
-      callBtn: 'इमरजेंसी कॉल करें',
+        'Doctor Setu की 24x7 हेल्पलाइन और ऑन-ड्यूटी विशेषज्ञ डॉक्टर हमेशा तत्पर हैं। 30 मिनट में घर बैठे प्रमाणित लैब सैंपल कलेक्शन उपलब्ध।',
+      callBtn: 'हेल्पलाइन कॉल करें',
       callNumber: '(1800) 200-SETU',
       viewDoctorsBtn: 'विशेषज्ञ डॉक्टर देखें',
       labCardTitle: 'घर बैठे लैब सैंपल पिकअप',
@@ -258,7 +258,7 @@ export const translations: Record<Language, Translations> = {
       labCardBtn: 'होम लैब टेस्ट बुक करें',
       activeDoctorsTag: '42+ डॉक्टर अभी ऑनलाइन',
       pickupTimeTag: '30 मिनट में सैंपल पिकअप',
-      ambulanceAssistTag: 'प्राथमिकता एम्बुलेंस सहायता',
+      ambulanceAssistTag: '100% NABL प्रमाणित लैब नेटवर्क',
     },
     bookingModal: {
       title: 'अपॉइंटमेंट बुक करें',
@@ -342,11 +342,11 @@ export const translations: Record<Language, Translations> = {
       step3Desc: 'ક્લિનિક પર જાઓ અથવા ઘરે બેઠા સુરક્ષિત 1080p HD વીડિયો કોલથી સારવાર મેળવો.',
     },
     emergency: {
-      badge: '24/7 ઈમરજન્સી & ટેલીમેડિસિન સેવા',
-      title: 'તાત્કાલિક તબીબી સારવાર કે હોમ લેબ ટેસ્ટની જરૂર છે?',
+      badge: '24/7 તબીબી સારવાર & લેબ ટેસ્ટ હેલ્પલાઇન',
+      title: 'તાત્કાલિક ડૉક્ટર પરામર્શ કે હોમ લેબ ટેસ્ટની જરૂર છે?',
       subtitle:
-        'Doctor Setu ની 24x7 ઈમરજન્સી હેલ્પલાઇન અને ઓન-ડ્યુટી નિષ્ણાત તબીબો તત્કાલ ઉપલબ્ધ છે. કોઈપણ રાહ જોયા વિના તાત્કાલિક પરામર્શ મેળવો.',
-      callBtn: 'ઈમરજન્સી કૉલ કરો',
+        'Doctor Setu ની 24x7 હેલ્પલાઇન અને ઓન-ડ્યુટી નિષ્ણાત તબીબો તત્કાલ ઉપલબ્ધ છે. 30 મિનિટમાં ઘરે બેઠા સેમ્પલ કલેક્શન અને વિશ્વસનીય રિપોર્ટ મેળવો.',
+      callBtn: 'હેલ્પલાઇન કૉલ કરો',
       callNumber: '(1800) 200-SETU',
       viewDoctorsBtn: 'નિષ્ણાત તબીબો જુઓ',
       labCardTitle: 'ઘરે બેઠા લેબ સેમ્પલ કલેક્શન',
@@ -354,7 +354,7 @@ export const translations: Record<Language, Translations> = {
       labCardBtn: 'હોમ લેબ ટેસ્ટ બુક કરો',
       activeDoctorsTag: '42+ તબીબો અત્યારે ઓનલાઇન',
       pickupTimeTag: '30 મિનિટમાં સેમ્પલ પિકઅપ',
-      ambulanceAssistTag: 'પ્રાથમિકતા એમ્બ્યુલન્સ સહાય',
+      ambulanceAssistTag: '100% NABL પ્રમાણિત લેબ નેટવર્ક',
     },
     bookingModal: {
       title: 'એપોઇન્ટમેન્ટ બુક કરો',

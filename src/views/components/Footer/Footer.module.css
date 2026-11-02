@@ -24,13 +24,31 @@
 }
 
 .footerBrand .brandLogo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  font-weight: 800;
-  font-size: 1.5rem;
-  color: white;
   margin-bottom: 1rem;
+}
+
+.footerLogoBadge {
+  background: #ffffff;
+  padding: 8px 16px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition-fast);
+}
+
+.footerLogoBadge:hover {
+  transform: translateY(-2px);
+}
+
+.footerLogoImg {
+  height: 40px;
+  width: auto;
+  max-width: 165px;
+  object-fit: contain;
+  display: block;
 }
 
 .brandText span {

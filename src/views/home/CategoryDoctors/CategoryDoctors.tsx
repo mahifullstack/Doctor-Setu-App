@@ -18,39 +18,43 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
   onBookDoctor,
 }) => {
   const { language } = useLanguage();
-  const [activeDeptSlug, setActiveDeptSlug] = useState<string>(
-    specialities[0]?.slug || 'cardiology'
-  );
-  const [activeSymptom, setActiveSymptom] = useState<string>('All');
-  const [consultModes, setConsultModes] = useState<Record<string, 'video' | 'clinic'>>({});
 
-  // Active department object
-  const activeDept = useMemo(() => {
-    return specialities.find((s) => s.slug === activeDeptSlug) || specialities[0];
-  }, [specialities, activeDeptSlug]);
+  // 1. Department / Specialty dropdown selection
+  const [selectedDeptSlug, setSelectedDeptSlug] = useState<string>('all');
 
-  // Filter doctors for the active department and symptom
+  // 2. Doctor text search query
+  const [searchQuery, setSearchQuery] = useState<string>('');
+
+  // 3. "Explore More Doctors" toggle
+  const [showAllDoctors, setShowAllDoctors] = useState<boolean>(false);
+
+  // Filter Doctors based on selected department and search query
   const filteredDoctors = useMemo(() => {
     return allDoctors.filter((doc) => {
-      const matchDept = doc.specialtySlug === activeDeptSlug;
-      if (!matchDept) return false;
+      // Filter by department dropdown
+      if (selectedDeptSlug !== 'all' && doc.specialtySlug !== selectedDeptSlug) {
+        return false;
+      }
 
-      if (activeSymptom === 'All') return true;
-      return doc.symptoms.includes(activeSymptom);
+      // Filter by search text query
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        const matchName = doc.name.toLowerCase().includes(q);
+        const matchSpecialty = doc.specialty.toLowerCase().includes(q);
+        const matchHospital = doc.hospital.toLowerCase().includes(q);
+        const matchCity = doc.city.toLowerCase().includes(q);
+        const matchSymptoms = doc.symptoms.some((s) => s.toLowerCase().includes(q));
+        if (!matchName && !matchSpecialty && !matchHospital && !matchCity && !matchSymptoms) {
+          return false;
+        }
+      }
+
+      return true;
     });
-  }, [allDoctors, activeDeptSlug, activeSymptom]);
+  }, [allDoctors, selectedDeptSlug, searchQuery]);
 
-  const handleSelectDept = (slug: string) => {
-    setActiveDeptSlug(slug);
-    setActiveSymptom('All');
-  };
-
-  const handleToggleConsultMode = (doctorId: string, mode: 'video' | 'clinic') => {
-    setConsultModes((prev) => ({
-      ...prev,
-      [doctorId]: mode,
-    }));
-  };
+  // Display exactly 4 doctors (or all if expanded)
+  const displayedDoctors = showAllDoctors ? filteredDoctors : filteredDoctors.slice(0, 4);
 
   return (
     <section className={styles.departmentSection} id="doctor-booking">
@@ -60,143 +64,117 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
         {/* Section Header */}
         <div className={styles.sectionHeader}>
           <div className={styles.sectionBadge}>
-            <span>🩺</span>
+            <span>🛡️</span>
             <span>
               {language === 'en'
-                ? 'DEPARTMENT-WISE SPECIALIST CLINICS'
-                : 'विभाग अनुसार विशेषज्ञ डॉक्टर्स'}
+                ? 'VERIFIED SPECIALIST DOCTORS'
+                : language === 'hi'
+                ? 'सत्यापित विशेषज्ञ डॉक्टर्स'
+                : 'પ્રમાણિત નિષ્ણાત તબીબો'}
             </span>
           </div>
 
           <h2 className={styles.sectionTitle}>
             {language === 'en' ? (
               <>
-                Find Specialists by <span>Clinical Department</span>
+                Verified Doctors & <span>Specialists</span>
+              </>
+            ) : language === 'hi' ? (
+              <>
+                सत्यापित <span>विशेषज्ञ डॉक्टर्स</span>
               </>
             ) : (
               <>
-                रोग व विभाग अनुसार <span>सर्वश्रेष्ठ डॉक्टर चुनें</span>
+                પ્રમાણિત <span>નિષ્ણાત તબીબો</span>
               </>
             )}
           </h2>
 
           <p className={styles.sectionSubtitle}>
             {language === 'en'
-              ? 'Select your medical department to instantly explore verified specialists, live availability countdowns, and transparent fees.'
-              : 'अपने रोग के अनुसार विभाग चुनें और तुरंत सत्यापित विशेषज्ञ डॉक्टरों की उपलब्धता, फीस और अपॉइंटमेंट स्लॉट देखें।'}
+              ? 'Find top verified doctors for in-clinic visits with guaranteed zero waiting time & transparent consultation fees.'
+              : language === 'hi'
+              ? 'क्लिनिक विज़िट के लिए शीर्ष विशेषज्ञ डॉक्टरों से परामर्श करें। बिना किसी प्रतीक्षा के तुरंत स्लॉट बुक करें।'
+              : 'કોઈપણ લાઈન વગર ક્લિનિક મુલાકાત માટે વિશ્વસનીય નિષ્ણાત તબીબો સાથે એપોઇન્ટમેન્ટ બુક કરો.'}
           </p>
         </div>
 
-        {/* 1. Interactive Department Rail Selector */}
-        <div className={styles.departmentRailWrapper}>
-          <div className={styles.departmentRail}>
-            {specialities.map((dept) => {
-              const isActive = dept.slug === activeDeptSlug;
-              return (
+        {/* 1. Dedicated Doctor Search Bar */}
+        <div className={styles.doctorSearchWrapper}>
+          {/* Left Doctor Tag Badge */}
+          <div className={styles.doctorBadgePill}>
+            <span>👨‍⚕️</span>
+            <span>{language === 'en' ? 'Doctors' : language === 'hi' ? 'डॉक्टर्स' : 'ડૉક્ટર્સ'}</span>
+            <span className={styles.doctorCountBadge}>{allDoctors.length}+</span>
+          </div>
+
+          {/* Search Box with Department Dropdown */}
+          <div className={styles.searchBoxInner}>
+            <div className={styles.deptDropdownWrap}>
+              <select
+                className={styles.deptSelectDropdown}
+                value={selectedDeptSlug}
+                onChange={(e) => setSelectedDeptSlug(e.target.value)}
+                aria-label="Select Clinical Department"
+              >
+                <option value="all">
+                  {language === 'en'
+                    ? '🏥 All Departments'
+                    : language === 'hi'
+                    ? '🏥 सभी विभाग'
+                    : '🏥 બધા વિભાગો'}
+                </option>
+                {specialities.map((dept) => (
+                  <option key={dept.id} value={dept.slug}>
+                    {dept.icon} {language === 'en' ? dept.title : dept.titleHi} ({dept.onlineCount}{' '}
+                    {language === 'en' ? 'Online' : 'ઓનલાઇન'})
+                  </option>
+                ))}
+              </select>
+              <span className={styles.dropdownArrow}>▼</span>
+            </div>
+
+            {/* Search text input */}
+            <div className={styles.searchInputWrap}>
+              <span className={styles.searchIconLens}>🔍</span>
+              <input
+                type="text"
+                className={styles.searchInput}
+                placeholder={
+                  language === 'en'
+                    ? 'Search doctor by name, clinic, hospital, or symptoms (e.g. Chest pain, Fever)...'
+                    : language === 'hi'
+                    ? 'डॉक्टर, क्लिनिक, अस्पताल या बीमारी खोजें...'
+                    : 'ડૉક્ટર, ક્લિનિક, હોસ્પિટલ અથવા લક્ષણો શોધો...'
+                }
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
                 <button
-                  key={dept.id}
                   type="button"
-                  className={`${styles.deptTabButton} ${isActive ? styles.active : ''}`}
-                  onClick={() => handleSelectDept(dept.slug)}
+                  className={styles.clearSearchBtn}
+                  onClick={() => setSearchQuery('')}
+                  title="Clear search"
                 >
-                  <span className={styles.deptTabIcon}>{dept.icon}</span>
-                  <div className={styles.deptTabInfo}>
-                    <span className={styles.deptTabName}>
-                      {language === 'en' ? dept.title : dept.titleHi}
-                    </span>
-                    <span className={styles.deptTabBadge}>
-                      <span className={styles.liveDotSmall}></span>
-                      <span>
-                        {dept.onlineCount}{' '}
-                        {language === 'en' ? 'Online Now' : 'ऑनलाइन'}
-                      </span>
-                    </span>
-                  </div>
+                  ✕
                 </button>
-              );
-            })}
+              )}
+            </div>
+
+            <button type="button" className={styles.searchActionBtn}>
+              <span>{language === 'en' ? 'Search Doctors' : language === 'hi' ? 'खोजें' : 'શોધો'}</span>
+            </button>
           </div>
         </div>
 
-        {/* 2. Department Intelligence Hub */}
-        {activeDept && (
-          <div className={styles.deptIntelligenceBar}>
-            <div className={styles.deptHeaderContent}>
-              <h3>
-                <span>{activeDept.icon}</span>
-                <span>
-                  {language === 'en' ? activeDept.title : activeDept.titleHi} Department
-                </span>
-              </h3>
-              <p>{activeDept.description}</p>
-            </div>
-
-            <div className={styles.deptTelemetryTags}>
-              <div className={styles.telemetryChip}>
-                <span>👨‍⚕️</span>
-                <span>
-                  {activeDept.doctorsCount}+{' '}
-                  {language === 'en' ? 'Verified Specialists' : 'सत्यापित डॉक्टर्स'}
-                </span>
-              </div>
-
-              <div className={styles.telemetryChip}>
-                <span>⚡</span>
-                <span>
-                  {language === 'en' ? 'Avg. Wait: ' : 'औसत समय: '}
-                  {activeDept.avgWaitTime}
-                </span>
-              </div>
-
-              <div className={styles.telemetryChip}>
-                <span>🧪</span>
-                <span>{language === 'en' ? 'Home Lab Available' : 'होम लैब टेस्ट उपलब्ध'}</span>
-              </div>
-            </div>
-
-            {/* Symptoms Quick Filter Chips */}
-            <div className={styles.symptomsFilterGroup}>
-              <span className={styles.symptomsLabel}>
-                <span>🎯</span>
-                <span>{language === 'en' ? 'Common Conditions:' : 'सामान्य लक्षण:'}</span>
-              </span>
-
-              <button
-                type="button"
-                className={`${styles.symptomChip} ${activeSymptom === 'All' ? styles.active : ''}`}
-                onClick={() => setActiveSymptom('All')}
-              >
-                {language === 'en' ? 'All Doctors' : 'सभी डॉक्टर्स'}
-              </button>
-
-              {activeDept.symptoms.map((symptom, idx) => (
-                <button
-                  key={`symp-${idx}`}
-                  type="button"
-                  className={`${styles.symptomChip} ${
-                    activeSymptom === symptom ? styles.active : ''
-                  }`}
-                  onClick={() => setActiveSymptom(symptom)}
-                >
-                  {symptom}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* 3. Innovative Doctor Verification Pass Cards Deck */}
+        {/* 2. Exactly 4 Verified Doctor Cards (NO VIDEO CALL) */}
         <div className={styles.doctorsDeckGrid}>
-          {filteredDoctors.map((doctor) => {
-            const currentMode = consultModes[doctor.id] || 'video';
-            const fee =
-              currentMode === 'video'
-                ? doctor.videoConsult.fee
-                : doctor.clinicVisit.fee;
-            const nextSlot =
-              currentMode === 'video'
-                ? doctor.videoConsult.nextSlot
-                : doctor.clinicVisit.nextSlot;
+          {displayedDoctors.map((doctor) => {
+            const clinicFee = doctor.clinicVisit?.fee || doctor.consultationFee;
+            const nextSlot = doctor.clinicVisit?.nextSlot || doctor.nextSlotTime;
+            const clinicName = doctor.clinicVisit?.clinicName || doctor.hospital;
+            const clinicAddress = doctor.clinicVisit?.address || doctor.city;
 
             return (
               <div key={doctor.id} className={styles.doctorPassCard}>
@@ -205,7 +183,11 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                   <div className={styles.verifiedShield}>
                     <span>🛡️</span>
                     <span>
-                      {language === 'en' ? 'VERIFIED SPECIALIST' : 'सत्यापित विशेषज्ञ'}
+                      {language === 'en'
+                        ? 'VERIFIED SPECIALIST'
+                        : language === 'hi'
+                        ? 'सत्यापित डॉक्टर'
+                        : 'પ્રમાણિત ડૉક્ટર'}
                     </span>
                   </div>
                   <div className={styles.experienceBadge}>
@@ -213,15 +195,15 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                   </div>
                 </div>
 
-                {/* Profile Header */}
+                {/* Doctor Profile Header */}
                 <div className={styles.doctorProfileHeader}>
                   <div className={styles.doctorPhotoFrame}>
                     {doctor.image ? (
                       <Image
                         src={doctor.image}
                         alt={doctor.name}
-                        width={90}
-                        height={90}
+                        width={82}
+                        height={82}
                         style={{ objectFit: 'cover', width: '100%', height: '100%' }}
                       />
                     ) : (
@@ -232,7 +214,7 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontSize: '2.5rem',
+                          fontSize: '2.4rem',
                         }}
                       >
                         {doctor.avatarIcon}
@@ -253,67 +235,39 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                       <span className={styles.starIcon}>★</span>
                       <span>{doctor.rating}</span>
                       <span className={styles.reviewsCount}>
-                        ({doctor.reviewsCount}+ {language === 'en' ? 'reviews' : 'समीक्षा'})
+                        ({doctor.reviewsCount}+ {language === 'en' ? 'reviews' : 'સમીક્ષાઓ'})
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Card Body - Dual Consultation Mode Switcher */}
+                {/* Card Body - Dedicated In-Clinic Details (NO VIDEO CALL) */}
                 <div className={styles.cardBody}>
-                  <div className={styles.consultModeTabs}>
-                    <button
-                      type="button"
-                      className={`${styles.modeTabBtn} ${
-                        currentMode === 'video' ? styles.activeMode : ''
-                      }`}
-                      onClick={() => handleToggleConsultMode(doctor.id, 'video')}
-                    >
-                      <span className={styles.modeTabTitle}>
-                        <span>🎥</span>
-                        <span>{language === 'en' ? 'Video Call' : 'वीडियो कॉल'}</span>
-                      </span>
-                      <span className={styles.modeTabFee}>₹{doctor.videoConsult.fee}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      className={`${styles.modeTabBtn} ${
-                        currentMode === 'clinic' ? styles.activeMode : ''
-                      }`}
-                      onClick={() => handleToggleConsultMode(doctor.id, 'clinic')}
-                    >
-                      <span className={styles.modeTabTitle}>
-                        <span>🏥</span>
-                        <span>{language === 'en' ? 'In-Clinic' : 'क्लीनिक विज़िट'}</span>
-                      </span>
-                      <span className={styles.modeTabFee}>₹{doctor.clinicVisit.fee}</span>
-                    </button>
+                  <div className={styles.clinicLocationInfo}>
+                    <div className={styles.clinicNameLine}>
+                      <span>🏥</span>
+                      <span>{clinicName}</span>
+                    </div>
+                    <div className={styles.clinicAddressLine}>📍 {clinicAddress}</div>
                   </div>
 
-                  {/* Next Available Slot Countdown Indicator */}
+                  {/* Next Available Slot */}
                   <div className={styles.liveSlotAlert}>
                     <span className={styles.slotLabel}>
                       <span>⚡</span>{' '}
-                      {language === 'en' ? 'Next Slot Available:' : 'उपलब्ध स्लॉट:'}
+                      {language === 'en'
+                        ? 'Next Available Slot:'
+                        : language === 'hi'
+                        ? 'उपलब्ध स्लॉट:'
+                        : 'ઉપલબ્ધ સ્લોટ:'}
                     </span>
                     <span className={styles.slotTime}>{nextSlot}</span>
                   </div>
 
-                  {/* Symptoms handled tags */}
-                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                  {/* Symptoms Treated Tags */}
+                  <div className={styles.symptomsTagRow}>
                     {doctor.symptoms.slice(0, 3).map((sym, sIdx) => (
-                      <span
-                        key={sIdx}
-                        style={{
-                          fontSize: '0.72rem',
-                          background: '#f1f5f9',
-                          color: '#475569',
-                          padding: '0.2rem 0.55rem',
-                          borderRadius: '4px',
-                          fontWeight: 600,
-                        }}
-                      >
+                      <span key={sIdx} className={styles.symptomTag}>
                         #{sym}
                       </span>
                     ))}
@@ -324,15 +278,13 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                 <div className={styles.doctorCardFooter}>
                   <div className={styles.feePreviewBlock}>
                     <span className={styles.feePreviewLabel}>
-                      {currentMode === 'video'
-                        ? language === 'en'
-                          ? 'Video Fee'
-                          : 'वीडियो फीस'
-                        : language === 'en'
-                        ? 'Clinic Fee'
-                        : 'क्लीनिक फीस'}
+                      {language === 'en'
+                        ? 'Consultation Fee'
+                        : language === 'hi'
+                        ? 'परामर्श फीस'
+                        : 'કન્સલ્ટેશન ફી'}
                     </span>
-                    <span className={styles.feePreviewAmount}>₹{fee}</span>
+                    <span className={styles.feePreviewAmount}>₹{clinicFee}</span>
                   </div>
 
                   <button
@@ -340,13 +292,40 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                     className={styles.bookDoctorBtn}
                     onClick={() => onBookDoctor(doctor)}
                   >
-                    <span>{language === 'en' ? 'Book Slot' : 'स्लॉट बुक करें'}</span>
+                    <span>
+                      {language === 'en'
+                        ? 'Book Slot'
+                        : language === 'hi'
+                        ? 'स्लॉट बुक करें'
+                        : 'સ્લોટ બુક કરો'}
+                    </span>
                     <span>→</span>
                   </button>
                 </div>
               </div>
             );
           })}
+        </div>
+
+        {/* 3. Explore More Doctors Button */}
+        <div className={styles.exploreMoreWrap}>
+          <button
+            type="button"
+            className={styles.exploreMoreBtn}
+            onClick={() => setShowAllDoctors(!showAllDoctors)}
+          >
+            <span>
+              {showAllDoctors
+                ? language === 'en'
+                  ? 'Show Less Doctors ↑'
+                  : 'ઓછા ડૉક્ટર્સ જુઓ ↑'
+                : language === 'en'
+                ? `Explore More Doctors (${allDoctors.length}+ Specialists) →`
+                : language === 'hi'
+                ? `और अधिक डॉक्टर्स देखें (${allDoctors.length}+) →`
+                : `વધુ ડૉક્ટર્સ જુઓ (${allDoctors.length}+ નિષ્ણાતો) →`}
+            </span>
+          </button>
         </div>
       </div>
     </section>

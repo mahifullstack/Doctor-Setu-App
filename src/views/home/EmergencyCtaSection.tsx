@@ -64,19 +64,19 @@ export const EmergencyCtaSection: React.FC<EmergencyCtaSectionProps> = ({
                 <span>{t.pickupTimeTag}</span>
               </div>
               <div className={styles.statItem}>
-                <span>🚑</span>
+                <span>🛡️</span>
                 <span>{t.ambulanceAssistTag}</span>
               </div>
             </div>
           </div>
 
-          {/* Right Side: Doorstep Lab Sample Pickup & Ambulance Assist Card */}
+          {/* Right Side: Doorstep Lab Sample Pickup Card */}
           <div className={styles.rightCardWrap}>
             <div className={styles.labServiceCard}>
               <div className={styles.cardTopRow}>
-                <div className={styles.ambulanceFloat}>
-                  <span>🚑</span>
-                  <span className={styles.sirenLight} title="Active Siren Beacon" />
+                <div className={styles.labBadgeIcon}>
+                  <span>🧪</span>
+                  <span className={styles.labCertDot} title="NABL Certified Lab Network" />
                 </div>
                 <span className={styles.pickupBadge}>⏱ 30 Mins Guaranteed</span>
               </div>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/models/language';
 import styles from './Footer.module.css';
@@ -15,10 +16,15 @@ export const Footer: React.FC = () => {
       <div className="container">
         <div className={styles.footerGrid}>
           <div className={styles.footerBrand}>
-            <Link href="/" className={styles.brandLogo}>
-              <div className={styles.logoIcon}>🩺</div>
-              <div className={styles.brandText}>
-                Doctor<span>Setu</span>
+            <Link href="/" className={styles.brandLogo} aria-label="Doctor Setu Home">
+              <div className={styles.footerLogoBadge}>
+                <Image
+                  src="/logo.png"
+                  alt="DoctorSetu Logo"
+                  width={150}
+                  height={42}
+                  className={styles.footerLogoImg}
+                />
               </div>
             </Link>
             <p className={styles.footerDesc}>{t.desc}</p>

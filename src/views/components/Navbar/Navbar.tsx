@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/models/language';
 import styles from './Navbar.module.css';
@@ -30,10 +31,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
       <header className={`${styles.pillNav} ${scrolled ? styles.scrolled : ''}`}>
         {/* Brand Logo */}
         <Link href="/" className={styles.brandLogo} aria-label="Doctor Setu Home">
-          <div className={styles.logoIconCircle}>🩺</div>
-          <div className={styles.brandName}>
-            Doctor<span>Setu</span>
-          </div>
+          <Image
+            src="/logo.png"
+            alt="DoctorSetu - Book • Consult • Care"
+            width={160}
+            height={44}
+            priority
+            className={styles.brandLogoImg}
+          />
         </Link>
 
         {/* Center Nav Links */}

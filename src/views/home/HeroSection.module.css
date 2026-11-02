@@ -82,9 +82,20 @@
 }
 
 @keyframes pulseGreenBadge {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
 }
 
 /* Editorial Typography */
@@ -290,9 +301,20 @@
 }
 
 @keyframes pulseLive {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
 }
 
 /* Bottom pill badges across cards */
@@ -371,18 +393,33 @@
 
 /* Animations */
 @keyframes floatSubtle1 {
-  0% { transform: rotate(-3.5deg) translateY(0); }
-  100% { transform: rotate(-3.5deg) translateY(-12px); }
+  0% {
+    transform: rotate(-3.5deg) translateY(0);
+  }
+
+  100% {
+    transform: rotate(-3.5deg) translateY(-12px);
+  }
 }
 
 @keyframes floatSubtle2 {
-  0% { transform: rotate(3deg) translateY(0); }
-  100% { transform: rotate(3deg) translateY(-10px); }
+  0% {
+    transform: rotate(3deg) translateY(0);
+  }
+
+  100% {
+    transform: rotate(3deg) translateY(-10px);
+  }
 }
 
 @keyframes floatCenter {
-  0% { transform: translateX(-50%) translateY(0); }
-  100% { transform: translateX(-50%) translateY(-8px); }
+  0% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  100% {
+    transform: translateX(-50%) translateY(-8px);
+  }
 }
 
 /* ---------------- RESPONSIVE BREAKPOINTS ---------------- */
@@ -536,7 +573,8 @@
     border-radius: 22px;
   }
 
-  .floatingFeatureChip1, .floatingFeatureChip2 {
+  .floatingFeatureChip1,
+  .floatingFeatureChip2 {
     display: none;
   }
 }

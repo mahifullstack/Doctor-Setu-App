@@ -1,4 +1,107 @@
-import { Doctor, Speciality } from '@/models';
+import { Doctor, Speciality, Lab } from '@/models';
+
+export const mockLabs: Lab[] = [
+  {
+    id: 'lab-1',
+    name: 'Dr. Lal PathLabs',
+    tagline: 'India’s Leading NABL & CAP Accredited Diagnostic Network',
+    taglineHi: 'भारत का अग्रणी NABL व CAP मान्यता प्राप्त डायग्नोस्टिक नेटवर्क',
+    taglineGu: 'ભારતનું અગ્રણી NABL અને CAP માન્યતા પ્રાપ્ત ડાયગ્નોસ્ટિક નેટવર્ક',
+    accreditation: 'NABL & CAP Certified',
+    rating: 4.9,
+    reviewsCount: 2450,
+    experienceYears: 70,
+    homePickupTime: '30 Mins Guaranteed',
+    homePickupFee: 'FREE Home Sample Collection',
+    reportDelivery: '6-12 Hrs on WhatsApp',
+    startingPrice: 299,
+    popularTests: [
+      { name: 'Complete Blood Count (CBC)', price: 299, originalPrice: 450 },
+      { name: 'Lipid Profile (Cholesterol)', price: 499, originalPrice: 750 },
+      { name: 'Full Body Health Package (65+ Tests)', price: 999, originalPrice: 1999 },
+    ],
+    badge: 'VERIFIED NABL LAB',
+    discountBadge: '40% OFF',
+    avatarIcon: '🧪',
+    city: 'Ahmedabad & Pan-India',
+    timing: 'Opens 24/7 (Home Collection from 6 AM)',
+  },
+  {
+    id: 'lab-2',
+    name: 'Thyrocare Technologies',
+    tagline: 'Automated Centralized Pathology & Preventive Health',
+    taglineHi: 'पूर्ण स्वचालित पैथोलॉजी एवं प्रिवेंटिव हेल्थकेयर',
+    taglineGu: 'સંપૂર્ણ ઓટોમેટેડ પેથોલોજી અને પ્રિવેન્ટિવ હેલ્થકેર',
+    accreditation: 'ISO 9001 & NABL Certified',
+    rating: 4.8,
+    reviewsCount: 1920,
+    experienceYears: 28,
+    homePickupTime: '30-45 Mins Fast Slot',
+    homePickupFee: 'FREE Sample Pickup',
+    reportDelivery: 'Same Day on App & WhatsApp',
+    startingPrice: 349,
+    popularTests: [
+      { name: 'Aarogyam Full Body Profile', price: 899, originalPrice: 1799 },
+      { name: 'Thyroid Profile (T3, T4, TSH)', price: 349, originalPrice: 550 },
+      { name: 'Vitamin D & B12 Combo', price: 599, originalPrice: 1200 },
+    ],
+    badge: 'VERIFIED NABL LAB',
+    discountBadge: '50% OFF',
+    avatarIcon: '🧬',
+    city: 'Ahmedabad',
+    timing: '6:30 AM - 10:00 PM',
+  },
+  {
+    id: 'lab-3',
+    name: 'Metropolis Healthcare',
+    tagline: 'Precision Diagnostics, Advanced Pathology & Genetics',
+    taglineHi: 'सटीक डायग्नोस्टिक्स एवं एडवांस्ड पैथोलॉजी',
+    taglineGu: 'ચોક્કસ ડાયગ્નોસ્ટિક્સ અને અદ્યતન પેથોલોજી લેબ',
+    accreditation: 'CAP & NABL Accredited',
+    rating: 4.9,
+    reviewsCount: 1680,
+    experienceYears: 40,
+    homePickupTime: '30 Mins Guaranteed',
+    homePickupFee: 'FREE Home Sample Pickup',
+    reportDelivery: 'Under 12 Hrs Digital Report',
+    startingPrice: 399,
+    popularTests: [
+      { name: 'HbA1c & Blood Sugar Fasting', price: 399, originalPrice: 650 },
+      { name: 'Liver Function Test (LFT)', price: 499, originalPrice: 800 },
+      { name: 'Kidney Function Test (KFT)', price: 499, originalPrice: 800 },
+    ],
+    badge: 'VERIFIED NABL LAB',
+    discountBadge: '35% OFF',
+    avatarIcon: '🔬',
+    city: 'Ahmedabad',
+    timing: '7:00 AM - 9:30 PM',
+  },
+  {
+    id: 'lab-4',
+    name: 'Apollo Diagnostics',
+    tagline: 'Hospital-Grade Accuracy & Trusted Phlebotomists',
+    taglineHi: 'अपोलो हॉस्पिटल की विश्वसनीयता एवं शुद्ध रिपोर्ट',
+    taglineGu: 'હોસ્પિટલ-ગ્રેડ વિશ્વસનીયતા અને ચોક્કસ ટેસ્ટ રિપોર્ટ',
+    accreditation: 'NABL Certified Super-Specialty Lab',
+    rating: 4.9,
+    reviewsCount: 2850,
+    experienceYears: 35,
+    homePickupTime: '30 Mins Rapid Dispatch',
+    homePickupFee: 'FREE Home Collection',
+    reportDelivery: 'Instant WhatsApp & Doctor Review',
+    startingPrice: 449,
+    popularTests: [
+      { name: 'Apollo Comprehensive Health Check', price: 1299, originalPrice: 2499 },
+      { name: 'Cardiac Risk Marker Panel', price: 799, originalPrice: 1400 },
+      { name: 'Dengue & Malaria Serology', price: 549, originalPrice: 900 },
+    ],
+    badge: 'VERIFIED NABL LAB',
+    discountBadge: '45% OFF',
+    avatarIcon: '🏥',
+    city: 'Ahmedabad',
+    timing: 'Opens 24/7',
+  },
+];
 
 export const mockSpecialities: Speciality[] = [
   {
@@ -370,5 +473,9 @@ export class DoctorController {
 
   static getTopDoctors(): Doctor[] {
     return mockDoctors;
+  }
+
+  static getVerifiedLabs(): Lab[] {
+    return mockLabs;
   }
 }

@@ -9,6 +9,13 @@ export default function HomePage() {
   // Controller calls (can later be server-side database / API queries)
   const specialities = DoctorController.getSpecialities();
   const initialDoctors = DoctorController.getTopDoctors();
+  const verifiedLabs = DoctorController.getVerifiedLabs();
 
-  return <HomeView initialDoctors={initialDoctors} specialities={specialities} />;
+  return (
+    <HomeView
+      initialDoctors={initialDoctors}
+      specialities={specialities}
+      verifiedLabs={verifiedLabs}
+    />
+  );
 }
