@@ -247,21 +247,30 @@ export const HealthAnalyticsSection: React.FC = () => {
         {/* 1. KPI Telemetry Stat Cards */}
         <div className={styles.kpiStatsRow}>
           {/* Card 1: Consultations */}
-          <div className={styles.kpiCard}>
-            <div className={styles.kpiIconWrap} aria-hidden="true">
-              🩺
+          <div className={`${styles.kpiCard} ${styles.kpiCardGreen}`}>
+            <div className={styles.kpiMainRow}>
+              <div className={`${styles.kpiIconWrap} ${styles.kpiIconGreen}`} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </div>
+              <div className={styles.kpiInfo}>
+                <span className={styles.kpiValue}>{kpiData.consults}</span>
+                <span className={styles.kpiLabel}>
+                  {language === 'en'
+                    ? 'Consultations Completed'
+                    : language === 'hi'
+                    ? 'परामर्श पूर्ण हुए'
+                    : 'સફળ કન્સલ્ટેશન પૂર્ણ'}
+                </span>
+              </div>
             </div>
-            <div className={styles.kpiInfo}>
-              <span className={styles.kpiValue}>{kpiData.consults}</span>
-              <span className={styles.kpiLabel}>
-                {language === 'en'
-                  ? 'Consultations Completed'
-                  : language === 'hi'
-                  ? 'परामर्श पूर्ण हुए'
-                  : 'સફળ કન્સલ્ટેશન પૂર્ણ'}
-              </span>
-              <span className={styles.kpiGrowthTag}>
-                <span>▲</span>
+            <div className={styles.kpiFooter}>
+              <span className={`${styles.kpiGrowthTag} ${styles.kpiTagGreen}`}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                  <polyline points="17 6 23 6 23 12" />
+                </svg>
                 <span>
                   {language === 'en'
                     ? kpiData.growth
@@ -274,26 +283,36 @@ export const HealthAnalyticsSection: React.FC = () => {
           </div>
 
           {/* Card 2: Doctors on duty */}
-          <div className={styles.kpiCard}>
-            <div className={styles.kpiIconWrap} aria-hidden="true">
-              👨‍⚕️
+          <div className={`${styles.kpiCard} ${styles.kpiCardTeal}`}>
+            <div className={styles.kpiMainRow}>
+              <div className={`${styles.kpiIconWrap} ${styles.kpiIconTeal}`} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <polyline points="16 11 18 13 22 9" />
+                </svg>
+              </div>
+              <div className={styles.kpiInfo}>
+                <span className={styles.kpiValue}>{kpiData.specialists}</span>
+                <span className={styles.kpiLabel}>
+                  {language === 'en'
+                    ? 'On-Duty Verified Doctors'
+                    : language === 'hi'
+                    ? 'ड्यूटी पर सत्यापित डॉक्टर्स'
+                    : 'ઓન-ડ્યુટી પ્રમાણિત ડૉક્ટર્સ'}
+                </span>
+              </div>
             </div>
-            <div className={styles.kpiInfo}>
-              <span className={styles.kpiValue}>{kpiData.specialists}</span>
-              <span className={styles.kpiLabel}>
-                {language === 'en'
-                  ? 'On-Duty Verified Doctors'
-                  : language === 'hi'
-                  ? 'ड्यूटी पर सत्यापित डॉक्टर्स'
-                  : 'ઓન-ડ્યુટી પ્રમાણિત ડૉક્ટર્સ'}
-              </span>
-              <span className={styles.kpiGrowthTag} style={{ color: '#0284c7' }}>
-                <span>●</span>
+            <div className={styles.kpiFooter}>
+              <span className={`${styles.kpiGrowthTag} ${styles.kpiTagTeal}`}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
                 <span>
                   {language === 'en'
-                    ? '100% Medical Council Verified'
+                    ? '100% Council Verified'
                     : language === 'hi'
-                    ? '100% सत्यापित क्रेडेंशियल्स'
+                    ? '100% सत्यापित'
                     : '100% માન્યતા પ્રાપ્ત'}
                 </span>
               </span>
@@ -301,21 +320,30 @@ export const HealthAnalyticsSection: React.FC = () => {
           </div>
 
           {/* Card 3: Doorstep lab pickup */}
-          <div className={styles.kpiCard}>
-            <div className={styles.kpiIconWrap} aria-hidden="true">
-              ⚡
+          <div className={`${styles.kpiCard} ${styles.kpiCardEmerald}`}>
+            <div className={styles.kpiMainRow}>
+              <div className={`${styles.kpiIconWrap} ${styles.kpiIconEmerald}`} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div className={styles.kpiInfo}>
+                <span className={styles.kpiValue}>{kpiData.pickupSpeed}</span>
+                <span className={styles.kpiLabel}>
+                  {language === 'en'
+                    ? 'Avg Doorstep Sample Pickup'
+                    : language === 'hi'
+                    ? 'घर बैठे लैब सैंपल पिकअप'
+                    : 'ઘરબેઠા લેબ સેમ્પલ કલેક્શન'}
+                </span>
+              </div>
             </div>
-            <div className={styles.kpiInfo}>
-              <span className={styles.kpiValue}>{kpiData.pickupSpeed}</span>
-              <span className={styles.kpiLabel}>
-                {language === 'en'
-                  ? 'Avg Doorstep Sample Pickup'
-                  : language === 'hi'
-                  ? 'घर बैठे लैब सैंपल पिकअप'
-                  : 'ઘરબેઠા લેબ સેમ્પલ કલેક્શન'}
-              </span>
-              <span className={styles.kpiGrowthTag} style={{ color: '#059669' }}>
-                <span>⚡</span>
+            <div className={styles.kpiFooter}>
+              <span className={`${styles.kpiGrowthTag} ${styles.kpiTagEmerald}`}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
                 <span>
                   {language === 'en'
                     ? 'Under 30 Mins Guaranteed'
@@ -328,21 +356,26 @@ export const HealthAnalyticsSection: React.FC = () => {
           </div>
 
           {/* Card 4: Patient satisfaction */}
-          <div className={styles.kpiCard}>
-            <div className={styles.kpiIconWrap} aria-hidden="true">
-              ⭐
+          <div className={`${styles.kpiCard} ${styles.kpiCardAmber}`}>
+            <div className={styles.kpiMainRow}>
+              <div className={`${styles.kpiIconWrap} ${styles.kpiIconAmber}`} aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </div>
+              <div className={styles.kpiInfo}>
+                <span className={styles.kpiValue}>{kpiData.satisfaction}</span>
+                <span className={styles.kpiLabel}>
+                  {language === 'en'
+                    ? 'Patient Satisfaction Rating'
+                    : language === 'hi'
+                    ? 'रोगी संतुष्टि दर'
+                    : 'દર્દી સંતોષ દર (રેટિંગ)'}
+                </span>
+              </div>
             </div>
-            <div className={styles.kpiInfo}>
-              <span className={styles.kpiValue}>{kpiData.satisfaction}</span>
-              <span className={styles.kpiLabel}>
-                {language === 'en'
-                  ? 'Patient Satisfaction Rating'
-                  : language === 'hi'
-                  ? 'रोगी संतुष्टि दर'
-                  : 'દર્દી સંતોષ દર (રેટિંગ)'}
-              </span>
-              <span className={styles.kpiGrowthTag} style={{ color: '#d97706' }}>
-                <span>★</span>
+            <div className={styles.kpiFooter}>
+              <span className={`${styles.kpiGrowthTag} ${styles.kpiTagAmber}`}>
                 <span>
                   {language === 'en'
                     ? '4.9/5 from 18,500+ reviews'
@@ -371,8 +404,14 @@ export const HealthAnalyticsSection: React.FC = () => {
                   : 'લાઇવ પેશન્ટ ક્લિનિકલ ટેલિમેટ્રી અને વાઇટલ્સ મોનિટર'}
               </span>
             </div>
-            <div className={styles.ecgHospitalTag}>
-              <span>⚡ LIVE FEED • APOLLO, STERLING & ZYDUS NETWORKS</span>
+            <div className={styles.ecgHospitalTag} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                <line x1="12" y1="20" x2="12.01" y2="20" />
+              </svg>
+              <span>LIVE FEED • APOLLO, STERLING &amp; ZYDUS NETWORKS</span>
             </div>
           </div>
 
@@ -389,7 +428,9 @@ export const HealthAnalyticsSection: React.FC = () => {
             {/* Vital 1: Heart Rate */}
             <div className={styles.vitalCard}>
               <div className={styles.vitalHeader}>
-                <span className={styles.vitalHeartIcon}>❤️</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={styles.vitalHeartIcon} aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
                 <span>PULSE / BPM</span>
               </div>
               <div className={styles.vitalNumber}>
@@ -403,7 +444,9 @@ export const HealthAnalyticsSection: React.FC = () => {
             {/* Vital 2: SpO2 */}
             <div className={styles.vitalCard}>
               <div className={styles.vitalHeader}>
-                <span>🫁</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2" />
+                </svg>
                 <span>OXYGEN SpO2</span>
               </div>
               <div className={styles.vitalNumber}>
@@ -417,7 +460,9 @@ export const HealthAnalyticsSection: React.FC = () => {
             {/* Vital 3: Blood Pressure */}
             <div className={styles.vitalCard}>
               <div className={styles.vitalHeader}>
-                <span>🩺</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
                 <span>BLOOD PRESSURE</span>
               </div>
               <div className={styles.vitalNumber}>
@@ -431,7 +476,9 @@ export const HealthAnalyticsSection: React.FC = () => {
             {/* Vital 4: Body Temp */}
             <div className={styles.vitalCard}>
               <div className={styles.vitalHeader}>
-                <span>🌡️</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+                </svg>
                 <span>BODY TEMP</span>
               </div>
               <div className={styles.vitalNumber}>
@@ -754,12 +801,12 @@ export const HealthAnalyticsSection: React.FC = () => {
                         <span className={styles.donutPercent}>{seg.pct}%</span>
                       </div>
 
-                      {/* Mini Capacity Bar */}
+                      {/* Mini Volume Bar */}
                       <div className={styles.deptCapacityBar}>
                         <div
                           className={styles.deptCapacityFill}
                           style={{
-                            width: `${seg.capacityPct}%`,
+                            width: `${Math.min(100, Math.round((seg.pct / 32) * 100))}%`,
                             background: seg.color,
                           }}
                         />
@@ -791,13 +838,31 @@ export const HealthAnalyticsSection: React.FC = () => {
                   : 'ઓછામાં ઓછા સમયમાં ઉત્તમ સારવાર અને વિશ્વસનીય રિપોર્ટિંગ.'}
               </p>
             </div>
+            <span className={styles.benchmarkVerifiedBadge}>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <polyline points="9 12 11 14 15 10" />
+              </svg>
+              <span>
+                {language === 'en'
+                  ? 'Independently Audited'
+                  : language === 'hi'
+                  ? 'स्वतंत्र रूप से प्रमाणित'
+                  : 'સ્વતંત્ર રીતે પ્રમાણિત'}
+              </span>
+            </span>
           </div>
 
           <div className={styles.benchmarkBarsGrid}>
             {/* Benchmark 1 */}
             <div className={styles.benchmarkItem}>
               <div className={styles.benchmarkMetricTitle}>
-                <span>🏠</span>
+                <span className={styles.benchmarkIconBadge} aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                  </svg>
+                </span>
                 <span>
                   {language === 'en'
                     ? 'Doorstep Lab Sample Pickup'
@@ -818,7 +883,7 @@ export const HealthAnalyticsSection: React.FC = () => {
                 <div className={styles.barRow}>
                   <div className={styles.barLabelLine}>
                     <span className={styles.barSetuLabel}>Doctor Setu (30 Mins Guaranteed)</span>
-                    <span className={styles.barSetuLabel}>96% Faster</span>
+                    <span className={styles.barSetuBadge}>96% Faster</span>
                   </div>
                   <div className={styles.barFillTrack}>
                     <div className={styles.barFillPrimary} style={{ width: '92%' }} />
@@ -827,8 +892,8 @@ export const HealthAnalyticsSection: React.FC = () => {
 
                 <div className={styles.barRow}>
                   <div className={styles.barLabelLine}>
-                    <span className={styles.barOtherLabel}>Traditional Labs (2 - 4 Hours)</span>
-                    <span className={styles.barOtherLabel}>Slow</span>
+                    <span className={styles.barOtherLabel}>Traditional Labs (2 – 4 Hours)</span>
+                    <span className={styles.barOtherMeta}>Slow</span>
                   </div>
                   <div className={styles.barFillTrack}>
                     <div className={styles.barFillMuted} style={{ width: '30%' }} />
@@ -840,7 +905,12 @@ export const HealthAnalyticsSection: React.FC = () => {
             {/* Benchmark 2 */}
             <div className={styles.benchmarkItem}>
               <div className={styles.benchmarkMetricTitle}>
-                <span>⏱️</span>
+                <span className={styles.benchmarkIconBadge} aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </span>
                 <span>
                   {language === 'en'
                     ? 'Doctor Consultation Wait Time'
@@ -861,7 +931,7 @@ export const HealthAnalyticsSection: React.FC = () => {
                 <div className={styles.barRow}>
                   <div className={styles.barLabelLine}>
                     <span className={styles.barSetuLabel}>Doctor Setu (&lt; 10 Mins VIP Slot)</span>
-                    <span className={styles.barSetuLabel}>Zero Line</span>
+                    <span className={styles.barSetuBadge}>Zero Line</span>
                   </div>
                   <div className={styles.barFillTrack}>
                     <div className={styles.barFillPrimary} style={{ width: '94%' }} />
@@ -870,8 +940,8 @@ export const HealthAnalyticsSection: React.FC = () => {
 
                 <div className={styles.barRow}>
                   <div className={styles.barLabelLine}>
-                    <span className={styles.barOtherLabel}>Hospital OPD Lines (60 - 90 Mins)</span>
-                    <span className={styles.barOtherLabel}>High Queue</span>
+                    <span className={styles.barOtherLabel}>Hospital OPD Lines (60 – 90 Mins)</span>
+                    <span className={styles.barOtherMeta}>High Queue</span>
                   </div>
                   <div className={styles.barFillTrack}>
                     <div className={styles.barFillMuted} style={{ width: '22%' }} />
@@ -883,7 +953,14 @@ export const HealthAnalyticsSection: React.FC = () => {
             {/* Benchmark 3 */}
             <div className={styles.benchmarkItem}>
               <div className={styles.benchmarkMetricTitle}>
-                <span>⚡</span>
+                <span className={styles.benchmarkIconBadge} aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                  </svg>
+                </span>
                 <span>
                   {language === 'en'
                     ? 'Digital Report on WhatsApp'
@@ -903,8 +980,8 @@ export const HealthAnalyticsSection: React.FC = () => {
               <div className={styles.barTrackGroup}>
                 <div className={styles.barRow}>
                   <div className={styles.barLabelLine}>
-                    <span className={styles.barSetuLabel}>Doctor Setu (4 - 6 Hours)</span>
-                    <span className={styles.barSetuLabel}>Same Day</span>
+                    <span className={styles.barSetuLabel}>Doctor Setu (4 – 6 Hours)</span>
+                    <span className={styles.barSetuBadge}>Same Day</span>
                   </div>
                   <div className={styles.barFillTrack}>
                     <div className={styles.barFillPrimary} style={{ width: '88%' }} />
@@ -913,8 +990,8 @@ export const HealthAnalyticsSection: React.FC = () => {
 
                 <div className={styles.barRow}>
                   <div className={styles.barLabelLine}>
-                    <span className={styles.barOtherLabel}>Other Centers (24 - 48 Hours)</span>
-                    <span className={styles.barOtherLabel}>Next Day</span>
+                    <span className={styles.barOtherLabel}>Other Centers (24 – 48 Hours)</span>
+                    <span className={styles.barOtherMeta}>Next Day</span>
                   </div>
                   <div className={styles.barFillTrack}>
                     <div className={styles.barFillMuted} style={{ width: '28%' }} />

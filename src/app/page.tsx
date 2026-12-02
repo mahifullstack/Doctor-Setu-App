@@ -1,21 +1,19 @@
-import { DoctorController } from '@/controllers/doctorController';
+import { getHomeData } from '@/lib/home-data';
 import { HomeView } from '@/views/home/HomeView';
 
-/**
- * Doctor Setu - Homepage Entry Route
- * Pattern: MVC (App Router Page calls Controller -> passes Data to View)
- */
-export default function HomePage() {
-  // Controller calls (can later be server-side database / API queries)
-  const specialities = DoctorController.getSpecialities();
-  const initialDoctors = DoctorController.getTopDoctors();
-  const verifiedLabs = DoctorController.getVerifiedLabs();
+export default async function HomePage() {
+  const data = await getHomeData();
 
   return (
     <HomeView
-      initialDoctors={initialDoctors}
-      specialities={specialities}
-      verifiedLabs={verifiedLabs}
+      initialDoctors={data.doctors}
+      totalApprovedDoctors={data.totalApprovedDoctors}
+      specialities={data.specialities}
+      verifiedLabs={data.labs}
+      banners={data.banners}
+      faqs={data.faqs}
+      testimonials={data.testimonials}
+      settings={data.settings}
     />
   );
 }

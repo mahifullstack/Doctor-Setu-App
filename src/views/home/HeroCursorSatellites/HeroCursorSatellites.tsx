@@ -168,8 +168,17 @@ export const HeroCursorSatellites: React.FC<HeroCursorSatellitesProps> = ({
       lastSpawnPos.current = { x, y };
     };
 
-    // Helper to check if cursor is over excluded elements (e.g. right-side collage)
+    // Helper to check if cursor is over excluded elements (right-side collage, search bar, or buttons)
     const isExcluded = (e: MouseEvent): boolean => {
+      if (e.target instanceof Element) {
+        if (
+          e.target.closest(
+            'input, button, a, select, textarea, [data-no-trail="true"]'
+          )
+        ) {
+          return true;
+        }
+      }
       if (!excludeRef?.current) return false;
       const el = excludeRef.current;
       if (e.target instanceof Node && el.contains(e.target)) {

@@ -302,34 +302,35 @@
 .biomarkerGaugesGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.15rem;
-  margin-bottom: 2.2rem;
+  gap: 1rem;
+  margin-bottom: 2rem;
 }
 
 .gaugeBlock {
-  background: rgba(30, 41, 59, 0.6);
+  background: rgba(15, 23, 42, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  padding: 1.15rem 0.85rem;
+  border-radius: 16px;
+  padding: 1.15rem 0.75rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: all 0.3s ease;
+  justify-content: space-between;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .gaugeBlock:hover {
-  transform: translateY(-4px);
-  border-color: #10b981;
-  background: rgba(30, 41, 59, 0.95);
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.15);
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(30, 41, 59, 0.85);
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.12);
 }
 
 .gaugeSvgContainer {
   position: relative;
-  width: 82px;
-  height: 82px;
-  margin-bottom: 0.65rem;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 0.7rem;
 }
 
 .gaugeValueText {
@@ -337,23 +338,28 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
   font-weight: 800;
   color: #ffffff;
-  line-height: 1;
+  line-height: 1.15;
+  max-width: 56px;
+  text-align: center;
 }
 
 .gaugeTitleText {
   font-size: 0.76rem;
   font-weight: 700;
   color: #e2e8f0;
-  margin-bottom: 0.2rem;
+  line-height: 1.3;
+  margin-bottom: 0.35rem;
 }
 
 .gaugeStatusPill {
   font-size: 0.68rem;
-  font-weight: 800;
+  font-weight: 700;
+  margin-top: auto;
 }
 
 /* 3-Step Doorstep Timeline */
@@ -373,40 +379,49 @@
 }
 
 .timelineStepCard {
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
-  padding: 1rem;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
   position: relative;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.timelineStepCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(30, 41, 59, 0.78);
 }
 
 .stepNumberBadge {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #10b981;
-  color: #064e3b;
-  font-size: 0.74rem;
-  font-weight: 900;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.65rem;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
 }
 
 .stepHeading {
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: 0.84rem;
+  font-weight: 700;
   color: #ffffff;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
+  line-height: 1.3;
 }
 
 .stepDescription {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: #94a3b8;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 /* Responsive */

@@ -169,15 +169,19 @@ export const SmartReport3DSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className={styles.turnaroundBadge}>
-                <span>⚡ 4-Hour Turnaround</span>
+              <div className={styles.turnaroundBadge} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.38rem' }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span>4-Hour Turnaround</span>
               </div>
             </div>
 
             {/* 4 Circular Animated SVG Gauges */}
             <div className={styles.biomarkerGaugesGrid}>
               {biomarkerMetrics.map((gauge, idx) => {
-                const radius = 32;
+                const radius = 35;
                 const circumference = 2 * Math.PI * radius;
                 const strokeDash = (gauge.pct / 100) * circumference;
 
@@ -185,24 +189,24 @@ export const SmartReport3DSection: React.FC = () => {
                   <div key={idx} className={styles.gaugeBlock}>
                     <div className={styles.gaugeSvgContainer}>
                       <svg
-                        viewBox="0 0 80 80"
+                        viewBox="0 0 84 84"
                         style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}
                       >
                         <circle
-                          cx="40"
-                          cy="40"
+                          cx="42"
+                          cy="42"
                           r={radius}
                           fill="transparent"
-                          stroke="rgba(255, 255, 255, 0.1)"
-                          strokeWidth="6"
+                          stroke="rgba(255, 255, 255, 0.08)"
+                          strokeWidth="5.5"
                         />
                         <circle
-                          cx="40"
-                          cy="40"
+                          cx="42"
+                          cy="42"
                           r={radius}
                           fill="transparent"
                           stroke={gauge.color}
-                          strokeWidth="6"
+                          strokeWidth="5.5"
                           strokeDasharray={`${strokeDash} ${circumference - strokeDash}`}
                           strokeLinecap="round"
                           style={{

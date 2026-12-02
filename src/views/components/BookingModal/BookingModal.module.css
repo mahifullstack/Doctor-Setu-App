@@ -1,37 +1,225 @@
 .modalOverlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(8px);
+  inset: 0;
+  background: rgba(18, 34, 24, 0.52);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2000;
-  padding: 1.5rem;
+  padding: 1.25rem;
 }
 
 .modalBox {
   background: #ffffff;
-  border-radius: var(--radius-card);
-  max-width: 480px;
+  border-radius: 22px;
+  max-width: 520px;
   width: 100%;
-  padding: 2.25rem;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
   position: relative;
-  box-shadow: var(--shadow-xl);
-  animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 60px rgba(15, 32, 22, 0.22);
+  animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid rgba(59, 130, 86, 0.16);
+}
+
+.modalHeaderBanner {
+  background: linear-gradient(180deg, #f3faf5 0%, #ffffff 100%);
+  padding: 1.1rem 1.5rem 0.9rem;
+  border-bottom: 1px solid rgba(59, 130, 86, 0.12);
+  flex-shrink: 0;
+}
+
+.modalEyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--primary-green);
+  margin-bottom: 0.25rem;
+}
+
+.modalTitle {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 0.9rem;
+  padding-right: 2.25rem;
+  line-height: 1.2;
+}
+
+.doctorSummaryCard {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0.95rem;
+  background: #ffffff;
+  border: 1px solid rgba(59, 130, 86, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(22, 41, 30, 0.04);
+}
+
+.doctorAvatarBadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--primary-green-light);
+  border: 1px solid var(--border-green);
+  color: var(--primary-green-dark);
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.doctorSummaryInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.doctorSummaryName {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doctorSummarySpec {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary-green);
+}
+
+.doctorFeeBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.doctorFeeLabel {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.doctorFeeValue {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.modalBody {
+  padding: 1rem 1.5rem 1.25rem;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.modalBody::-webkit-scrollbar {
+  display: none;
+}
+
+.hiddenScrollList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 125px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hiddenScrollList::-webkit-scrollbar {
+  display: none;
+}
+
+.bookingForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.errorAlert {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.slotCard {
+  border: 1.5px solid #e2ece6;
+  background: #fafcfb;
+  border-radius: 12px;
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-sans);
+}
+
+.slotCard:hover {
+  border-color: var(--primary-green);
+  background: #f4faf6;
+}
+
+.slotCardActive {
+  border-color: var(--primary-green);
+  background: var(--primary-green-light);
+  box-shadow: 0 4px 12px rgba(59, 130, 86, 0.14);
+}
+
+.slotCardTitle {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.slotCardActive .slotCardTitle {
+  color: var(--primary-green-dark);
+}
+
+.slotCardTime {
+  display: block;
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
 }
 
 @keyframes modalPop {
   0% {
-    transform: scale(0.92);
+    transform: scale(0.95) translateY(8px);
     opacity: 0;
   }
   100% {
-    transform: scale(1);
+    transform: scale(1) translateY(0);
     opacity: 1;
   }
 }
@@ -40,49 +228,33 @@
   position: absolute;
   top: 1.25rem;
   right: 1.25rem;
-  background: rgba(15, 23, 42, 0.06);
-  border: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2ece6;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
   cursor: pointer;
   color: var(--text-muted);
-  line-height: 1;
   transition: all var(--transition-fast);
 }
 
 .modalCloseBtn:hover {
-  background: rgba(15, 23, 42, 0.12);
+  background: #f1f5f3;
   color: var(--text-main);
-}
-
-.modalTitle {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 800;
-  margin-bottom: 0.35rem;
-  color: var(--text-main);
-}
-
-.modalDoctorInfo {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  border-color: #cbd5e1;
 }
 
 .formGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 1.1rem;
+  gap: 0.38rem;
 }
 
 .formLabel {
-  font-size: 0.85rem;
+  font-size: 0.81rem;
   font-weight: 700;
   color: var(--text-main);
 }
@@ -90,10 +262,10 @@
 .formInput,
 .formSelect {
   width: 100%;
-  padding: 0.8rem 0.95rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  font-size: 0.95rem;
+  padding: 0.72rem 0.9rem;
+  border: 1.5px solid #e2ece6;
+  border-radius: 11px;
+  font-size: 0.92rem;
   font-family: inherit;
   outline: none;
   transition: all var(--transition-fast);
@@ -101,10 +273,14 @@
   color: var(--text-main);
 }
 
+.formInput::placeholder {
+  color: #94a3b8;
+}
+
 .formInput:focus,
 .formSelect:focus {
   border-color: var(--primary-green);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  box-shadow: 0 0 0 3px rgba(59, 130, 86, 0.14);
 }
 
 .formRow {
@@ -113,19 +289,46 @@
   gap: 0.85rem;
 }
 
+@media (max-width: 520px) {
+  .modalOverlay {
+    padding: 0.65rem;
+  }
+
+  .modalBox {
+    max-height: 94vh;
+    border-radius: 18px;
+  }
+
+  .modalHeaderBanner {
+    padding: 0.95rem 1.1rem 0.75rem;
+  }
+
+  .modalBody {
+    padding: 0.85rem 1.1rem 1rem;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .slotGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .modalSubmitBtn {
   width: 100%;
-  padding: 0.9rem 1.5rem;
-  margin-top: 0.75rem;
-  background: linear-gradient(135deg, var(--primary-green) 0%, #059669 100%);
+  padding: 0.88rem 1.5rem;
+  margin-top: 0.25rem;
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
   color: #ffffff;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 12px;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 16px var(--green-glow);
+  box-shadow: 0 8px 20px rgba(59, 130, 86, 0.25);
   transition: all var(--transition-normal);
   display: flex;
   align-items: center;
@@ -133,22 +336,40 @@
   gap: 0.5rem;
 }
 
-.modalSubmitBtn:hover {
-  background: linear-gradient(135deg, var(--primary-green-hover) 0%, var(--primary-green-dark) 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+.modalSubmitBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(59, 130, 86, 0.34);
+}
+
+.modalSubmitBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.successWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
 .successAlert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
   background: var(--primary-green-light);
   color: var(--primary-green-dark);
-  padding: 1.25rem;
-  border-radius: var(--radius-md);
-  margin-bottom: 1.5rem;
-  font-size: 0.95rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  font-size: 0.93rem;
   font-weight: 600;
-  line-height: 1.6;
+  line-height: 1.55;
   border: 1px solid var(--border-green);
+}
+
+.successIcon {
+  flex-shrink: 0;
+  color: var(--primary-green);
+  margin-top: 0.1rem;
 }
 
 .modalSuccessCloseBtn {
@@ -157,7 +378,7 @@
   background: var(--text-main);
   color: #ffffff;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 12px;
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 0.95rem;

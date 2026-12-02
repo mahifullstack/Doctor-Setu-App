@@ -103,6 +103,33 @@ export const HowItWorksSection: React.FC = () => {
     },
   }[language];
 
+  const renderStepIcon = (stepKey: 'step1' | 'step2' | 'step3') => {
+    switch (stepKey) {
+      case 'step1':
+        return (
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        );
+      case 'step2':
+        return (
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+        );
+      case 'step3':
+        return (
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        );
+    }
+  };
+
   return (
     <section className={styles.howItWorksSection} id="how-it-works">
       <div className={styles.ambientBackdropGlow}></div>
@@ -110,7 +137,10 @@ export const HowItWorksSection: React.FC = () => {
       <div className="container">
         <div className={styles.sectionHeader}>
           <div className={styles.sectionBadge}>
-            <span>⚡</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <polyline points="9 12 11 14 15 10" />
+            </svg>
             <span>{content.badge}</span>
           </div>
           <h2 className={styles.sectionTitle}>{content.title}</h2>
@@ -120,59 +150,31 @@ export const HowItWorksSection: React.FC = () => {
         <div className={styles.stepsGrid}>
           <div className={styles.timelineTrack}></div>
 
-          {/* Step 1 */}
-          <div className={styles.stepCard}>
-            <div className={styles.stepTopBar}>
-              <div className={styles.stepNumberPill}>{content.step1.num}</div>
-              <div className={styles.stepIconWrap}>{content.step1.icon}</div>
-            </div>
-            <h3 className={styles.stepTitle}>{content.step1.title}</h3>
-            <p className={styles.stepDesc}>{content.step1.desc}</p>
-            <div className={styles.stepHighlights}>
-              {content.step1.highlights.map((h, i) => (
-                <div key={i} className={styles.highlightItem}>
-                  <span className={styles.checkDot}>✓</span>
-                  <span>{h}</span>
+          {(['step1', 'step2', 'step3'] as const).map((key) => {
+            const step = content[key];
+            return (
+              <div key={key} className={styles.stepCard}>
+                <div className={styles.stepTopBar}>
+                  <div className={styles.stepNumberPill}>STEP {step.num}</div>
+                  <div className={styles.stepIconWrap}>{renderStepIcon(key)}</div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Step 2 */}
-          <div className={styles.stepCard}>
-            <div className={styles.stepTopBar}>
-              <div className={styles.stepNumberPill}>{content.step2.num}</div>
-              <div className={styles.stepIconWrap}>{content.step2.icon}</div>
-            </div>
-            <h3 className={styles.stepTitle}>{content.step2.title}</h3>
-            <p className={styles.stepDesc}>{content.step2.desc}</p>
-            <div className={styles.stepHighlights}>
-              {content.step2.highlights.map((h, i) => (
-                <div key={i} className={styles.highlightItem}>
-                  <span className={styles.checkDot}>✓</span>
-                  <span>{h}</span>
+                <h3 className={styles.stepTitle}>{step.title}</h3>
+                <p className={styles.stepDesc}>{step.desc}</p>
+                <div className={styles.stepHighlights}>
+                  {step.highlights.map((h, i) => (
+                    <div key={i} className={styles.highlightItem}>
+                      <span className={styles.checkDot} aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      </span>
+                      <span>{h}</span>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Step 3 */}
-          <div className={styles.stepCard}>
-            <div className={styles.stepTopBar}>
-              <div className={styles.stepNumberPill}>{content.step3.num}</div>
-              <div className={styles.stepIconWrap}>{content.step3.icon}</div>
-            </div>
-            <h3 className={styles.stepTitle}>{content.step3.title}</h3>
-            <p className={styles.stepDesc}>{content.step3.desc}</p>
-            <div className={styles.stepHighlights}>
-              {content.step3.highlights.map((h, i) => (
-                <div key={i} className={styles.highlightItem}>
-                  <span className={styles.checkDot}>✓</span>
-                  <span>{h}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -6,6 +6,8 @@ export interface LabTest {
 
 export interface Lab {
   id: string;
+  slug?: string;
+  isVerified?: boolean;
   name: string;
   tagline: string;
   taglineHi?: string;
@@ -22,6 +24,7 @@ export interface Lab {
   badge: string;
   discountBadge?: string;
   avatarIcon: string;
+  image?: string;
   city: string;
   timing: string;
 }

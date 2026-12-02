@@ -1,25 +1,25 @@
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  /* Doctor Healing Light Green Theme */
-  --bg-cream: #fbfdfc;          /* Soft pristine medical tint */
+  /* Smooth Eucalyptus & Soft Moss Dual-Green Theme */
+  --bg-cream: #f8fbf9;          /* Warm velvety sage-ivory */
   --bg-surface: #ffffff;
   --bg-surface-elevated: #ffffff;
-  --bg-subtle: #f1f5f9;
+  --bg-subtle: #eff5f1;         /* Soft moss-tinted surface */
 
-  /* Doctor Light Green Palette */
-  --primary-green: #10b981;     /* Vibrant Doctor Emerald/Mint Green */
-  --primary-green-hover: #059669;
-  --primary-green-dark: #047857;
-  --primary-green-light: #ecfdf5;/* Very light soft mint */
-  --primary-green-tint: #d1fae5;
-  --green-glow: rgba(16, 185, 129, 0.25);
+  /* Primary & Secondary Smooth Green Palette */
+  --primary-green: #3b8256;     /* Smooth Eucalyptus Leaf Green */
+  --primary-green-hover: #2f6b46;
+  --primary-green-dark: #245437;
+  --primary-green-light: #eef6f0;
+  --primary-green-tint: #d9ecdf;
+  --green-glow: rgba(59, 130, 86, 0.20);
 
-  --secondary-teal: #0d9488;
-  --secondary-teal-light: #f0fdfa;
+  --secondary-teal: #5a9a73;    /* Soft Moss Sage Green */
+  --secondary-teal-light: #f2f8f4;
 
-  --accent-amber: #f59e0b;
-  --live-red: #ef4444;
+  --accent-amber: #e69d24;
+  --live-red: #e5484d;
 
   /* Theme aliases for uniform usage */
   --primary: var(--primary-green);
@@ -29,26 +29,26 @@
   --primary-glow: var(--green-glow);
 
   --secondary: var(--secondary-teal);
-  --secondary-hover: #0f766e;
+  --secondary-hover: #467d5b;
   --secondary-light: var(--secondary-teal-light);
-  --secondary-glow: rgba(13, 148, 136, 0.25);
+  --secondary-glow: rgba(90, 154, 115, 0.18);
 
-  /* Text colors */
-  --text-main: #0f172a;         /* Crisp deep slate navy */
-  --text-muted: #475569;        /* Medium slate */
-  --text-light: #94a3b8;
+  /* Text colors (soft organic charcoal-green) */
+  --text-main: #16291e;
+  --text-muted: #506658;
+  --text-light: #89a091;
   --text-inverse: #ffffff;
 
   /* Borders & Shadows */
-  --border-light: rgba(15, 23, 42, 0.08);
-  --border-subtle: #e2e8f0;
-  --border-green: rgba(16, 185, 129, 0.25);
+  --border-light: rgba(22, 41, 30, 0.08);
+  --border-subtle: #dce8e0;
+  --border-green: rgba(59, 130, 86, 0.22);
 
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
-  --shadow-lg: 0 16px 36px -6px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.03);
-  --shadow-xl: 0 24px 50px -12px rgba(15, 23, 42, 0.18), 0 8px 20px -6px rgba(15, 23, 42, 0.08);
-  --shadow-float: 0 24px 50px -10px rgba(16, 185, 129, 0.16);
+  --shadow-sm: 0 2px 8px rgba(22, 41, 30, 0.04);
+  --shadow-md: 0 8px 24px rgba(22, 41, 30, 0.06);
+  --shadow-lg: 0 16px 36px -6px rgba(22, 41, 30, 0.09), 0 4px 12px rgba(22, 41, 30, 0.03);
+  --shadow-xl: 0 24px 50px -12px rgba(22, 41, 30, 0.15), 0 8px 20px -6px rgba(22, 41, 30, 0.06);
+  --shadow-float: 0 22px 48px -10px rgba(59, 130, 86, 0.16);
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, serif;

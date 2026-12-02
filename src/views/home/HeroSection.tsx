@@ -4,14 +4,20 @@ import React, { useRef } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/models/language';
+import type { SiteSettingsMap } from '@/lib/home-data';
+import { UniversalSearch } from '@/views/components/UniversalSearch/UniversalSearch';
 import { HeroCursorSatellites } from './HeroCursorSatellites/HeroCursorSatellites';
 import styles from './HeroSection.module.css';
 
 interface HeroSectionProps {
   onOpenBookingModal: () => void;
+  settings?: SiteSettingsMap;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBookingModal }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onOpenBookingModal,
+  settings,
+}) => {
   const { language } = useLanguage();
   const t = translations[language].hero;
 
@@ -66,8 +72,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBookingModal }) 
           {/* Subtitle */}
           <p className={styles.heroSubtitle}>{t.subtitle}</p>
 
+          {/* Integrated Universal Search Bar */}
+          <div data-no-trail="true" style={{ width: '100%' }}>
+            <UniversalSearch />
+          </div>
+
           {/* Action CTAs */}
-          <div className={styles.heroCtaGroup}>
+          <div className={styles.heroCtaGroup} data-no-trail="true">
             <button
               type="button"
               className="btn-pill btn-green"
@@ -83,7 +94,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBookingModal }) 
               className="btn-pill btn-pill-outline"
               style={{ padding: '0.85rem 1.6rem' }}
             >
-              <span>👨‍⚕️</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green-dark)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
               <span>
                 {language === 'en'
                   ? 'Find Specialists'
@@ -97,7 +111,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBookingModal }) 
           {/* Social Proof */}
           <div className={styles.socialProofText}>
             <span className={styles.starRating}>★★★★★</span>
-            <span>{t.socialProof}</span>
+            <span>
+              {settings?.heroRating && settings?.heroReviewsCount && language === 'en'
+                ? `${settings.heroRating} from ${settings.heroReviewsCount} patient reviews & verified hospital partners`
+                : t.socialProof}
+            </span>
           </div>
         </div>
 

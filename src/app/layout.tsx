@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { Navbar } from '@/views/components/Navbar/Navbar';
 import { Footer } from '@/views/components/Footer/Footer';
+import { getCachedCmsData, getCachedDepartmentsWithCounts } from '@/lib/home-data';
 
 export const metadata: Metadata = {
   title: 'Doctor Setu — Top Doctors. Zero Guesswork.',
@@ -27,18 +29,35 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  let cmsSettings;
+  let deptLinks: { name: string; slug: string }[] = [];
+  try {
+    const [cms, depts] = await Promise.all([
+      getCachedCmsData(),
+      getCachedDepartmentsWithCounts(),
+    ]);
+    cmsSettings = cms.settings;
+    deptLinks = depts.map((d) => ({ name: d.title, slug: d.slug }));
+  } catch {
+    // Fallback if DB is unavailable during static build
+  }
+
   return (
     <html lang="en">
       <body>
         <LanguageProvider>
-          <Navbar />
+          <Suspense fallback={null}>
+            <Navbar />
+          </Suspense>
           {children}
-          <Footer />
+          <Suspense fallback={null}>
+            <Footer settings={cmsSettings} departments={deptLinks} />
+          </Suspense>
         </LanguageProvider>
       </body>
     </html>
