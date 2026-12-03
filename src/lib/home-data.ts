@@ -345,22 +345,36 @@ export const getCachedCmsData = unstable_cache(
 );
 
 export async function getHomeData(): Promise<HomePageData> {
-  const [specialities, doctors, labs, cms] = await Promise.all([
-    getCachedDepartmentsWithCounts(),
-    getCachedApprovedDoctors(),
-    getCachedApprovedLabs(),
-    getCachedCmsData(),
-  ]);
+  try {
+    const [specialities, doctors, labs, cms] = await Promise.all([
+      getCachedDepartmentsWithCounts(),
+      getCachedApprovedDoctors(),
+      getCachedApprovedLabs(),
+      getCachedCmsData(),
+    ]);
 
-  return {
-    specialities,
-    doctors,
-    totalApprovedDoctors: doctors.length,
-    labs,
-    banners: cms.banners,
-    faqs: cms.faqs,
-    testimonials: cms.testimonials,
-    settings: cms.settings,
-  };
+    return {
+      specialities,
+      doctors,
+      totalApprovedDoctors: doctors.length,
+      labs,
+      banners: cms.banners,
+      faqs: cms.faqs,
+      testimonials: cms.testimonials,
+      settings: cms.settings,
+    };
+  } catch (error) {
+    console.error('getHomeData fallback (DB unavailable):', error);
+    return {
+      specialities: [],
+      doctors: [],
+      totalApprovedDoctors: 0,
+      labs: [],
+      banners: [],
+      faqs: [],
+      testimonials: [],
+      settings: DEFAULT_SETTINGS,
+    };
+  }
 }
 

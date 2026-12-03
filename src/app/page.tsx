@@ -1,7 +1,8 @@
+import { Suspense } from 'react';
 import { getHomeData } from '@/lib/home-data';
 import { HomeView } from '@/views/home/HomeView';
 
-export default async function HomePage() {
+async function HomeContent() {
   const data = await getHomeData();
 
   return (
@@ -15,5 +16,13 @@ export default async function HomePage() {
       testimonials={data.testimonials}
       settings={data.settings}
     />
+  );
+}
+
+export default function HomePage() {
+  return (
+    <Suspense fallback={<div style={{ padding: '4rem 1.5rem', textAlign: 'center', color: '#506658' }}>Loading Doctor Setu...</div>}>
+      <HomeContent />
+    </Suspense>
   );
 }
