@@ -1,12 +1,9 @@
+import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { getCurrentUser } from '@/lib/auth';
 import { AdminShell } from '@/views/admin/AdminShell';
 
-export default async function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+async function AdminGuard({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
   if (!user || user.role !== 'admin') {
     redirect('/login');
@@ -19,3 +16,14 @@ export default async function AdminLayout({
   );
 }
 
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<div style={{ padding: '2.5rem', textAlign: 'center', color: '#506658', fontWeight: 600 }}>Loading Admin Panel...</div>}>
+      <AdminGuard>{children}</AdminGuard>
+    </Suspense>
+  );
+}
