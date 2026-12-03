@@ -2,6 +2,8 @@ import { Suspense } from 'react';
 import { getHomeData } from '@/lib/home-data';
 import { HomeView } from '@/views/home/HomeView';
 
+export const dynamic = 'force-dynamic';
+
 async function HomeContent() {
   const data = await getHomeData();
 
