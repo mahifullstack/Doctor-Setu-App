@@ -29,11 +29,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+async function FooterWithData() {
   let cmsSettings;
   let deptLinks: { name: string; slug: string }[] = [];
   try {
@@ -47,6 +43,14 @@ export default async function RootLayout({
     // Fallback if DB is unavailable during static build
   }
 
+  return <Footer settings={cmsSettings} departments={deptLinks} />;
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
       <body>
@@ -56,7 +60,7 @@ export default async function RootLayout({
           </Suspense>
           {children}
           <Suspense fallback={null}>
-            <Footer settings={cmsSettings} departments={deptLinks} />
+            <FooterWithData />
           </Suspense>
         </LanguageProvider>
       </body>
