@@ -29,6 +29,12 @@ async function main() {
   loadEnvFile(path.join(process.cwd(), '.env.local'));
   loadEnvFile(path.join(process.cwd(), '.env'));
 
+  if (!process.env.MONGODB_URI) {
+    throw new Error(
+      'MONGODB_URI is missing after loading .env.local and .env'
+    );
+  }
+
   console.log('Seeding Doctor-Setu database...');
   const summary = await seedDatabase();
   console.log('Seed completed successfully:', summary);

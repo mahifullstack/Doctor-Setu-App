@@ -63,7 +63,6 @@ export const SmartReport3DSection: React.FC = () => {
         {/* Section Header */}
         <div className={styles.sectionHeader}>
           <div className={styles.sectionBadge}>
-            <span>⚡</span>
             <span>
               {language === 'en'
                 ? '3D SMART DIGITAL HEALTH LOCKER'
@@ -125,7 +124,11 @@ export const SmartReport3DSection: React.FC = () => {
 
               {/* Floating 3D Layer 1: WhatsApp Notification Card */}
               <div className={styles.floatingGlassCard1}>
-                <div className={styles.whatsappIconWrap}>💬</div>
+                <div className={styles.whatsappIconWrap} aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
                 <div className={styles.floatingCardContent}>
                   <span className={styles.floatingCardSender}>Doctor Setu Diagnostics</span>
                   <span className={styles.floatingCardText}>
@@ -141,7 +144,6 @@ export const SmartReport3DSection: React.FC = () => {
               {/* Floating 3D Layer 2: NABL QR Stamp */}
               <div className={styles.floatingGlassCard2}>
                 <div className={styles.nablShieldPill}>
-                  <span>🛡️</span>
                   <span>100% NABL ACCREDITED</span>
                 </div>
                 <div className={styles.qrStampWrap}>QR VERIFIED</div>

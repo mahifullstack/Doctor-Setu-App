@@ -6,22 +6,13 @@
 }
 
 .ambientGlow {
-  position: absolute;
-  top: 40%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 80%;
-  height: 350px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 75%);
-  filter: blur(60px);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .bannerCard {
   position: relative;
   z-index: 1;
-  background: linear-gradient(135deg, #1b432c 0%, #245437 52%, #3b8256 100%);
+  background: var(--primary-green-dark);
   border-radius: 24px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   padding: 3rem 3.25rem;

@@ -373,15 +373,14 @@ export default function ProviderRegisterPage() {
                     style={{
                       width: '58px',
                       height: '58px',
-                      borderRadius: '12px',
+                      borderRadius: providerType === 'doctor' ? '50%' : '14px',
                       background: '#eaf6ee',
-                      border: '1px solid #d1e7d8',
+                      border: '1.5px solid #cbe0d2',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       overflow: 'hidden',
                       flexShrink: 0,
-                      fontSize: '1.4rem',
                       color: 'var(--primary-green-dark)',
                     }}
                   >
@@ -392,9 +391,16 @@ export default function ProviderRegisterPage() {
                         style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       />
                     ) : providerType === 'doctor' ? (
-                      '👨‍⚕️'
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
                     ) : (
-                      '🧪'
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M9 3h6" />
+                        <path d="M10 3v6l-4 9a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-9V3" />
+                        <path d="M7.5 15h9" />
+                      </svg>
                     )}
                   </div>
                   <div style={{ flex: 1, minWidth: '200px' }}>

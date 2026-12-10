@@ -136,7 +136,7 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
 
   return (
     <div className={styles.modalOverlay} onClick={onClose}>
-      <div className={styles.modalBox} onClick={(e) => e.stopPropagation()}>
+      <div className={styles.modalBox} style={{ maxWidth: '560px' }} onClick={(e) => e.stopPropagation()}>
         <button className={styles.modalCloseBtn} onClick={onClose} aria-label="Close modal">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />
@@ -166,58 +166,6 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
           {loading ? (
             <div style={{ textAlign: 'center', padding: '1.75rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>
               Loading lab tests...
-            </div>
-          ) : !isLoggedIn ? (
-            <div style={{ textAlign: 'center', padding: '0.75rem 0.25rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem' }}>
-              <div
-                style={{
-                  width: '52px',
-                  height: '52px',
-                  borderRadius: '14px',
-                  background: 'var(--primary-green-light)',
-                  border: '1px solid var(--border-green)',
-                  color: 'var(--primary-green-dark)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-                aria-hidden="true"
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 3h6" />
-                  <path d="M10 3v6l-4 9a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-9V3" />
-                </svg>
-              </div>
-              <div>
-                <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 0.35rem' }}>
-                  Sign In to Book Lab Test
-                </h4>
-                <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }}>
-                  Please sign in or create a Patient account to schedule your test at {lab.name} and receive digital reports.
-                </p>
-              </div>
-              <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginTop: '0.35rem' }}>
-                <Link href="/login?redirect=/" className={styles.modalSubmitBtn} style={{ textDecoration: 'none', marginTop: 0 }}>
-                  Sign In to Continue →
-                </Link>
-                <Link
-                  href="/register?redirect=/"
-                  style={{
-                    width: '100%',
-                    padding: '0.78rem 1.2rem',
-                    borderRadius: '12px',
-                    border: '1.5px solid #e2ece6',
-                    background: '#fafcfb',
-                    color: 'var(--primary-green-dark)',
-                    fontSize: '0.9rem',
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    textAlign: 'center',
-                  }}
-                >
-                  New Patient? Create Account
-                </Link>
-              </div>
             </div>
           ) : successMsg ? (
             <div className={styles.successWrap}>
@@ -286,7 +234,7 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
-                          padding: '0.45rem 0.7rem',
+                          padding: '0.38rem 0.65rem',
                           borderRadius: '10px',
                           border: selectedTestIds.includes(t.id)
                             ? '1.5px solid var(--primary-green)'

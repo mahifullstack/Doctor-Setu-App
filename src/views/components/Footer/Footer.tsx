@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -18,6 +18,13 @@ export const Footer: React.FC<FooterProps> = ({ settings, departments = [] }) =>
   const pathname = usePathname();
   const { language } = useLanguage();
   const t = translations[language].footer;
+  const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 450);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   if (
     pathname.startsWith('/admin') ||
@@ -185,6 +192,20 @@ export const Footer: React.FC<FooterProps> = ({ settings, departments = [] }) =>
           </div>
         </div>
       </div>
+
+      {showTop && (
+        <button
+          type="button"
+          className={styles.backToTopBtn}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="18 15 12 9 6 15" />
+          </svg>
+        </button>
+      )}
     </footer>
   );
 };

@@ -112,7 +112,7 @@ export function UniversalSearch() {
         <input
           type="text"
           className={styles.searchInput}
-          placeholder="Search doctors, specialties, symptoms, clinics, or lab tests (e.g. Cardiology, CBC)..."
+          placeholder="Search doctors, specialties, symptoms, or lab tests..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => {

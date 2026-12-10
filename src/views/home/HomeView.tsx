@@ -98,10 +98,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
         onBookLab={(lab) => setSelectedLabForBooking(lab)}
       />
 
-      {/* 5. Real-Time Graphical Analytics & Health Telemetry Charts */}
+      {/* 5. 3-Step Simple Process (Easy to understand right after Doctors & Labs) */}
+      <HowItWorksSection />
+
+      {/* 6. Real-Time Graphical Analytics & Health Telemetry Charts */}
       <HealthAnalyticsSection />
 
-      {/* 6. 3D Anatomical Organ Health & Specialist Intelligence */}
+      {/* 7. 3D Anatomical Organ Health & Specialist Intelligence */}
       <SymptomVisualizer3D
         onSelectDoctor={(name) => {
           const doc =
@@ -112,11 +115,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         }}
       />
 
-      {/* 7. 3D Smart WhatsApp Diagnostics & Digital Health Locker */}
+      {/* 8. 3D Smart WhatsApp Diagnostics & Digital Health Locker */}
       <SmartReport3DSection />
-
-      {/* 8. 3-Step Simple Process */}
-      <HowItWorksSection />
 
       {/* 9. CMS Patient Testimonials & FAQs (if present in DB) */}
       {(testimonials.length > 0 || faqs.length > 0) && (

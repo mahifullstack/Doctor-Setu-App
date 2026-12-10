@@ -1,20 +1,12 @@
 .departmentSection {
   position: relative;
   padding: 4.5rem 0 3.25rem 0;
-  background: linear-gradient(180deg, var(--bg-cream) 0%, var(--primary-green-light) 45%, #ffffff 100%);
+  background: #ffffff;
   overflow: hidden;
 }
 
 .ambientHalo {
-  position: absolute;
-  top: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 950px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
-  pointer-events: none;
-  z-index: 1;
+  display: none;
 }
 
 .sectionHeader {
@@ -336,25 +328,14 @@
 }
 
 .doctorsDeckGrid {
-  display: flex;
-  flex-direction: row;
-  gap: 1.1rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding: 0.45rem 0.1rem 0.75rem;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.doctorsDeckGrid::-webkit-scrollbar {
-  display: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.15rem;
+  padding: 0.45rem 0 0.75rem;
 }
 
 .doctorPassCard {
-  flex: 0 0 calc((100% - 3.3rem) / 4);
-  min-width: 265px;
-  scroll-snap-align: start;
   background: #ffffff;
   border: 1px solid var(--border-subtle);
   border-top: 3px solid var(--primary-green);
@@ -365,29 +346,24 @@
   display: flex;
   flex-direction: column;
   position: relative;
+  min-width: 0;
 }
 
 @media (max-width: 1180px) {
-  .doctorPassCard {
-    flex: 0 0 calc((100% - 2.2rem) / 3);
+  .doctorsDeckGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 900px) {
-  .doctorPassCard {
-    flex: 0 0 calc((100% - 1.1rem) / 2);
-  }
-  .carouselArrowLeft {
-    left: 4px;
-  }
-  .carouselArrowRight {
-    right: 4px;
+  .doctorsDeckGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
-  .doctorPassCard {
-    flex: 0 0 100%;
+  .doctorsDeckGrid {
+    grid-template-columns: 1fr;
   }
 }
 

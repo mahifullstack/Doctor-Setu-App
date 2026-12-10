@@ -138,65 +138,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ doctor, onClose }) =
         </div>
 
         <div className={styles.modalBody}>
-        {authChecking ? (
-          <div style={{ textAlign: 'center', padding: '1.75rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-            Checking account...
-          </div>
-        ) : !authUser || authUser.role !== 'patient' ? (
-          <div style={{ textAlign: 'center', padding: '0.75rem 0.25rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem' }}>
-            <div
-              style={{
-                width: '52px',
-                height: '52px',
-                borderRadius: '14px',
-                background: 'var(--primary-green-light)',
-                border: '1px solid var(--border-green)',
-                color: 'var(--primary-green-dark)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-              aria-hidden="true"
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
-              </svg>
-            </div>
-            <div>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', margin: '0 0 0.35rem' }}>
-                Sign In to Book Appointment
-              </h4>
-              <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', lineHeight: 1.5, margin: 0 }}>
-                Please sign in or create a Patient account to book your consultation with {doctor.name} and track your appointments.
-              </p>
-            </div>
-            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '0.6rem', marginTop: '0.35rem' }}>
-              <Link href="/login?redirect=/" className={styles.modalSubmitBtn} style={{ textDecoration: 'none', marginTop: 0 }}>
-                Sign In to Continue →
-              </Link>
-              <Link
-                href="/register?redirect=/"
-                style={{
-                  width: '100%',
-                  padding: '0.78rem 1.2rem',
-                  borderRadius: '12px',
-                  border: '1.5px solid #e2ece6',
-                  background: '#fafcfb',
-                  color: 'var(--primary-green-dark)',
-                  fontSize: '0.9rem',
-                  fontWeight: 700,
-                  textDecoration: 'none',
-                  textAlign: 'center',
-                }}
-              >
-                New Patient? Create Account
-              </Link>
-            </div>
-          </div>
-        ) : successMessage ? (
+        {successMessage ? (
           <div className={styles.successWrap}>
             <div className={styles.successAlert}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={styles.successIcon} aria-hidden="true">
@@ -215,6 +157,35 @@ export const BookingModal: React.FC<BookingModalProps> = ({ doctor, onClose }) =
           </div>
         ) : (
           <form onSubmit={handleSubmit} className={styles.bookingForm}>
+            {!authChecking && (!authUser || authUser.role !== 'patient') && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.6rem',
+                  flexWrap: 'wrap',
+                  padding: '0.55rem 0.8rem',
+                  borderRadius: '10px',
+                  background: '#f4faf6',
+                  border: '1px solid rgba(59, 130, 86, 0.18)',
+                  fontSize: '0.76rem',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                <span>Track bookings in your account:</span>
+                <Link
+                  href="/login?redirect=/"
+                  style={{
+                    color: 'var(--primary-green-dark)',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                  }}
+                >
+                  Sign In →
+                </Link>
+              </div>
+            )}
             {errorMsg && (
               <div className={styles.errorAlert}>
                 {errorMsg}

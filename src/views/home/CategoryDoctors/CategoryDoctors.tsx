@@ -21,17 +21,6 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
   onBookDoctor,
 }) => {
   const { language } = useLanguage();
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const scrollTrack = (direction: 'left' | 'right') => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = el.clientWidth * 0.75;
-    el.scrollBy({
-      left: direction === 'left' ? -step : step,
-      behavior: 'smooth',
-    });
-  };
 
   // 1. Department / Specialty dropdown selection
   const [selectedDeptSlug, setSelectedDeptSlug] = useState<string>('all');
@@ -59,10 +48,10 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [debouncedQuery, setDebouncedQuery] = useState<string>('');
 
-  // 3. Server-side pagination & loading state (load 12 for smooth horizontal scroll)
+  // 3. Server-side pagination & loading state (default 4, expandable via Show More)
   const [page, setPage] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(12);
-  const [doctors, setDoctors] = useState<Doctor[]>(allDoctors.slice(0, 12));
+  const [limit, setLimit] = useState<number>(4);
+  const [doctors, setDoctors] = useState<Doctor[]>(allDoctors.slice(0, 4));
   const [totalFiltered, setTotalFiltered] = useState<number>(
     totalApprovedDoctors ?? allDoctors.length
   );
@@ -328,21 +317,34 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
           </div>
         ) : displayedDoctors.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-            No approved doctors matched your search. Try another department or keyword.
+            <p style={{ marginBottom: '0.85rem' }}>
+              No approved doctors matched your search. Try another department or keyword.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedDeptSlug('all');
+                setSearchQuery('');
+                setDebouncedQuery('');
+                setPage(1);
+              }}
+              style={{
+                padding: '0.55rem 1.2rem',
+                borderRadius: '9999px',
+                border: '1.5px solid var(--primary-green)',
+                background: '#ffffff',
+                color: 'var(--primary-green-dark)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                cursor: 'pointer',
+              }}
+            >
+              Reset Filters
+            </button>
           </div>
         ) : (
-        <div className={styles.carouselOuter}>
-          <button
-            type="button"
-            className={`${styles.carouselArrow} ${styles.carouselArrowLeft}`}
-            onClick={() => scrollTrack('left')}
-            aria-label="Scroll doctors left"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-          <div className={styles.doctorsDeckGrid} ref={trackRef}>
+        <>
+          <div className={styles.doctorsDeckGrid}>
           {displayedDoctors.map((doctor) => {
             const clinicFee = doctor.clinicVisit?.fee || doctor.consultationFee;
             const nextSlot = doctor.clinicVisit?.nextSlot || doctor.nextSlotTime;
@@ -503,12 +505,24 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                     <span className={styles.slotTime}>{nextSlot}</span>
                   </div>
 
-                  {/* Symptoms Treated Tags (clean 2 tags max) */}
+                  {/* Symptoms Treated Tags (clickable 1-click filter) */}
                   <div className={styles.symptomsTagRow}>
                     {doctor.symptoms.slice(0, 2).map((sym, sIdx) => (
-                      <span key={sIdx} className={styles.symptomTag}>
+                      <button
+                        key={sIdx}
+                        type="button"
+                        className={styles.symptomTag}
+                        style={{ border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}
+                        title={`Filter doctors for ${sym}`}
+                        onClick={() => {
+                          setSelectedDeptSlug('all');
+                          setSearchQuery(sym);
+                          setDebouncedQuery(sym);
+                          setPage(1);
+                        }}
+                      >
                         {sym}
-                      </span>
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -545,17 +559,49 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
             );
           })}
           </div>
-          <button
-            type="button"
-            className={`${styles.carouselArrow} ${styles.carouselArrowRight}`}
-            onClick={() => scrollTrack('right')}
-            aria-label="Scroll doctors right"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-        </div>
+
+          {totalFiltered > 4 && (
+            <div className={styles.exploreMoreWrap}>
+              {limit <= 4 ? (
+                <button
+                  type="button"
+                  className={styles.exploreMoreBtn}
+                  onClick={() => {
+                    setLimit(24);
+                    setPage(1);
+                  }}
+                >
+                  <span>
+                    {language === 'en'
+                      ? `Show More Doctors (${totalFiltered - doctors.length} more)`
+                      : language === 'hi'
+                      ? `और डॉक्टर देखें (${totalFiltered - doctors.length})`
+                      : `વધુ ડૉક્ટર્સ જુઓ (${totalFiltered - doctors.length})`}
+                  </span>
+                  <span>↓</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={styles.exploreMoreBtn}
+                  onClick={() => {
+                    setLimit(4);
+                    setPage(1);
+                  }}
+                >
+                  <span>
+                    {language === 'en'
+                      ? 'Show Less'
+                      : language === 'hi'
+                      ? 'कम दिखाएं'
+                      : 'ઓછા જુઓ'}
+                  </span>
+                  <span>↑</span>
+                </button>
+              )}
+            </div>
+          )}
+        </>
         )}
       </div>
     </section>

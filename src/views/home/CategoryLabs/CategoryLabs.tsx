@@ -13,17 +13,6 @@ interface CategoryLabsProps {
 
 export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }) => {
   const { language } = useLanguage();
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const scrollTrack = (direction: 'left' | 'right') => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = el.clientWidth * 0.75;
-    el.scrollBy({
-      left: direction === 'left' ? -step : step,
-      behavior: 'smooth',
-    });
-  };
 
   // 1. Diagnostic test category dropdown selection
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -51,10 +40,11 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [debouncedQuery, setDebouncedQuery] = useState<string>('');
 
-  // 3. Server-side pagination & loading state (load 12 for smooth horizontal scroll)
+  // 3. Server-side pagination & loading state (default 4, expandable via Show More)
   const [page, setPage] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(12);
-  const [labs, setLabs] = useState<Lab[]>(allLabs.slice(0, 12));
+  const [limit, setLimit] = useState<number>(4);
+  const [labs, setLabs] = useState<Lab[]>(allLabs.slice(0, 4));
+  const [totalFiltered, setTotalFiltered] = useState<number>(allLabs.length);
   const [totalPages, setTotalPages] = useState<number>(
     Math.max(1, Math.ceil(allLabs.length / 4))
   );
@@ -83,11 +73,12 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
       .then(
         (json: {
           success: boolean;
-          data: { labs: Lab[]; totalPages: number } | null;
+          data: { labs: Lab[]; total?: number; totalPages: number } | null;
         }) => {
           if (!active) return;
           if (json.success && json.data) {
             setLabs(json.data.labs);
+            setTotalFiltered(json.data.total ?? json.data.labs.length);
             setTotalPages(json.data.totalPages);
           }
           setLoading(false);
@@ -363,21 +354,34 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
           </div>
         ) : displayedLabs.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-            No approved diagnostic labs matched your filter.
+            <p style={{ marginBottom: '0.85rem' }}>
+              No approved diagnostic labs matched your filter.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('all');
+                setSearchQuery('');
+                setDebouncedQuery('');
+                setPage(1);
+              }}
+              style={{
+                padding: '0.55rem 1.2rem',
+                borderRadius: '9999px',
+                border: '1.5px solid var(--primary-green)',
+                background: '#ffffff',
+                color: 'var(--primary-green-dark)',
+                fontWeight: 700,
+                fontSize: '0.85rem',
+                cursor: 'pointer',
+              }}
+            >
+              Reset Filters
+            </button>
           </div>
         ) : (
-        <div className={styles.carouselOuter}>
-          <button
-            type="button"
-            className={`${styles.carouselArrow} ${styles.carouselArrowLeft}`}
-            onClick={() => scrollTrack('left')}
-            aria-label="Scroll labs left"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-          <div className={styles.labsDeckGrid} ref={trackRef}>
+        <>
+          <div className={styles.labsDeckGrid}>
           {displayedLabs.map((lab) => (
             <div key={lab.id} className={styles.labPassCard}>
               {/* Top Ribbon */}
@@ -518,17 +522,49 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
             </div>
           ))}
           </div>
-          <button
-            type="button"
-            className={`${styles.carouselArrow} ${styles.carouselArrowRight}`}
-            onClick={() => scrollTrack('right')}
-            aria-label="Scroll labs right"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-        </div>
+
+          {totalFiltered > 4 && (
+            <div className={styles.exploreMoreWrap}>
+              {limit <= 4 ? (
+                <button
+                  type="button"
+                  className={styles.exploreMoreBtn}
+                  onClick={() => {
+                    setLimit(24);
+                    setPage(1);
+                  }}
+                >
+                  <span>
+                    {language === 'en'
+                      ? `Show More Labs (${totalFiltered - labs.length} more)`
+                      : language === 'hi'
+                      ? `और लैब्स देखें (${totalFiltered - labs.length})`
+                      : `વધુ લેબ્સ જુઓ (${totalFiltered - labs.length})`}
+                  </span>
+                  <span>↓</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className={styles.exploreMoreBtn}
+                  onClick={() => {
+                    setLimit(4);
+                    setPage(1);
+                  }}
+                >
+                  <span>
+                    {language === 'en'
+                      ? 'Show Less'
+                      : language === 'hi'
+                      ? 'कम दिखाएं'
+                      : 'ઓછા જુઓ'}
+                  </span>
+                  <span>↑</span>
+                </button>
+              )}
+            </div>
+          )}
+        </>
         )}
       </div>
     </section>
