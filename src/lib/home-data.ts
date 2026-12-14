@@ -304,7 +304,7 @@ export const getCachedCmsData = unstable_cache(
   async () => {
     await connectDB();
     const [banners, faqs, testimonials, settingsRows] = await Promise.all([
-      BannerModel.find({ isActive: true }).sort({ order: 1 }).lean(),
+      BannerModel.find({ isActive: true }).sort({ order: 1, createdAt: 1 }).lean(),
       FaqModel.find({ isActive: true }).sort({ order: 1 }).lean(),
       TestimonialModel.find({ isActive: true }).lean(),
       SettingModel.find({}).lean(),
@@ -322,7 +322,7 @@ export const getCachedCmsData = unstable_cache(
         id: b._id.toString(),
         title: b.title,
         subtitle: b.subtitle || '',
-        imageUrl: b.imageUrl,
+        imageUrl: b.imageUrl || '',
         linkUrl: b.linkUrl || '',
       })),
       faqs: faqs.map((f) => ({

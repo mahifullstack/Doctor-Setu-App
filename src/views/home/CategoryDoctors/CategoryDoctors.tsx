@@ -48,15 +48,12 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [debouncedQuery, setDebouncedQuery] = useState<string>('');
 
-  // 3. Server-side pagination & loading state (default 4, expandable via Show More)
+  // 3. Server-side pagination & loading state (default 6 = 2 rows of 3, expandable via Show More)
   const [page, setPage] = useState<number>(1);
-  const [limit, setLimit] = useState<number>(4);
-  const [doctors, setDoctors] = useState<Doctor[]>(allDoctors.slice(0, 4));
+  const [limit, setLimit] = useState<number>(6);
+  const [doctors, setDoctors] = useState<Doctor[]>(allDoctors.slice(0, 6));
   const [totalFiltered, setTotalFiltered] = useState<number>(
     totalApprovedDoctors ?? allDoctors.length
-  );
-  const [totalPages, setTotalPages] = useState<number>(
-    Math.max(1, Math.ceil((totalApprovedDoctors ?? allDoctors.length) / 4))
   );
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -95,7 +92,6 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
           if (json.success && json.data) {
             setDoctors(json.data.doctors);
             setTotalFiltered(json.data.total);
-            setTotalPages(json.data.totalPages);
           }
           setLoading(false);
         }
@@ -560,9 +556,9 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
           })}
           </div>
 
-          {totalFiltered > 4 && (
+          {totalFiltered > 6 && (
             <div className={styles.exploreMoreWrap}>
-              {limit <= 4 ? (
+              {limit <= 6 ? (
                 <button
                   type="button"
                   className={styles.exploreMoreBtn}
@@ -585,7 +581,7 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                   type="button"
                   className={styles.exploreMoreBtn}
                   onClick={() => {
-                    setLimit(4);
+                    setLimit(6);
                     setPage(1);
                   }}
                 >

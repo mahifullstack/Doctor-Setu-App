@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requireAdmin, revalidatePublicSite } from '@/lib/admin-guard';
+import { savePublicPhoto } from '@/lib/private-storage';
 import {
   BannerModel,
   FaqModel,
@@ -19,7 +20,7 @@ const bannerSchema = z.object({
   kind: z.literal('banner'),
   title: z.string().trim().min(2),
   subtitle: z.string().trim().optional().default(''),
-  imageUrl: z.string().trim().optional().default('/images/lab-banner.jpg'),
+  imageUrl: z.string().trim().optional().default(''),
   linkUrl: z.string().trim().optional().default(''),
   isActive: z.boolean().optional().default(true),
 });
@@ -63,7 +64,7 @@ export async function GET() {
   try {
     await connectDB();
     const [banners, faqs, testimonials, pages, settings] = await Promise.all([
-      BannerModel.find({}).sort({ order: 1, createdAt: -1 }).lean(),
+      BannerModel.find({}).sort({ order: 1, createdAt: 1 }).lean(),
       FaqModel.find({}).sort({ order: 1, createdAt: -1 }).lean(),
       TestimonialModel.find({}).sort({ createdAt: -1 }).lean(),
       PageModel.find({}).sort({ createdAt: -1 }).lean(),
@@ -80,7 +81,7 @@ export async function GET() {
         id: b._id.toString(),
         title: b.title,
         subtitle: b.subtitle || '',
-        imageUrl: b.imageUrl,
+        imageUrl: b.imageUrl || '',
         linkUrl: b.linkUrl || '',
         isActive: b.isActive,
       })),
@@ -118,7 +119,35 @@ export async function POST(req: Request) {
   if (guard.errorResponse) return guard.errorResponse;
 
   try {
-    const body = await req.json();
+    const contentType = req.headers.get('content-type') || '';
+    let body: unknown;
+
+    if (contentType.includes('multipart/form-data')) {
+      const form = await req.formData();
+      let imageUrl = String(form.get('imageUrl') || '').trim();
+      const imageFile = form.get('image');
+      if (imageFile instanceof File && imageFile.size > 0) {
+        try {
+          imageUrl = await savePublicPhoto(imageFile, 'cms-banners');
+        } catch (uploadError) {
+          const uploadMessage =
+            uploadError instanceof Error ? uploadError.message : 'Invalid banner image upload';
+          return fail(uploadMessage, 400);
+        }
+      }
+
+      body = {
+        kind: String(form.get('kind') || ''),
+        title: String(form.get('title') || ''),
+        subtitle: String(form.get('subtitle') || ''),
+        imageUrl,
+        linkUrl: String(form.get('linkUrl') || ''),
+        isActive: form.get('isActive') !== 'false',
+      };
+    } else {
+      body = await req.json();
+    }
+
     const parsed = cmsPostSchema.safeParse(body);
     if (!parsed.success) {
       return fail(zodErrorToMessage(parsed.error), 400);

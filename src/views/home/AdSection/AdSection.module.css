@@ -1,0 +1,745 @@
+.adWrapper {
+  width: 100%;
+  padding: 2rem 1.5rem;
+}
+
+.adContainer {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Shared Badges & Visual Media */
+.bannerPhoto {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sponsoredPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(15, 61, 46, 0.08);
+  color: #154d3a;
+  border: 1px solid rgba(15, 61, 46, 0.14);
+}
+
+.sponsoredDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.offerPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.78rem;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #0f5132;
+}
+
+/* =========================================================
+   1. SPOTLIGHT BIG BANNER (After Doctors)
+   ========================================================= */
+.spotlightBanner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  min-height: 360px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fdfcf9 0%, #f1f8f4 58%, #e4f1ea 100%);
+  border: 1px solid rgba(15, 61, 46, 0.12);
+  box-shadow: 0 24px 52px -28px rgba(15, 61, 46, 0.24);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.spotlightBanner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 30px 62px -28px rgba(15, 61, 46, 0.3);
+}
+
+.spotlightBanner:hover .bannerPhoto {
+  transform: scale(1.035);
+}
+
+.spotlightContent {
+  padding: 2.75rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.spotlightTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  color: #0e241c;
+  margin: 0;
+}
+
+.spotlightDesc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #466156;
+  max-width: 530px;
+  margin: 0;
+}
+
+.spotlightValueRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+  margin-top: 0.15rem;
+}
+
+.priceBox {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.55rem 1rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 61, 46, 0.12);
+}
+
+.priceValue {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f3d2e;
+  letter-spacing: -0.02em;
+}
+
+.priceStrike {
+  font-size: 0.9rem;
+  color: #7e938a;
+  text-decoration: line-through;
+}
+
+.featureChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.featureChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #194b39;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(15, 61, 46, 0.1);
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+}
+
+.actionRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.primaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.92rem 1.75rem;
+  border-radius: 999px;
+  background: #0f3d2e;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 12px 24px -10px rgba(15, 61, 46, 0.45);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.primaryCta:hover {
+  background: #185742;
+  transform: translateY(-1px);
+}
+
+.trustCaption {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #50695e;
+}
+
+.spotlightMedia {
+  position: relative;
+  min-height: 360px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.spotlightMediaScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #e7f3ec 0%, rgba(231, 243, 236, 0.42) 18%, rgba(15, 61, 46, 0.04) 46%, rgba(10, 38, 29, 0.24) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mediaFloatPill {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 14px 30px -12px rgba(10, 38, 29, 0.35);
+}
+
+.mediaFloatStat {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f3d2e;
+  line-height: 1.1;
+}
+
+.mediaFloatSub {
+  font-size: 0.74rem;
+  color: #4f685e;
+  line-height: 1.2;
+}
+
+/* =========================================================
+   2. DUAL PARTNER SHOWCASE BIG BANNERS (After Labs)
+   ========================================================= */
+.dualGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.partnerBigCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(15, 61, 46, 0.11);
+  box-shadow: 0 20px 44px -26px rgba(15, 61, 46, 0.22);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.partnerBigCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 54px -24px rgba(15, 61, 46, 0.28);
+}
+
+.partnerBigCard:hover .bannerPhoto {
+  transform: scale(1.04);
+}
+
+.partnerMedia {
+  position: relative;
+  height: 245px;
+  width: 100%;
+  overflow: hidden;
+  background: #e9f2ed;
+}
+
+.partnerMediaScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 36, 27, 0.28) 0%,
+    rgba(10, 36, 27, 0.04) 45%,
+    rgba(10, 36, 27, 0.68) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.partnerMediaTopRow {
+  position: absolute;
+  top: 1rem;
+  left: 1.1rem;
+  right: 1.1rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.glassSponsoredBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #0f3d2e;
+  backdrop-filter: blur(8px);
+}
+
+.partnerHighlightOverPhoto {
+  position: absolute;
+  bottom: 1rem;
+  left: 1.1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.44rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f3d2e;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.35);
+}
+
+.partnerBody {
+  padding: 1.65rem 1.85rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+.partnerTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #0f241d;
+  margin: 0 0 0.55rem 0;
+}
+
+.partnerDesc {
+  font-size: 0.94rem;
+  line-height: 1.56;
+  color: #4f675d;
+  margin: 0;
+}
+
+.partnerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(15, 61, 46, 0.08);
+}
+
+.partnerTagMuted {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #546e63;
+}
+
+.partnerCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background: #f0f7f3;
+  color: #0f3d2e;
+  border: 1px solid rgba(15, 61, 46, 0.16);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.partnerCta:hover {
+  background: #0f3d2e;
+  color: #ffffff;
+  border-color: #0f3d2e;
+}
+
+/* =========================================================
+   3. DARK CAMPAIGN BIG BANNER (After Health Analytics)
+   ========================================================= */
+.darkBigBanner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 380px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(125deg, #071e16 0%, #0d3326 52%, #134a37 100%);
+  color: #ffffff;
+  border: 1px solid rgba(167, 243, 208, 0.18);
+  box-shadow: 0 28px 60px -28px rgba(7, 30, 22, 0.58);
+}
+
+.darkBigBanner:hover .bannerPhoto {
+  transform: scale(1.035);
+}
+
+.darkGlow {
+  position: absolute;
+  top: -120px;
+  left: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.darkContent {
+  padding: 2.85rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.15rem;
+  position: relative;
+  z-index: 2;
+}
+
+.darkSponsoredPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(110, 231, 183, 0.14);
+  color: #a7f3d0;
+  border: 1px solid rgba(110, 231, 183, 0.28);
+}
+
+.darkTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.darkDesc {
+  font-size: 1rem;
+  line-height: 1.62;
+  color: rgba(236, 253, 245, 0.85);
+  max-width: 530px;
+  margin: 0;
+}
+
+.darkPerkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.darkPerkPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ecfdf5;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.44rem 0.85rem;
+  border-radius: 999px;
+}
+
+.darkActionRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  margin-top: 0.35rem;
+}
+
+.darkCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.94rem 1.85rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0b2d22;
+  font-size: 0.96rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.darkCta:hover {
+  background: #d1fae5;
+  transform: translateY(-1px);
+}
+
+.darkPriceHighlight {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.darkPriceBig {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #6ee7b7;
+}
+
+.darkPriceLabel {
+  font-size: 0.82rem;
+  color: rgba(236, 253, 245, 0.78);
+}
+
+.darkMedia {
+  position: relative;
+  min-height: 380px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.darkMediaScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #0c3024 0%,
+    rgba(12, 48, 36, 0.55) 22%,
+    rgba(7, 30, 22, 0.08) 55%,
+    rgba(7, 30, 22, 0.32) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.darkFloatBadge {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(7, 30, 22, 0.72);
+  color: #a7f3d0;
+  border: 1px solid rgba(167, 243, 208, 0.28);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+/* =========================================================
+   4. FAMILY CARE LIFESTYLE BIG BANNER (After Smart Reports)
+   ========================================================= */
+.familyBigBanner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  min-height: 310px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(120deg, #eff6f2 0%, #fcfbf8 54%, #eef5f0 100%);
+  border: 1px solid rgba(15, 61, 46, 0.12);
+  box-shadow: 0 22px 48px -28px rgba(15, 61, 46, 0.22);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.familyBigBanner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 56px -28px rgba(15, 61, 46, 0.28);
+}
+
+.familyBigBanner:hover .bannerPhoto {
+  transform: scale(1.035);
+}
+
+.familyMedia {
+  position: relative;
+  min-height: 310px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.familyMediaScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    #f9faf8 0%,
+    rgba(249, 250, 248, 0.42) 18%,
+    rgba(15, 61, 46, 0.05) 55%,
+    rgba(10, 38, 29, 0.22) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.familySavePill {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  z-index: 2;
+  padding: 0.5rem 0.95rem;
+  border-radius: 14px;
+  background: rgba(15, 61, 46, 0.9);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  box-shadow: 0 10px 24px -8px rgba(10, 38, 29, 0.45);
+}
+
+.familyContent {
+  padding: 2.4rem 2.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.familyTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.35vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #0e241c;
+  margin: 0;
+}
+
+.familyDesc {
+  font-size: 0.98rem;
+  line-height: 1.58;
+  color: #466156;
+  max-width: 560px;
+  margin: 0;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+@media (max-width: 960px) {
+  .spotlightBanner,
+  .darkBigBanner,
+  .familyBigBanner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .spotlightMedia,
+  .darkMedia {
+    min-height: 250px;
+    order: -1;
+  }
+
+  .familyMedia {
+    min-height: 240px;
+  }
+
+  .spotlightMediaScrim {
+    background: linear-gradient(180deg, rgba(10, 38, 29, 0.14) 0%, #f1f8f4 100%);
+  }
+
+  .darkMediaScrim {
+    background: linear-gradient(180deg, rgba(7, 30, 22, 0.15) 0%, #0d3326 100%);
+  }
+
+  .familyMediaScrim {
+    background: linear-gradient(180deg, rgba(10, 38, 29, 0.12) 0%, #f9faf8 100%);
+  }
+
+  .dualGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .partnerMedia {
+    height: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .adWrapper {
+    padding: 1.25rem 1rem;
+  }
+
+  .spotlightContent,
+  .darkContent,
+  .familyContent {
+    padding: 1.6rem 1.35rem;
+  }
+
+  .partnerBody {
+    padding: 1.35rem;
+  }
+
+  .partnerMedia {
+    height: 195px;
+  }
+
+  .primaryCta,
+  .darkCta {
+    width: 100%;
+    justify-content: center;
+  }
+}

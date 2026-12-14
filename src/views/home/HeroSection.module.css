@@ -84,11 +84,11 @@
 /* Editorial Typography */
 .heroTitle {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.1vw, 3.85rem);
-  line-height: 1.06;
+  font-size: clamp(2.5rem, 4.1vw, 3.75rem);
+  line-height: 1.08;
   font-weight: 800;
   color: var(--text-main);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   margin-bottom: 1rem;
 }
 
@@ -127,10 +127,10 @@
 
 .heroTitleItalic {
   font-style: italic;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--primary-green);
   display: inline-block;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .heroSubtitle {

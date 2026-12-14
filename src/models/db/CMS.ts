@@ -3,7 +3,7 @@ import mongoose, { Schema, Document, Model } from 'mongoose';
 export interface IBanner extends Document {
   title: string;
   subtitle?: string;
-  imageUrl: string;
+  imageUrl?: string;
   linkUrl?: string;
   isActive: boolean;
   order: number;
@@ -13,7 +13,7 @@ const BannerSchema = new Schema<IBanner>(
   {
     title: { type: String, required: true, trim: true },
     subtitle: { type: String, default: '', trim: true },
-    imageUrl: { type: String, required: true },
+    imageUrl: { type: String, default: '' },
     linkUrl: { type: String, default: '' },
     isActive: { type: Boolean, default: true },
     order: { type: Number, default: 0 },

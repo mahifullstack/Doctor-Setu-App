@@ -20,6 +20,7 @@ import { HowItWorksSection } from './HowItWorksSection';
 import { EmergencyCtaSection } from './EmergencyCtaSection';
 import { BookingModal } from '../components/BookingModal/BookingModal';
 import { LabBookingModal } from '../components/LabBookingModal/LabBookingModal';
+import { AdSection } from './AdSection';
 
 interface HomeViewProps {
   initialDoctors: Doctor[];
@@ -54,6 +55,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
     }
   };
 
+  const handleOpenGeneralLabBooking = () => {
+    if (verifiedLabs.length > 0) {
+      setSelectedLabForBooking(verifiedLabs[0]);
+    } else {
+      router.push('/patient/lab-booking');
+    }
+  };
+
   return (
     <main>
       {/* 1. High-End Editorial Hero Section */}
@@ -61,28 +70,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 2. Continuous Features Infinite Marquee */}
       <FeaturesMarquee />
-
-      {/* Active CMS Announcement Banner (if configured) */}
-      {banners.length > 0 && (
-        <div
-          style={{
-            background: 'var(--primary-green-light)',
-            borderBottom: '1px solid var(--border-green)',
-            padding: '0.65rem 1.25rem',
-            textAlign: 'center',
-            fontSize: '0.9rem',
-            fontWeight: 600,
-            color: 'var(--primary-green-dark)',
-          }}
-        >
-          <span>🎉 {banners[0].title}</span>
-          {banners[0].subtitle && (
-            <span style={{ color: 'var(--text-muted)', marginLeft: '0.5rem', fontWeight: 500 }}>
-              — {banners[0].subtitle}
-            </span>
-          )}
-        </div>
-      )}
 
       {/* 3. Dedicated Verified Doctors Section */}
       <CategoryDoctors
@@ -92,17 +79,45 @@ export const HomeView: React.FC<HomeViewProps> = ({
         onBookDoctor={(doc) => setSelectedDoctorForBooking(doc)}
       />
 
+      {/* Ad Placement 1: Diagnostic Checkup Spotlight Offer */}
+      <AdSection
+        placement="spotlight"
+        banner={banners[0]}
+        onBookDoctor={handleOpenGeneralBooking}
+        onBookLab={handleOpenGeneralLabBooking}
+      />
+
       {/* 4. Dedicated Verified Diagnostic Labs Section */}
       <CategoryLabs
         allLabs={verifiedLabs}
         onBookLab={(lab) => setSelectedLabForBooking(lab)}
       />
 
+      {/* Ad Placement 2: Dual Healthcare Partner Showcase (Insurance + Pharmacy) */}
+      <AdSection
+        placement="dual-partners"
+        banner={banners[1]}
+        secondaryBanner={banners[4]}
+        onBookDoctor={handleOpenGeneralBooking}
+        onBookLab={handleOpenGeneralLabBooking}
+      />
+
       {/* 5. 3-Step Simple Process (Easy to understand right after Doctors & Labs) */}
       <HowItWorksSection />
 
       {/* 6. Real-Time Graphical Analytics & Health Telemetry Charts */}
-      <HealthAnalyticsSection />
+      <HealthAnalyticsSection
+        onBookDoctorSlot={handleOpenGeneralBooking}
+        onBookLabTest={handleOpenGeneralLabBooking}
+      />
+
+      {/* Ad Placement 3: Specialist Wellness & Heart/Diabetes Drive */}
+      <AdSection
+        placement="wellness-dark"
+        banner={banners[2]}
+        onBookDoctor={handleOpenGeneralBooking}
+        onBookLab={handleOpenGeneralLabBooking}
+      />
 
       {/* 7. 3D Anatomical Organ Health & Specialist Intelligence */}
       <SymptomVisualizer3D
@@ -117,6 +132,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 8. 3D Smart WhatsApp Diagnostics & Digital Health Locker */}
       <SmartReport3DSection />
+
+      {/* Ad Placement 4: Family Care Pass & Partner Network Strip */}
+      <AdSection
+        placement="compact-strip"
+        banner={banners[3]}
+        onBookDoctor={handleOpenGeneralBooking}
+        onBookLab={handleOpenGeneralLabBooking}
+      />
 
       {/* 9. CMS Patient Testimonials & FAQs (if present in DB) */}
       {(testimonials.length > 0 || faqs.length > 0) && (

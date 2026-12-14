@@ -12,7 +12,15 @@ interface DatasetPoint {
   labTests: number;
 }
 
-export const HealthAnalyticsSection: React.FC = () => {
+interface HealthAnalyticsSectionProps {
+  onBookDoctorSlot?: () => void;
+  onBookLabTest?: () => void;
+}
+
+export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
+  onBookDoctorSlot,
+  onBookLabTest,
+}) => {
   const { language } = useLanguage();
   const [timeRange, setTimeRange] = useState<TimeRange>('30d');
   const [hoveredPointIndex, setHoveredPointIndex] = useState<number | null>(null);
@@ -174,6 +182,99 @@ export const HealthAnalyticsSection: React.FC = () => {
     'L 455 45 L 462 35 L 468 55 L 473 10 L 480 80 L 485 45 L 505 45 L 512 38 L 518 45 L 560 45';
 
   let accumulatedDonutPct = 0;
+
+  const pickLang = (en: string, hi: string, gu: string) =>
+    language === 'en' ? en : language === 'hi' ? hi : gu;
+
+  const comparisonCards = [
+    {
+      id: 'pickup' as const,
+      title: pickLang(
+        'Home Lab Sample Pickup',
+        'घर बैठे लैब सैंपल पिकअप',
+        'ઘરેબેઠા લેબ સેમ્પલ પિકઅપ'
+      ),
+      savedBadge: pickLang('Save ~2.5 Hrs', '2.5 घंटे बचाएं', '2.5 કલાક બચાવો'),
+      desc: pickLang(
+        'A trained technician collects your blood sample right from your home — no traffic or fasting wait.',
+        'प्रमाणित लैब तकनीशियन सीधे आपके घर आकर सैंपल लेते हैं — न ट्रैफिक, न कतार।',
+        'પ્રમાણિત ટેક્નિશિયન તમારા ઘરે આવીને સેમ્પલ લે છે — ટ્રાફિક કે લાઈન વગર.'
+      ),
+      setuLabel: pickLang('With Doctor Setu', 'Doctor Setu के साथ', 'Doctor Setu સાથે'),
+      setuTime: pickLang('30 Mins at Home', '30 मिनट में घर पर', '30 મિનિટમાં ઘરે'),
+      otherLabel: pickLang('Regular Labs', 'सामान्य लैब्स', 'સામાન્ય લેબ્સ'),
+      otherTime: pickLang('2 – 4 Hours Wait', '2 – 4 घंटे का समय', '2 – 4 કલાક રાહ'),
+      ctaLabel: pickLang('Book Home Pickup', 'होम पिकअप बुक करें', 'હોમ પિકઅપ બુક કરો'),
+      action: 'lab' as const,
+    },
+    {
+      id: 'consult' as const,
+      title: pickLang(
+        'Quick Clinic Consultation',
+        'बिना इंतज़ार डॉक्टर परामर्श',
+        'લાઈન વગર ડૉક્ટર મુલાકાત'
+      ),
+      savedBadge: pickLang('Save 60+ Mins', '60+ मिनट बचाएं', '60+ મિનિટ બચાવો'),
+      desc: pickLang(
+        'Book your exact time slot online and walk straight in to see your verified doctor without queues.',
+        'ऑनलाइन स्लॉट बुक करें और क्लिनिक में बिना लंबी लाइन के तुरंत डॉक्टर से मिलें।',
+        'ઓનલાઇન ટાઇમ સ્લોટ બુક કરો અને લાંબી લાઈનમાં ઊભા રહ્યા વિના ડૉક્ટરને મળો.'
+      ),
+      setuLabel: pickLang('With Doctor Setu', 'Doctor Setu के साथ', 'Doctor Setu સાથે'),
+      setuTime: pickLang('< 10 Mins Wait', '10 मिनट से कम', '10 મિનિટથી ઓછી રાહ'),
+      otherLabel: pickLang('Hospital OPD Lines', 'अस्पताल OPD कतार', 'હોસ્પિટલ OPD લાઈન'),
+      otherTime: pickLang('60 – 90 Mins Queue', '60 – 90 मिनट कतार', '60 – 90 મિનિટ લાઈન'),
+      ctaLabel: pickLang('Book Doctor Slot', 'डॉक्टर स्लॉट बुक करें', 'ડૉક્ટર સ્લોટ બુક કરો'),
+      action: 'doctor' as const,
+    },
+    {
+      id: 'report' as const,
+      title: pickLang(
+        'WhatsApp Digital Reports',
+        'व्हाट्सएप पर डिजिटल रिपोर्ट',
+        'WhatsApp પર ડિજિટલ રિપોર્ટ'
+      ),
+      savedBadge: pickLang('Same-Day PDF', 'उसी दिन रिपोर्ट', 'તે જ દિવસે PDF'),
+      desc: pickLang(
+        'Receive your verified NABL lab report PDF on WhatsApp & in your portal — no second trip to collect papers.',
+        'NABL प्रमाणित डिजिटल PDF रिपोर्ट सीधे व्हाट्सएप पर पाएं — दोबारा लैब जाने की जरूरत नहीं।',
+        'NABL પ્રમાણિત PDF રિપોર્ટ સીધો WhatsApp પર મેળવો — રિપોર્ટ લેવા ધક્કા નહીં.'
+      ),
+      setuLabel: pickLang('With Doctor Setu', 'Doctor Setu के साथ', 'Doctor Setu સાથે'),
+      setuTime: pickLang('4 – 6 Hours (PDF)', '4 – 6 घंटे (PDF)', '4 – 6 કલાકમાં PDF'),
+      otherLabel: pickLang('Other Centers', 'अन्य लैब सेंटर', 'અન્ય લેબ સેન્ટર'),
+      otherTime: pickLang('24 – 48 Hours', '24 – 48 घंटे', '24 – 48 કલાક'),
+      ctaLabel: pickLang('Book Lab Test', 'लैब टेस्ट बुक करें', 'લેબ ટેસ્ટ બુક કરો'),
+      action: 'lab' as const,
+    },
+  ];
+
+  const renderComparisonIcon = (id: 'pickup' | 'consult' | 'report') => {
+    if (id === 'pickup') {
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+      );
+    }
+    if (id === 'consult') {
+      return (
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+      );
+    }
+    return (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="16" y1="13" x2="8" y2="13" />
+        <line x1="16" y1="17" x2="8" y2="17" />
+      </svg>
+    );
+  };
 
   return (
     <section className={styles.analyticsSection} id="health-analytics">
@@ -819,186 +920,101 @@ export const HealthAnalyticsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 4. Speed & Service Benchmark Comparison with Animated Progress Bars */}
+        {/* 4. Patient-Friendly Time-Saved Comparison & Quick Booking */}
         <div className={styles.benchmarkCard}>
           <div className={styles.benchmarkHeader}>
             <div className={styles.chartTitleWrap}>
               <h3>
-                {language === 'en'
-                  ? 'Performance & Speed Benchmarks: Doctor Setu vs Conventional Care'
-                  : language === 'hi'
-                  ? 'गति एवं सेवा तुलना: डॉक्टर सेतु बनाम सामान्य स्वास्थ्य सेवा'
-                  : 'ઝડપ અને સુવિધાની સરખામણી: ડૉક્ટર સેતુ વિરુદ્ધ સામાન્ય પદ્ધતિ'}
+                {pickLang(
+                  'Save Hours on Every Visit & Lab Test',
+                  'हर डॉक्टर विज़िट और लैब टेस्ट में समय बचाएं',
+                  'દરેક ડૉક્ટર મુલાકાત અને લેબ ટેસ્ટમાં કલાકો બચાવો'
+                )}
               </h3>
               <p>
-                {language === 'en'
-                  ? 'Independently measured turn-around times and patient convenience metrics.'
-                  : language === 'hi'
-                  ? 'प्रमाणित समय बचत और मरीज सुविधा मेट्रिक्स।'
-                  : 'ઓછામાં ઓછા સમયમાં ઉત્તમ સારવાર અને વિશ્વસનીય રિપોર્ટિંગ.'}
+                {pickLang(
+                  'Compare how much easier and faster your care is with Doctor Setu — book directly in one click.',
+                  'देखें Doctor Setu के साथ आपका समय और मेहनत कैसे बचती है — एक क्लिक में तुरंत बुक करें।',
+                  'જુઓ Doctor Setu સાથે તમારો સમય અને મહેનત કેવી રીતે બચે છે — એક ક્લિકમાં બુક કરો.'
+                )}
               </p>
             </div>
             <span className={styles.benchmarkVerifiedBadge}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                 <polyline points="9 12 11 14 15 10" />
               </svg>
               <span>
-                {language === 'en'
-                  ? 'Independently Audited'
-                  : language === 'hi'
-                  ? 'स्वतंत्र रूप से प्रमाणित'
-                  : 'સ્વતંત્ર રીતે પ્રમાણિત'}
+                {pickLang(
+                  'Verified Patient Benefits',
+                  'मरीजों के लिए आसान व तेज सेवा',
+                  'દર્દીઓ માટે સરળ અને ઝડપી સેવા'
+                )}
               </span>
             </span>
           </div>
 
           <div className={styles.benchmarkBarsGrid}>
-            {/* Benchmark 1 */}
-            <div className={styles.benchmarkItem}>
-              <div className={styles.benchmarkMetricTitle}>
-                <span className={styles.benchmarkIconBadge} aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                    <polyline points="9 22 9 12 15 12 15 22" />
-                  </svg>
-                </span>
-                <span>
-                  {language === 'en'
-                    ? 'Doorstep Lab Sample Pickup'
-                    : language === 'hi'
-                    ? 'घर बैठे लैब सैंपल पिकअप'
-                    : 'ઘરબેઠા લેબ સેમ્પલ કલેક્શન'}
-                </span>
-              </div>
-              <div className={styles.benchmarkComparisonDesc}>
-                {language === 'en'
-                  ? 'Certified phlebotomist arrival time at your home.'
-                  : language === 'hi'
-                  ? 'घर पर सैंपल लेने का औसत समय।'
-                  : 'તમારા ઘરે કલેક્શન ટીમ પહોંચવાનો સમય.'}
-              </div>
-
-              <div className={styles.barTrackGroup}>
-                <div className={styles.barRow}>
-                  <div className={styles.barLabelLine}>
-                    <span className={styles.barSetuLabel}>Doctor Setu (30 Mins Guaranteed)</span>
-                    <span className={styles.barSetuBadge}>96% Faster</span>
+            {comparisonCards.map((card) => (
+              <div key={card.id} className={styles.benchmarkItem}>
+                <div className={styles.benchmarkTopRow}>
+                  <div className={styles.benchmarkMetricTitle}>
+                    <span className={styles.benchmarkIconBadge} aria-hidden="true">
+                      {renderComparisonIcon(card.id)}
+                    </span>
+                    <span>{card.title}</span>
                   </div>
-                  <div className={styles.barFillTrack}>
-                    <div className={styles.barFillPrimary} style={{ width: '92%' }} />
+                  <span className={styles.timeSavedPill}>{card.savedBadge}</span>
+                </div>
+
+                <p className={styles.benchmarkComparisonDesc}>{card.desc}</p>
+
+                <div className={styles.compareStack}>
+                  <div className={styles.compareRowSetu}>
+                    <span className={styles.compareLabelGroup}>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                      </svg>
+                      <span className={styles.compareSetuLabel}>{card.setuLabel}</span>
+                    </span>
+                    <span className={styles.compareSetuValue}>{card.setuTime}</span>
+                  </div>
+
+                  <div className={styles.compareRowOther}>
+                    <span className={styles.compareLabelGroup}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      <span className={styles.compareOtherLabel}>{card.otherLabel}</span>
+                    </span>
+                    <span className={styles.compareOtherValue}>{card.otherTime}</span>
                   </div>
                 </div>
 
-                <div className={styles.barRow}>
-                  <div className={styles.barLabelLine}>
-                    <span className={styles.barOtherLabel}>Traditional Labs (2 – 4 Hours)</span>
-                    <span className={styles.barOtherMeta}>Slow</span>
-                  </div>
-                  <div className={styles.barFillTrack}>
-                    <div className={styles.barFillMuted} style={{ width: '30%' }} />
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  className={styles.benchmarkBookBtn}
+                  onClick={() => {
+                    if (card.action === 'doctor') {
+                      if (onBookDoctorSlot) {
+                        onBookDoctorSlot();
+                      } else {
+                        document.getElementById('doctor-booking')?.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    } else if (onBookLabTest) {
+                      onBookLabTest();
+                    } else {
+                      document.getElementById('lab-booking')?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                >
+                  <span>{card.ctaLabel}</span>
+                  <span>→</span>
+                </button>
               </div>
-            </div>
-
-            {/* Benchmark 2 */}
-            <div className={styles.benchmarkItem}>
-              <div className={styles.benchmarkMetricTitle}>
-                <span className={styles.benchmarkIconBadge} aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                </span>
-                <span>
-                  {language === 'en'
-                    ? 'Doctor Consultation Wait Time'
-                    : language === 'hi'
-                    ? 'डॉक्टर परामर्श प्रतीक्षा समय'
-                    : 'ડૉક્ટર કન્સલ્ટેશન માટે રાહ જોવાનો સમય'}
-                </span>
-              </div>
-              <div className={styles.benchmarkComparisonDesc}>
-                {language === 'en'
-                  ? 'Average wait time before seeing the specialist.'
-                  : language === 'hi'
-                  ? 'डॉक्टर से मिलने से पहले का प्रतीक्षा समय।'
-                  : 'તબીબને મળતા પહેલા લાઈનમાં રાહ જોવાનો સમય.'}
-              </div>
-
-              <div className={styles.barTrackGroup}>
-                <div className={styles.barRow}>
-                  <div className={styles.barLabelLine}>
-                    <span className={styles.barSetuLabel}>Doctor Setu (&lt; 10 Mins VIP Slot)</span>
-                    <span className={styles.barSetuBadge}>Zero Line</span>
-                  </div>
-                  <div className={styles.barFillTrack}>
-                    <div className={styles.barFillPrimary} style={{ width: '94%' }} />
-                  </div>
-                </div>
-
-                <div className={styles.barRow}>
-                  <div className={styles.barLabelLine}>
-                    <span className={styles.barOtherLabel}>Hospital OPD Lines (60 – 90 Mins)</span>
-                    <span className={styles.barOtherMeta}>High Queue</span>
-                  </div>
-                  <div className={styles.barFillTrack}>
-                    <div className={styles.barFillMuted} style={{ width: '22%' }} />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Benchmark 3 */}
-            <div className={styles.benchmarkItem}>
-              <div className={styles.benchmarkMetricTitle}>
-                <span className={styles.benchmarkIconBadge} aria-hidden="true">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14 2 14 8 20 8" />
-                    <line x1="16" y1="13" x2="8" y2="13" />
-                    <line x1="16" y1="17" x2="8" y2="17" />
-                  </svg>
-                </span>
-                <span>
-                  {language === 'en'
-                    ? 'Digital Report on WhatsApp'
-                    : language === 'hi'
-                    ? 'व्हाट्सएप पर डिजिटल रिपोर्ट'
-                    : 'WhatsApp પર ઝડપી ડિજિટલ રિપોર્ટ'}
-                </span>
-              </div>
-              <div className={styles.benchmarkComparisonDesc}>
-                {language === 'en'
-                  ? 'Verified diagnostic report delivered straight to your phone.'
-                  : language === 'hi'
-                  ? 'सीधे फोन पर सत्यापित रिपोर्ट डिलीवरी समय।'
-                  : 'લેબ રિપોર્ટ સીધો તમારા ફોન પર આવવાનો સમય.'}
-              </div>
-
-              <div className={styles.barTrackGroup}>
-                <div className={styles.barRow}>
-                  <div className={styles.barLabelLine}>
-                    <span className={styles.barSetuLabel}>Doctor Setu (4 – 6 Hours)</span>
-                    <span className={styles.barSetuBadge}>Same Day</span>
-                  </div>
-                  <div className={styles.barFillTrack}>
-                    <div className={styles.barFillPrimary} style={{ width: '88%' }} />
-                  </div>
-                </div>
-
-                <div className={styles.barRow}>
-                  <div className={styles.barLabelLine}>
-                    <span className={styles.barOtherLabel}>Other Centers (24 – 48 Hours)</span>
-                    <span className={styles.barOtherMeta}>Next Day</span>
-                  </div>
-                  <div className={styles.barFillTrack}>
-                    <div className={styles.barFillMuted} style={{ width: '28%' }} />
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
