@@ -1,0 +1,111 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.triggerBtn {
+  width: 100%;
+  padding: 0.52rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.triggerBtn:hover {
+  border-color: var(--primary-green);
+}
+
+.triggerLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.dropdownPanel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--bg-surface);
+  border: 1px solid rgba(59, 130, 86, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  padding: 0.45rem;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--text-main);
+  background: var(--bg-cream);
+  outline: none;
+  margin-bottom: 0.35rem;
+}
+
+.searchInput:focus {
+  border-color: var(--primary-green);
+}
+
+/* Exactly 4 visible items (~36px each = 144px), rest scrollable */
+.optionsList {
+  max-height: 144px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.optionBtn {
+  width: 100%;
+  height: 34px;
+  padding: 0 0.6rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.optionBtn:hover {
+  background: #f1f7f3;
+}
+
+.optionBtnActive {
+  background: var(--primary-green-light);
+  color: var(--primary-green-dark);
+  font-weight: 700;
+}
+
+.emptyText {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 0.55rem 0.4rem;
+}

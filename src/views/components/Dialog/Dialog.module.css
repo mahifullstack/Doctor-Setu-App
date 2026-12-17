@@ -1,0 +1,23 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  inline-size: min(calc(100% - 1.5rem), 720px);
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 1.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-card-lg);
+  background: transparent;
+  color: var(--text-main);
+  padding: 0;
+}
+
+.dialog > div {
+  margin-inline: auto;
+}
+
+.dialog::backdrop {
+  background: rgb(19 36 27 / 62%);
+}

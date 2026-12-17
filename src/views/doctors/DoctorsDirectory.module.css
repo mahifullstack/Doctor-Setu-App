@@ -1,0 +1,491 @@
+.pageWrap {
+  padding: 6.75rem 1.25rem 4rem;
+  min-height: 85vh;
+  background: var(--bg-cream);
+}
+
+.inner {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.topHeader {
+  margin-bottom: 1.5rem;
+}
+
+.pageTitle {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0 0 0.35rem;
+}
+
+.pageSubtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.searchBarRow {
+  background: var(--bg-surface);
+  border: 1px solid rgba(59, 130, 86, 0.16);
+  border-radius: 16px;
+  padding: 0.75rem 0.9rem;
+  box-shadow: 0 8px 24px rgba(22, 41, 30, 0.05);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.searchInputWrap {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+  border-radius: 11px;
+  padding: 0.55rem 0.85rem;
+}
+
+.searchInput {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.clearSearchBtn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.1rem 0.3rem;
+}
+
+.sortSelect {
+  padding: 0.58rem 0.85rem;
+  border-radius: 11px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.mobileFilterBtn {
+  display: none;
+  padding: 0.58rem 0.9rem;
+  border-radius: 11px;
+  border: 1px solid var(--primary-green);
+  background: var(--primary-green-light);
+  color: var(--primary-green-dark);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.filterSidebar {
+  background: var(--bg-surface);
+  border: 1px solid rgba(59, 130, 86, 0.14);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: 0 6px 20px rgba(22, 41, 30, 0.04);
+  position: sticky;
+  top: 5.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.filterHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(59, 130, 86, 0.18);
+}
+
+.filterTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.resetBtn {
+  border: none;
+  background: transparent;
+  color: var(--primary-green-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.groupLabel {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.1rem;
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.87rem;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.2rem 0;
+}
+
+.optionRow input {
+  accent-color: var(--primary-green);
+  cursor: pointer;
+}
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+}
+
+.filterSelect {
+  width: 100%;
+  padding: 0.52rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+}
+
+.resultsCol {
+  min-width: 0;
+}
+
+.resultsBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.resultsCount {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.doctorsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.doctorCard {
+  background: var(--bg-surface);
+  border: 1px solid rgba(59, 130, 86, 0.14);
+  border-radius: 18px;
+  padding: 1.2rem;
+  box-shadow: 0 6px 20px rgba(22, 41, 30, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.95rem;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.doctorCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(59, 130, 86, 0.35);
+  box-shadow: 0 12px 26px rgba(22, 41, 30, 0.08);
+}
+
+.cardTop {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.avatarBox {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--primary-green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.8rem;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.docMeta {
+  flex: 1;
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.docName {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.verifiedBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--primary-green-light);
+  color: var(--primary-green-dark);
+  white-space: nowrap;
+}
+
+.unverifiedBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #b45309;
+  white-space: nowrap;
+}
+
+.specialtyText {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-green-dark);
+  margin: 0.2rem 0 0.15rem;
+}
+
+.qualText {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.detailsBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(59, 130, 86, 0.14);
+  font-size: 0.83rem;
+  color: var(--text-main);
+}
+
+.detailLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cardFooter {
+  margin-block-start: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.feeBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.feeAmount {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.slotLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary-green-dark);
+}
+
+.cardActions {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.btnOutline {
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnPrimary {
+  padding: 0.5rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--primary-green);
+  background: var(--primary-green);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.paginationRow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.emptyCard {
+  background: var(--bg-surface);
+  border: 1px solid rgba(59, 130, 86, 0.14);
+  border-radius: 18px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .layoutGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobileFilterBtn {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .filterSidebar {
+    position: static;
+    display: none;
+  }
+
+  .filterSidebarOpen {
+    display: flex;
+  }
+}
+
+@media (max-width: 680px) {
+  .doctorsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pageWrap {
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.pageTitle {
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.pageSubtitle {
+  max-width: 70ch;
+}
+
+.searchBarRow,
+.doctorCard {
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.searchInputWrap {
+  min-width: 0;
+  min-height: var(--control-height);
+  border-color: var(--control-border);
+}
+
+.sortSelect,
+.mobileFilterBtn,
+.btnOutline,
+.btnPrimary {
+  min-height: var(--control-height);
+}
+
+.btnPrimary,
+.btnPrimary:hover {
+  background: var(--primary-hover);
+}
+
+.doctorsGrid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 312px), 1fr));
+}
+
+.cardFooter,
+.cardActions,
+.detailLine {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .pageWrap {
+    padding-inline: 1rem;
+  }
+
+  .sortSelect {
+    min-width: 0;
+    flex: 1;
+  }
+}

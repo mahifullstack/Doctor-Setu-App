@@ -1,26 +1,18 @@
 .labsSection {
   position: relative;
-  padding: 5.5rem 0 5rem 0;
-  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 45%, #f8fafc 100%);
+  padding: 3.25rem 0 3rem 0;
+  background: #f8fbf9;
   overflow: hidden;
 }
 
 .ambientHalo {
-  position: absolute;
-  top: 15%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 950px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(13, 148, 136, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
-  pointer-events: none;
-  z-index: 1;
+  display: none;
 }
 
 .sectionHeader {
   text-align: center;
   max-width: 780px;
-  margin: 0 auto 2.5rem auto;
+  margin: 0 auto 1.65rem auto;
   position: relative;
   z-index: 2;
 }
@@ -29,36 +21,36 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #f0fdfa;
-  border: 1px solid rgba(13, 148, 136, 0.28);
-  color: #0f766e;
-  font-size: 0.8rem;
+  background: var(--primary-green-light);
+  border: 1px solid var(--border-green);
+  color: var(--primary-green-dark);
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   padding: 0.4rem 1.15rem;
   border-radius: var(--radius-pill);
-  margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(13, 148, 136, 0.08);
+  margin-bottom: 0.9rem;
+  box-shadow: 0 2px 8px rgba(59, 130, 86, 0.08);
 }
 
 .sectionTitle {
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 3.8vw, 3.3rem);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-weight: 800;
   line-height: 1.15;
   color: var(--text-main);
   letter-spacing: -0.025em;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.7rem;
 }
 
 .sectionTitle span {
-  color: #0d9488;
+  color: var(--primary-green);
   font-style: italic;
 }
 
 .sectionSubtitle {
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--text-muted);
   line-height: 1.6;
 }
@@ -67,81 +59,167 @@
 .labSearchWrapper {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 0.75rem;
   background: #ffffff;
-  border: 2px solid rgba(13, 148, 136, 0.24);
-  border-radius: 28px;
-  padding: 0.65rem 0.85rem;
-  box-shadow: 0 16px 40px rgba(13, 148, 136, 0.09), 0 4px 12px rgba(15, 23, 42, 0.04);
-  margin-bottom: 3.25rem;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.5rem 0.6rem;
+  box-shadow: 0 10px 30px rgba(22, 41, 30, 0.06);
+  margin-bottom: 2rem;
   position: relative;
   z-index: 10;
   transition: all var(--transition-normal);
 }
 
 .labSearchWrapper:focus-within {
-  border-color: #0d9488;
-  box-shadow: 0 18px 45px rgba(13, 148, 136, 0.16);
+  border-color: var(--primary-green);
+  box-shadow: 0 12px 34px var(--green-glow);
 }
 
 .labBadgePill {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
-  color: #ffffff;
-  padding: 0.65rem 1.25rem;
-  border-radius: 18px;
-  font-weight: 800;
-  font-size: 0.92rem;
+  gap: 0.45rem;
+  background: var(--primary-green-light);
+  border: 1px solid var(--border-green);
+  color: var(--primary-green-dark);
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.86rem;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.3);
 }
 
 .labCountBadge {
   font-size: 0.74rem;
-  background: rgba(255, 255, 255, 0.25);
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-pill);
+  font-weight: 800;
+  background: var(--primary-green);
+  color: #ffffff;
+  padding: 0.14rem 0.5rem;
+  border-radius: 9999px;
 }
 
 .searchBoxInner {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.65rem;
   flex-grow: 1;
 }
 
 .labCategoryDropdownWrap {
   position: relative;
-  min-width: 250px;
+  min-width: 225px;
   flex-shrink: 0;
-  border-right: 1.5px solid #e2e8f0;
-  padding-right: 0.75rem;
+  z-index: 30;
 }
 
-.labSelectDropdown {
+.labDropdownTrigger {
   width: 100%;
-  appearance: none;
-  background: transparent;
-  border: none;
-  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 600;
   color: var(--text-main);
   cursor: pointer;
-  padding: 0.65rem 1.6rem 0.65rem 0.5rem;
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.labDropdownTrigger:hover,
+.labDropdownTriggerOpen {
+  border-color: var(--primary-green);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 86, 0.08);
+}
+
+.labDropdownTriggerLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dropdownArrow {
-  position: absolute;
-  right: 1.2rem;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #64748b;
-  pointer-events: none;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.dropdownArrowOpen {
+  transform: rotate(180deg);
+  color: var(--primary-green-dark);
+}
+
+.labDropdownMenu {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  max-width: min(340px, calc(100vw - 3rem));
+  max-height: 270px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  background: #ffffff;
+  border: 1px solid rgba(59, 130, 86, 0.16);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(15, 32, 22, 0.13);
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 50;
+}
+
+.labDropdownMenu::-webkit-scrollbar {
+  display: none;
+}
+
+.labDropdownOption {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: none;
+  background: transparent;
+  padding: 0.55rem 0.78rem;
+  border-radius: 9px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.labDropdownOption:hover {
+  background: #f3faf5;
+  color: var(--primary-green-dark);
+}
+
+.labDropdownOptionActive {
+  background: #eaf6ee;
+  color: var(--primary-green-dark);
+  font-weight: 700;
+}
+
+.labDropdownCheck {
+  color: var(--primary-green-dark);
+  font-size: 0.85rem;
+  font-weight: 800;
+  flex-shrink: 0;
 }
 
 .searchInputWrap {
@@ -187,64 +265,125 @@
 }
 
 .searchActionBtn {
-  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
   color: #ffffff;
   border: none;
-  padding: 0.7rem 1.6rem;
-  border-radius: var(--radius-pill);
+  padding: 0.68rem 1.45rem;
+  border-radius: 10px;
   font-family: var(--font-sans);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-normal);
-  box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+  box-shadow: 0 4px 14px var(--green-glow);
   flex-shrink: 0;
 }
 
 .searchActionBtn:hover {
-  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  background: linear-gradient(135deg, var(--primary-green-hover) 0%, var(--primary-green-dark) 100%);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.35);
+  box-shadow: 0 6px 18px var(--green-glow);
 }
 
-/* ---------------- 4 LAB PASS CARDS ---------------- */
-.labsDeckGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
+/* ---------------- HORIZONTAL CAROUSEL (EXACTLY 4 LAB CARDS + ARROWS) ---------------- */
+.carouselOuter {
   position: relative;
   z-index: 5;
+  margin-bottom: 1rem;
+}
+
+.carouselArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-green);
+  background: rgba(255, 255, 255, 0.98);
+  color: var(--primary-green-dark);
+  box-shadow: 0 10px 26px rgba(22, 41, 30, 0.14), 0 0 0 4px rgba(248, 251, 249, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.carouselArrow:hover {
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));
+  color: #ffffff;
+  border-color: var(--primary-green);
+  box-shadow: 0 12px 28px var(--green-glow), 0 0 0 4px rgba(255, 255, 255, 0.95);
+  transform: translateY(-50%) scale(1.07);
+}
+
+.carouselArrowLeft {
+  left: -24px;
+}
+
+.carouselArrowRight {
+  right: -24px;
+}
+
+.labsDeckGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1.15rem;
+  padding: 0.45rem 0 0.75rem;
 }
 
 .labPassCard {
   background: #ffffff;
-  border: 1.5px solid rgba(13, 148, 136, 0.2);
-  border-radius: 22px;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--primary-green);
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 10px 30px rgba(22, 41, 30, 0.05);
   transition: all var(--transition-normal);
   display: flex;
   flex-direction: column;
   position: relative;
+  min-width: 0;
+}
+
+@media (max-width: 1180px) {
+  .labsDeckGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .labsDeckGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .labsDeckGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .labPassCard:hover {
-  transform: translateY(-8px);
-  border-color: #0d9488;
-  box-shadow: 0 20px 42px rgba(13, 148, 136, 0.16);
+  transform: translateY(-4px);
+  border-color: rgba(59, 130, 86, 0.38);
+  border-top-color: var(--primary-green);
+  box-shadow: 0 18px 40px rgba(22, 41, 30, 0.09);
 }
 
 .labTopRibbon {
-  padding: 0.55rem 1rem;
-  background: linear-gradient(90deg, #f0fdfa 0%, #ccfbf1 100%);
-  border-bottom: 1px solid rgba(13, 148, 136, 0.15);
+  padding: 0.75rem 1.15rem 0.25rem;
+  background: transparent;
+  border-bottom: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 0.72rem;
-  font-weight: 800;
-  color: #0f766e;
+  font-weight: 700;
+  color: var(--primary-green-dark);
 }
 
 .discountBadgePill {
@@ -257,54 +396,69 @@
 }
 
 .labProfileHeader {
-  padding: 1.25rem 1.15rem 0.75rem 1.15rem;
+  padding: 0.75rem 1.1rem 0.65rem 1.1rem;
   display: flex;
   gap: 0.85rem;
   align-items: flex-start;
 }
 
 .labIconCircle {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: #f0fdfa;
-  border: 2px solid rgba(13, 148, 136, 0.2);
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-green-light);
+  color: var(--primary-green-dark);
+  border: 1px solid var(--border-green);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.12);
+  overflow: hidden;
 }
 
 .labInfoMain {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  flex: 1;
 }
 
 .labName {
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--text-main);
-  line-height: 1.2;
+  line-height: 1.25;
   margin-bottom: 0.2rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6rem;
 }
 
 .labTagline {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
-  line-height: 1.4;
-  margin-bottom: 0.4rem;
+  line-height: 1.38;
+  margin-bottom: 0.3rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.05rem;
 }
 
 .labAccreditationRow {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  color: #0d9488;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+  color: var(--primary-green);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.35;
+  min-height: 1.98rem;
 }
 
 .ratingRow {
@@ -328,30 +482,32 @@
 
 /* Lab Card Body */
 .labCardBody {
-  padding: 0 1.15rem 1.15rem 1.15rem;
+  padding: 0 1rem 0.85rem 1rem;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.55rem;
 }
 
 .perksList {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 0.65rem 0.8rem;
+  background: var(--primary-green-light);
+  border: none;
+  border-radius: 10px;
+  padding: 0.45rem 0.7rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.25rem;
 }
 
 .perkItem {
   font-size: 0.74rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--primary-green-dark);
   display: flex;
-  align-items: center;
-  gap: 0.45rem;
+  align-items: flex-start;
+  gap: 0.4rem;
+  line-height: 1.35;
+  white-space: normal;
 }
 
 .popularTestsGroup {
@@ -370,34 +526,47 @@
 
 .testItemPill {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  padding: 0.3rem 0.6rem;
-  border-radius: 8px;
-  font-size: 0.72rem;
+  gap: 0.6rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed var(--border-subtle);
+  padding: 0.38rem 0.1rem;
+  border-radius: 0;
+  font-size: 0.76rem;
+}
+
+.testItemPill:last-child {
+  border-bottom: none;
 }
 
 .testName {
+  flex: 1;
+  min-width: 0;
   font-weight: 600;
-  color: #1e293b;
-  white-space: nowrap;
+  color: var(--text-main);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 140px;
 }
 
 .testPrice {
   font-weight: 800;
-  color: #047857;
+  color: var(--primary-green-dark);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* Lab Card Footer */
 .labCardFooter {
-  padding: 0.95rem 1.15rem;
-  background: #fbfdfc;
-  border-top: 1px solid #f1f5f9;
+  margin-block-start: auto;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.15rem;
+  background: #ffffff;
+  border-top: 1px solid var(--border-light);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -416,14 +585,14 @@
 }
 
 .labPriceAmount {
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  color: var(--text-main);
-  line-height: 1;
+  color: var(--primary-green-dark);
+  line-height: 1.1;
 }
 
 .bookLabBtn {
-  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
   color: #ffffff;
   border: none;
   font-family: var(--font-sans);
@@ -433,7 +602,7 @@
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: all var(--transition-normal);
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+  box-shadow: 0 4px 12px rgba(59, 130, 86, 0.22);
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -441,9 +610,9 @@
 }
 
 .bookLabBtn:hover {
-  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  background: linear-gradient(135deg, var(--primary-green-hover) 0%, var(--primary-green-dark) 100%);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+  box-shadow: 0 6px 18px rgba(59, 130, 86, 0.32);
 }
 
 /* Explore More Centered Button */
@@ -468,20 +637,23 @@
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: all var(--transition-normal);
-  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.1);
+  box-shadow: 0 6px 20px rgba(59, 130, 86, 0.1);
 }
 
 .exploreMoreBtn:hover {
-  background: #f0fdfa;
-  border-color: #0d9488;
+  background: var(--primary-green-light);
+  border-color: var(--primary-green);
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(13, 148, 136, 0.18);
+  box-shadow: 0 10px 25px rgba(59, 130, 86, 0.18);
 }
 
 /* Responsive */
 @media (max-width: 1200px) {
-  .labsDeckGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .carouselArrowLeft {
+    left: -10px;
+  }
+  .carouselArrowRight {
+    right: -10px;
   }
 }
 
@@ -496,15 +668,16 @@
   }
   .labCategoryDropdownWrap {
     min-width: 100%;
-    border-right: none;
-    border-bottom: 1.5px solid #e2e8f0;
-    padding-bottom: 0.5rem;
+  }
+  .labDropdownMenu {
+    width: 100%;
+    max-width: 100%;
   }
 }
 
 @media (max-width: 640px) {
-  .labsDeckGrid {
-    grid-template-columns: 1fr;
+  .carouselArrow {
+    display: none;
   }
   .labBadgePill {
     width: 100%;

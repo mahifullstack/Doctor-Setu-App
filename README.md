@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Doctor Setu — Full-Stack Healthcare Portal
 
-## Getting Started
+A full-stack healthcare platform built with **Next.js 16 (App Router)**, **React 19**, **TypeScript (strict)**, **CSS Modules**, and **MongoDB + Mongoose**.
 
-First, run the development server:
+## Features
+- **Dynamic Home Page**: Live department online doctor counts, approved doctor/lab search with server-side debounce & pagination, real slot calculation (`Schedule` minus booked `Appointment`s), CMS banners/FAQs/testimonials, and EN/HI/GU translations (`src/i18n/translations.json`).
+- **Authentication & Security**: `httpOnly` JWT cookies (`jose`), `bcryptjs` password hashing, `src/proxy.ts` role-based route protection (`/admin/*`, `/provider/*`, `/patient/*`), Zod input validation, rate limiting, and security headers.
+- **Super Admin Panel (`/admin`)**: Dashboard metrics, provider approval workflow with private document preview & rejection reason modal, doctor/lab/patient management, department CRUD, CMS CRUD, reviews moderation, and site settings.
+- **Combined Provider Panel (`/provider`)**: Single unified panel whose sidebar and APIs adapt by `provider.type` (`doctor` vs `lab`) with strict 403 enforcement.
+- **Patient Panel (`/patient`)**: Profile, doctor search, slot-based appointment booking (with double-booking unique index), lab test booking, PDF report download, prescriptions, Razorpay test-mode payments, and reviews.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup Instructions
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. **Configure `.env.local`**
+   ```env
+   MONGODB_URI=mongodb://127.0.0.1:27017/doctor_setu
+   JWT_SECRET=your-32-char-secret-key
+   ADMIN_EMAIL=admin@doctorsetu.in
+   ADMIN_PASSWORD=Admin@123456
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   # Optional Razorpay Test Mode
+   RAZORPAY_KEY_ID=rzp_test_placeholder
+   RAZORPAY_KEY_SECRET=rzp_secret_placeholder
 
-## Learn More
+   # Optional SMTP (Nodemailer)
+   SMTP_HOST=smtp.example.com
+   SMTP_PORT=587
+   SMTP_USER=your-user
+   SMTP_PASS=your-pass
+   SMTP_FROM=Doctor Setu <no-reply@doctorsetu.in>
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Seed the database**
+   ```bash
+   npm run seed
+   ```
+   *(Or start the dev server and call `POST /api/seed`.)*
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Run the application**
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Default Seeded Accounts
+- **Super Admin**: `admin@doctorsetu.in` / `Admin@123456` (`/admin`)
+- **Sample Doctor**: `doctor1@doctorsetu.in` / `Doctor@123456` (`/provider`)
+- **Sample Lab**: `lab1@doctorsetu.in` / `Lab@123456` (`/provider`)
+- **Sample Patient**: `patient@doctorsetu.in` / `Patient@123456` (`/patient`)

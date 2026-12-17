@@ -1,173 +1,107 @@
 'use client';
 
-import React, { useRef } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/models/language';
-import { HeroCursorSatellites } from './HeroCursorSatellites/HeroCursorSatellites';
+import type { SiteSettingsMap } from '@/lib/home-data';
+import { UniversalSearch } from '@/views/components/UniversalSearch/UniversalSearch';
 import styles from './HeroSection.module.css';
 
 interface HeroSectionProps {
   onOpenBookingModal: () => void;
+  settings?: SiteSettingsMap;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenBookingModal }) => {
+export function HeroSection({ onOpenBookingModal, settings }: HeroSectionProps) {
   const { language } = useLanguage();
   const t = translations[language].hero;
-
-  // Ref for interactive train trail cursor tracking inside Hero section
-  const heroSectionRef = useRef<HTMLElement>(null);
-  // Ref for visual collage to exclude cursor image animation over the doctor images
-  const visualWrapperRef = useRef<HTMLDivElement>(null);
+  const verifiedLabel = {
+    en: '100% Verified Doctors',
+    hi: '100% सत्यापित डॉक्टर',
+    gu: '100% પ્રમાણિત તબીબો',
+  }[language];
+  const defaultDoctorImage = '/images/doctor-male.jpg';
+  const defaultSpecialistImage = '/images/doctor-female.jpg';
+  const doctorImage = settings?.heroCard1Image || defaultDoctorImage;
+  const specialistImage = settings?.heroCard2Image || defaultSpecialistImage;
+  const captionLabels = {
+    en: { family: 'Family', doctor: 'Doctor', specialist: 'Specialist' },
+    hi: { family: 'परिवार', doctor: 'डॉक्टर', specialist: 'विशेषज्ञ' },
+    gu: { family: 'પરિવાર', doctor: 'ડૉક્ટર', specialist: 'નિષ્ણાત' },
+  }[language];
+  const cards = [
+    {
+      area: styles.consult,
+      image: settings?.heroCard3Image || '/images/live-consult.jpg',
+      name: settings?.heroCard3Name?.trim() || captionLabels.family,
+      alt: 'A family speaking with a doctor by video',
+    },
+    {
+      area: styles.doctorOne,
+      image: doctorImage,
+      name: settings?.heroCard1Name?.trim() || (doctorImage === defaultDoctorImage ? 'Dr. Rohan Sharma' : captionLabels.doctor),
+      alt: 'Doctor in a clinic',
+    },
+    {
+      area: styles.doctorTwo,
+      image: specialistImage,
+      name: settings?.heroCard2Name?.trim() || (specialistImage === defaultSpecialistImage ? 'Dr. Anjali Sharma' : captionLabels.specialist),
+      alt: 'Doctor at a consultation desk',
+    },
+  ];
 
   return (
-    <section className={styles.heroSection} ref={heroSectionRef} id="home">
-      {/* Interactive Cursor Train Trail (excluded over doctor collage images) */}
-      <HeroCursorSatellites heroRef={heroSectionRef} excludeRef={visualWrapperRef} />
-
-      <div className={styles.ambientGlow1}></div>
-      <div className={styles.ambientGlow2}></div>
-
+    <section className={styles.heroSection} id="home">
       <div className={`container ${styles.heroGrid}`}>
-        {/* Left Side: Editorial Typography & CTAs */}
         <div className={styles.heroContent}>
-          {/* Top Pill Tag with Avatar */}
-          <div className={styles.pillBadgeTag}>
-            <Image
-              src="/images/doctor-female.jpg"
-              alt="Doctor Avatar"
-              width={26}
-              height={26}
-              className={styles.badgeAvatarThumb}
-            />
-            <span className={styles.badgePulseDot}></span>
-            <span>{t.badge}</span>
-          </div>
-
-          {/* Headline inspired directly by the reference screenshot */}
+          <p className={styles.eyebrow}>{t.badge}</p>
           <h1 className={styles.heroTitle}>
-            <div className={styles.heroTitleLine1}>
-              <span>{t.titleLine1Part1}</span>
-              <span className={styles.inlineMediaPill}>
-                <Image
-                  src="/images/doctor-male.jpg"
-                  alt="Doctor"
-                  width={82}
-                  height={50}
-                  priority
-                />
-              </span>
-              <span>{t.titleLine1Part2}</span>
-            </div>
-            <div className={styles.heroTitleLine2}>{t.titleLine2}</div>
-            <div className={styles.heroTitleItalic}>{t.titleLine3}</div>
+            {t.titleLine1Part1} {t.titleLine1Part2}{' '}
+            <span>{t.titleLine2} {t.titleLine3}</span>
           </h1>
-
-          {/* Subtitle */}
           <p className={styles.heroSubtitle}>{t.subtitle}</p>
-
-          {/* Action CTAs */}
-          <div className={styles.heroCtaGroup}>
-            <button
-              type="button"
-              className="btn-pill btn-green"
-              style={{ padding: '0.85rem 2rem', fontSize: '1rem' }}
-              onClick={onOpenBookingModal}
-            >
-              <span>{t.ctaPrimary}</span>
-              <span style={{ fontSize: '1.15rem' }}>→</span>
+          <UniversalSearch />
+          <div className={styles.heroActions}>
+            <button type="button" className="btn-pill btn-green" onClick={onOpenBookingModal}>
+              {t.ctaPrimary}<span aria-hidden="true">→</span>
             </button>
-
-            <a
-              href="#doctor-booking"
-              className="btn-pill btn-pill-outline"
-              style={{ padding: '0.85rem 1.6rem' }}
-            >
-              <span>👨‍⚕️</span>
-              <span>
-                {language === 'en'
-                  ? 'Find Specialists'
-                  : language === 'hi'
-                  ? 'विशेषज्ञ खोजें'
-                  : 'નિષ્ણાત તબીબો શોધો'}
-              </span>
+            <a href="#doctor-booking" className="btn-pill btn-pill-outline">
+              {language === 'en' ? 'Find Specialists' : language === 'hi' ? 'विशेषज्ञ खोजें' : 'નિષ્ણાત તબીબો શોધો'}
             </a>
           </div>
-
-          {/* Social Proof */}
-          <div className={styles.socialProofText}>
-            <span className={styles.starRating}>★★★★★</span>
-            <span>{t.socialProof}</span>
-          </div>
+          <p className={styles.socialProof}>
+            <span aria-hidden="true">★★★★★</span>
+            {settings?.heroRating && settings.heroReviewsCount && language === 'en'
+              ? `${settings.heroRating} from ${settings.heroReviewsCount} patient reviews & verified hospital partners`
+              : t.socialProof}
+          </p>
         </div>
-
-        {/* Right Side: Multi-Card Collage Gallery from Reference */}
-        <div className={styles.heroVisualWrapper} ref={visualWrapperRef}>
-          {/* Card 1: Top Left Doctor (Dr. Rohan) */}
-          <div className={`${styles.collageCard} ${styles.cardDocLeft}`}>
-            <Image
-              src="/images/doctor-male.jpg"
-              alt="Dr. Rohan Sharma - Senior Cardiologist"
-              fill
-              sizes="(max-width: 640px) 150px, (max-width: 1024px) 200px, 220px"
-              priority
-            />
-            <div className={`${styles.cardBottomPill} ${styles.pillSlate}`}>
-              {t.cardDoc1Tag}
-            </div>
+        <div className={styles.gallery}>
+          {cards.map((card, index) => (
+            <figure key={card.area} className={`${styles.photo} ${card.area}`}>
+              {index === 0 && (
+                <span className={styles.liveBadge}>
+                  <span aria-hidden="true" /> LIVE
+                </span>
+              )}
+              <Image
+                src={card.image}
+                alt={card.alt}
+                fill
+                sizes={index === 0 ? '(max-width: 540px) 50vw, 275px' : '(max-width: 540px) 44vw, 235px'}
+                preload={index === 0}
+              />
+              <figcaption>{card.name}</figcaption>
+            </figure>
+          ))}
+          <div className={`${styles.featureBadge} ${styles.verifiedBadge}`}>
+            <span aria-hidden="true">🛡️</span> {verifiedLabel}
           </div>
-
-          {/* Card 2: Top Right Doctor (Dr. Anjali) */}
-          <div className={`${styles.collageCard} ${styles.cardDocRight}`}>
-            <Image
-              src="/images/doctor-female.jpg"
-              alt="Dr. Anjali Sharma - Pediatrician"
-              fill
-              sizes="(max-width: 640px) 155px, (max-width: 1024px) 210px, 225px"
-              priority
-            />
-            <div className={`${styles.cardBottomPill} ${styles.pillDoctorGreen}`}>
-              {t.cardDoc2Tag}
-            </div>
-          </div>
-
-          {/* Card 3: Center Elevated Card with Live Video Tele-Consult */}
-          <div className={`${styles.collageCard} ${styles.cardLiveCenter}`}>
-            <div className={styles.liveBadgeTop}>
-              <span className={styles.liveIndicatorDot}></span>
-              <span>LIVE</span>
-            </div>
-            <Image
-              src="/images/live-consult.jpg"
-              alt="Live Tele-consultation with patient"
-              fill
-              sizes="(max-width: 640px) 190px, (max-width: 1024px) 240px, 260px"
-              priority
-            />
-            <div className={`${styles.cardBottomPill} ${styles.pillTeal}`}>
-              {t.cardLiveTag}
-            </div>
-          </div>
-
-          {/* Floating Feature Chip 1: Doorstep Lab pickup */}
-          <div className={styles.floatingFeatureChip1}>
-            <span style={{ fontSize: '1.1rem' }}>🧪</span>
-            <span>{t.cardLabTag}</span>
-          </div>
-
-          {/* Floating Feature Chip 2: Verified specialists */}
-          <div className={styles.floatingFeatureChip2}>
-            <span style={{ fontSize: '1.1rem' }}>🛡️</span>
-            <span>
-              {language === 'en'
-                ? '100% Verified Doctors'
-                : language === 'hi'
-                ? '100% सत्यापित डॉक्टर'
-                : '100% પ્રમાણિત તબીબો'}
-            </span>
+          <div className={`${styles.featureBadge} ${styles.pickupBadge}`}>
+            <span aria-hidden="true">🧪</span> {t.cardLabTag}
           </div>
         </div>
       </div>
     </section>
   );
-};
+}

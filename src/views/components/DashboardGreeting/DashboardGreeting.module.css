@@ -1,0 +1,31 @@
+.greetingBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  margin-bottom: 1.15rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(59, 130, 86, 0.11), rgba(16, 185, 129, 0.06));
+  border: 1px solid rgba(59, 130, 86, 0.2);
+  color: var(--text-main);
+  box-shadow: 0 4px 14px rgba(22, 41, 30, 0.03);
+}
+
+.greetingIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--primary-green-light);
+  color: var(--primary-green-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.greetingText {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--primary-green-dark);
+  line-height: 1.35;
+}

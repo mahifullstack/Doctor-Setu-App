@@ -1,5 +1,7 @@
 export interface Doctor {
   id: string;
+  slug?: string;
+  isVerified?: boolean;
   name: string;
   specialty: string;
   specialtySlug: string;

@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import './globals.css';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { ToastProvider } from '@/context/ToastContext';
 import { Navbar } from '@/views/components/Navbar/Navbar';
 import { Footer } from '@/views/components/Footer/Footer';
+import { getCachedCmsData, getCachedDepartmentsWithCounts } from '@/lib/home-data';
 
 export const metadata: Metadata = {
   title: 'Doctor Setu — Top Doctors. Zero Guesswork.',
@@ -27,6 +30,23 @@ export const metadata: Metadata = {
   },
 };
 
+async function FooterWithData() {
+  let cmsSettings;
+  let deptLinks: { name: string; slug: string }[] = [];
+  try {
+    const [cms, depts] = await Promise.all([
+      getCachedCmsData(),
+      getCachedDepartmentsWithCounts(),
+    ]);
+    cmsSettings = cms.settings;
+    deptLinks = depts.map((d) => ({ name: d.title, slug: d.slug }));
+  } catch {
+    // Fallback if DB is unavailable during static build
+  }
+
+  return <Footer settings={cmsSettings} departments={deptLinks} />;
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -36,9 +56,16 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <LanguageProvider>
-          <Navbar />
-          {children}
-          <Footer />
+          <ToastProvider>
+            <a className="skip-link" href="#main-content">Skip to main content</a>
+            <Suspense fallback={null}>
+              <Navbar />
+            </Suspense>
+            {children}
+            <Suspense fallback={null}>
+              <FooterWithData />
+            </Suspense>
+          </ToastProvider>
         </LanguageProvider>
       </body>
     </html>

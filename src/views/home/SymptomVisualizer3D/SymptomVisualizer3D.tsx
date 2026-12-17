@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
+import type { Doctor } from '@/models';
 import styles from './SymptomVisualizer3D.module.css';
 
 type SystemId = 'cardio' | 'pediatric' | 'ortho' | 'derma';
@@ -38,13 +39,47 @@ interface SystemDetail {
 
 interface SymptomVisualizer3DProps {
   onSelectDoctor?: (doctorName: string) => void;
+  featuredDoctor?: Doctor | null;
 }
 
 export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
   onSelectDoctor,
+  featuredDoctor,
 }) => {
   const { language } = useLanguage();
   const [activeSystem, setActiveSystem] = useState<SystemId>('cardio');
+
+  const renderSystemIcon = (id: SystemId, size = 17) => {
+    switch (id) {
+      case 'cardio':
+        return (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+        );
+      case 'pediatric':
+        return (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+            <line x1="9" y1="9" x2="9.01" y2="9" />
+            <line x1="15" y1="9" x2="15.01" y2="9" />
+          </svg>
+        );
+      case 'ortho':
+        return (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        );
+      case 'derma':
+        return (
+          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        );
+    }
+  };
 
   const systemsData: Record<SystemId, SystemDetail> = {
     cardio: {
@@ -243,6 +278,23 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
 
   const currentSystem = systemsData[activeSystem];
 
+  const cardDoctorName = featuredDoctor ? featuredDoctor.name : currentSystem.doctorName;
+  const cardDoctorTitle = featuredDoctor
+    ? featuredDoctor.specialty
+    : language === 'en'
+      ? currentSystem.doctorTitle
+      : language === 'hi'
+        ? currentSystem.doctorTitleHi
+        : currentSystem.doctorTitleGu;
+  const cardExperience = featuredDoctor
+    ? `${featuredDoctor.experienceYears || 0}+ Yrs Exp`
+    : currentSystem.experience;
+  const cardHospital = featuredDoctor
+    ? [featuredDoctor.hospital, featuredDoctor.city].filter(Boolean).join(', ')
+    : currentSystem.hospital;
+  const cardImage = featuredDoctor?.image || currentSystem.image;
+  const cardFirstName = cardDoctorName.replace(/^Dr\.?\s+/i, '').split(' ')[0] || 'Doctor';
+
   return (
     <section className={styles.visualizer3dSection} id="3d-organ-diagnostics">
       <div className={styles.ambient3dGlow1} aria-hidden="true" />
@@ -255,10 +307,10 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
             <span className={styles.badgePulseDot} aria-hidden="true" />
             <span>
               {language === 'en'
-                ? '🔬 3D ANATOMICAL DIAGNOSTIC INTELLIGENCE'
+                ? '3D ANATOMICAL DIAGNOSTIC INTELLIGENCE'
                 : language === 'hi'
-                ? '🔬 3D शारीरिक स्वास्थ्य एवं विशेषज्ञ डॉक्टर'
-                : '🔬 3D ઓર્ગન હેલ્થ અને નિષ્ણાત તબીબી સારવાર'}
+                  ? '3D शारीरिक स्वास्थ्य एवं विशेषज्ञ डॉक्टर'
+                  : '3D ઓર્ગન હેલ્થ અને નિષ્ણાત તબીબી સારવાર'}
             </span>
           </div>
 
@@ -282,8 +334,8 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
             {language === 'en'
               ? 'Select an organ system to inspect live clinical biomarker meters, certified specialist doctors, and 30-min doorstep diagnostic tests.'
               : language === 'hi'
-              ? 'शरीर के प्रमुख अंगों के अनुसार लाइव बायोमार्कर, सत्यापित डॉक्टर और 30 मिनट में घर बैठे लैब टेस्ट देखें।'
-              : 'તમારા લક્ષણ અનુસાર અંગ પસંદ કરો અને લાઇવ બાયોમાર્કર મીટર્સ, વેરિફાઇડ ડૉક્ટર્સ અને 30-મિનિટ લેબ સેમ્પલ કલેક્શનની વિગતો જુઓ.'}
+                ? 'शरीर के प्रमुख अंगों के अनुसार लाइव बायोमार्कर, सत्यापित डॉक्टर और 30 मिनट में घर बैठे लैब टेस्ट देखें।'
+                : 'તમારા લક્ષણ અનુસાર અંગ પસંદ કરો અને લાઇવ બાયોમાર્કર મીટર્સ, વેરિફાઇડ ડૉક્ટર્સ અને 30-મિનિટ લેબ સેમ્પલ કલેક્શનની વિગતો જુઓ.'}
           </p>
 
           {/* System Tabs Selector */}
@@ -300,13 +352,13 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
                   className={`${styles.systemTabBtn} ${isActive ? styles.activeTab : ''}`}
                   onClick={() => setActiveSystem(sysId)}
                 >
-                  <span style={{ fontSize: '1.25rem' }}>{item.tabIcon}</span>
+                  {renderSystemIcon(sysId, 17)}
                   <span>
                     {language === 'en'
                       ? item.tabLabel
                       : language === 'hi'
-                      ? item.tabLabelHi
-                      : item.tabLabelGu}
+                        ? item.tabLabelHi
+                        : item.tabLabelGu}
                   </span>
                 </button>
               );
@@ -325,24 +377,29 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
 
                 {/* Floating 3D Badges */}
                 <div className={styles.floatingTopBadge}>
-                  <span>🛡️</span>
-                  <span>{currentSystem.experience}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg>
+                  <span>{cardExperience}</span>
                 </div>
 
                 <div className={styles.floatingBottomBadge}>
-                  <span>⚡</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
                   <span>
                     {language === 'en'
                       ? 'Slot in 15 Mins'
                       : language === 'hi'
-                      ? '15 मिनट में स्લોટ'
-                      : '15 મિનિટમાં સ્લોટ'}
+                        ? '15 मिनट में स्લોट'
+                        : '15 મિનિટમાં સ્લોટ'}
                   </span>
                 </div>
 
                 <Image
-                  src={currentSystem.image}
-                  alt={currentSystem.doctorName}
+                  src={cardImage}
+                  alt={cardDoctorName}
                   fill
                   className={styles.doctorPhoto}
                   sizes="(max-width: 768px) 100vw, 420px"
@@ -352,30 +409,29 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
 
               {/* Doctor Details */}
               <div className={styles.doctorInfoBlock}>
-                <div className={styles.doctorName}>{currentSystem.doctorName}</div>
-                <div className={styles.doctorSpecialty}>
-                  {language === 'en'
-                    ? currentSystem.doctorTitle
-                    : language === 'hi'
-                    ? currentSystem.doctorTitleHi
-                    : currentSystem.doctorTitleGu}
-                </div>
+                <div className={styles.doctorName}>{cardDoctorName}</div>
+                <div className={styles.doctorSpecialty}>{cardDoctorTitle}</div>
                 <div className={styles.doctorHospitalMeta}>
-                  <span>🏥</span>
-                  <span>{currentSystem.hospital}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+                    <path d="M3 21h18" />
+                    <path d="M5 21V7l8-4v18" />
+                    <path d="M19 21V11l-6-4" />
+
+                  </svg>
+                  <span>{cardHospital}</span>
                 </div>
 
                 <button
                   type="button"
                   className={styles.bookSpecialistCta}
-                  onClick={() => onSelectDoctor?.(currentSystem.doctorName)}
+                  onClick={() => onSelectDoctor?.(cardDoctorName)}
                 >
                   <span>
                     {language === 'en'
-                      ? `Book Priority Slot with ${currentSystem.doctorName.split(' ')[1] || 'Doctor'}`
+                      ? `Book Priority Slot with ${cardFirstName}`
                       : language === 'hi'
-                      ? `डॉक्टर के साथ तुरंत अपॉइंटमेंट लें`
-                      : `ડૉક્ટર સાથે તાત્કાલિક સ્લોટ બુક કરો`}
+                        ? `डॉक्टर के साथ तुरंत अपॉइंटमेंट लें`
+                        : `ડૉક્ટર સાથે તાત્કાલિક સ્લોટ બુક કરો`}
                   </span>
                   <span>→</span>
                 </button>
@@ -388,21 +444,20 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
             <div className={styles.cockpitHeader}>
               <div className={styles.systemTitleGroup}>
                 <h3>
-                  <span>{currentSystem.tabIcon}</span>
                   <span>
                     {language === 'en'
                       ? `${currentSystem.tabLabel} Biomarker Telemetry`
                       : language === 'hi'
-                      ? `${currentSystem.tabLabelHi} बायोमार्कर डेटा`
-                      : `${currentSystem.tabLabelGu} બાયોમાર્કર વિશ્લેષણ`}
+                        ? `${currentSystem.tabLabelHi} बायोमार्कर डेटा`
+                        : `${currentSystem.tabLabelGu} બાયોમાર્કર વિશ્લેષણ`}
                   </span>
                 </h3>
                 <p>
                   {language === 'en'
                     ? 'Continuous clinical parameter metrics calibrated by NABL standards.'
                     : language === 'hi'
-                    ? 'NABL प्रमाणित मानकों द्वारा कैलिब्रेटेड क्लिनिकल पैरामीटर्स।'
-                    : 'NABL પ્રમાણિત લેબ સ્ટાન્ડર્ડ અનુસાર ક્લિનિકલ પરિણામો.'}
+                      ? 'NABL प्रमाणित मानकों द्वारा कैलिब्रेटेड क्लिनिकल पैरामीटर्स।'
+                      : 'NABL પ્રમાણિત લેબ સ્ટાન્ડર્ડ અનુસાર ક્લિનિકલ પરિણામો.'}
                 </p>
               </div>
 
@@ -457,10 +512,10 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
                       {language === 'en'
                         ? gauge.label
                         : language === 'hi'
-                        ? gauge.labelHi
-                        : gauge.labelGu}
+                          ? gauge.labelHi
+                          : gauge.labelGu}
                     </div>
-                    <div className={styles.gaugeStatus} style={{ color: gauge.color }}>
+                    <div className={styles.gaugeStatus}>
                       {gauge.status}
                     </div>
                   </div>
@@ -473,13 +528,15 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
               {/* Box 1: Symptoms Covered */}
               <div className={styles.symptomBlock}>
                 <div className={styles.symptomBlockTitle}>
-                  <span>🩺</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                  </svg>
                   <span>
                     {language === 'en'
                       ? 'Common Symptoms Treated'
                       : language === 'hi'
-                      ? 'प्रमुख लक्षण जिनका इलाज होता है'
-                      : 'તપાસવામાં આવતા મુખ્ય લક્ષણો'}
+                        ? 'प्रमुख लक्षण जिनका इलाज होता है'
+                        : 'તપાસવામાં આવતા મુખ્ય લક્ષણો'}
                   </span>
                 </div>
                 <div className={styles.symptomTagsList}>
@@ -495,26 +552,33 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
               <div className={styles.doorstepDiagnosticCallout}>
                 <div>
                   <div className={styles.doorstepTitle}>
-                    <span>🧪</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M9 3h6" />
+                      <path d="M10 3v6l-4 9a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-9V3" />
+                    </svg>
                     <span>
                       {language === 'en'
                         ? 'Doorstep Lab Test Available'
                         : language === 'hi'
-                        ? 'घर बैठे लैब टेस्ट उपलब्ध'
-                        : 'ઘરબેઠા લેબ ટેસ્ટ ઉપલબ્ધ'}
+                          ? 'घर बैठे लैब टेस्ट उपलब्ध'
+                          : 'ઘરબેઠા લેબ ટેસ્ટ ઉપલબ્ધ'}
                     </span>
                   </div>
                   <div className={styles.doorstepDesc}>
                     {language === 'en'
                       ? currentSystem.doorstepTest
                       : language === 'hi'
-                      ? currentSystem.doorstepTestHi
-                      : currentSystem.doorstepTestGu}
+                        ? currentSystem.doorstepTestHi
+                        : currentSystem.doorstepTestGu}
                   </div>
                 </div>
 
-                <div className={styles.doorstepPickupPill}>
-                  <span>⚡ 30 Mins Pickup Guaranteed</span>
+                <div className={styles.doorstepPickupPill} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span>30 Mins Pickup Guaranteed</span>
                 </div>
               </div>
             </div>

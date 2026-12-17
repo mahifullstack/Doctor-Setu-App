@@ -1,0 +1,244 @@
+.calendarControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.monthTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  min-width: 170px;
+}
+
+.navBtns {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.monthSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.weekdayCell {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 0.35rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.dayCell {
+  min-height: 98px;
+  border: 1px solid rgba(59, 130, 86, 0.14);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+  font-family: var(--font-sans);
+}
+
+.dayCell:hover {
+  border-color: var(--primary-green);
+  background: #f7fbf8;
+  transform: translateY(-1px);
+}
+
+.dayCellMuted .dayNumber {
+  color: var(--text-muted);
+}
+
+.dayCellMuted {
+  background: #fafcfb;
+  border-color: var(--border-light);
+  color: var(--text-muted);
+}
+
+.dayCellToday {
+  border-color: var(--primary-green);
+  box-shadow: inset 0 0 0 1px var(--primary-green);
+}
+
+.dayCellSelected {
+  background: #eef7f1;
+  border-color: var(--primary-green-dark);
+}
+
+.dayTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
+.dayNumber {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.todayBadge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--primary-green);
+  color: #fff;
+}
+
+.countBadge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: var(--primary-green-light);
+  color: var(--primary-green-dark);
+  white-space: nowrap;
+}
+
+.previewList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  overflow: hidden;
+}
+
+.previewChip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.16rem 0.38rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chipConfirmed {
+  background: #e6f4ea;
+  color: #1e6b3a;
+}
+
+.chipPending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.chipCancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.moreText {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-left: 0.15rem;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed rgba(59, 130, 86, 0.18);
+}
+
+.dayList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dayApptCard {
+  border: 1px solid rgba(59, 130, 86, 0.14);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: #fbfdfb;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .dayCell {
+    min-height: 74px;
+    padding: 0.35rem;
+  }
+
+  .previewList {
+    display: none;
+  }
+}
+
+.navBtns {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.monthTitle {
+  min-width: 0;
+  flex: 1;
+}
+
+@media (max-width: 560px) {
+  .weekdays,
+  .grid {
+    gap: 0.2rem;
+  }
+
+  .dayCell {
+    padding: 0.15rem;
+    min-height: 58px;
+  }
+
+  .dayTop {
+    display: grid;
+    justify-content: start;
+    gap: 0.05rem;
+    width: 100%;
+  }
+
+  .countBadge,
+  .todayBadge {
+    padding-inline: 0.1rem;
+    font-size: 0.55rem;
+    white-space: normal;
+  }
+
+  .weekdayCell {
+    font-size: 0.65rem;
+    letter-spacing: 0;
+  }
+}
