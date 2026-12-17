@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface ReviewRow {
@@ -14,7 +17,10 @@ interface ReviewRow {
 }
 
 export default function AdminReviewsPage() {
+<<<<<<< HEAD
   const { showToast } = useToast();
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [reviews, setReviews] = useState<ReviewRow[]>([]);
 
   const load = async () => {
@@ -28,11 +34,16 @@ export default function AdminReviewsPage() {
   }, []);
 
   const toggleApprove = async (id: string, isApproved: boolean) => {
+<<<<<<< HEAD
     const res = await fetch('/api/admin/reviews', {
+=======
+    await fetch('/api/admin/reviews', {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, isApproved }),
     });
+<<<<<<< HEAD
     const json = (await res.json()) as { success: boolean; error?: string };
     if (res.ok && json.success) {
       showToast(isApproved ? 'Review approved.' : 'Review hidden.', 'success');
@@ -52,6 +63,14 @@ export default function AdminReviewsPage() {
     } else {
       showToast(json.error || 'Failed to delete review.', 'error');
     }
+=======
+    load();
+  };
+
+  const remove = async (id: string) => {
+    await fetch(`/api/admin/reviews?id=${id}`, { method: 'DELETE' });
+    load();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   return (
@@ -67,7 +86,11 @@ export default function AdminReviewsPage() {
         {reviews.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No patient reviews submitted yet.</p>
         ) : (
+<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Reviews table">
+=======
+          <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>

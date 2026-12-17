@@ -19,7 +19,10 @@ interface FeatureItem {
   icon: IconKind;
   enText: string;
   hiText: string;
+<<<<<<< HEAD
   guText: string;
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 }
 
 const marqueeFeatures: FeatureItem[] = [
@@ -27,7 +30,10 @@ const marqueeFeatures: FeatureItem[] = [
     icon: 'video',
     enText: '15-Min Instant Video Consultation',
     hiText: '15 मिनट में तुरंत वीडियो परामर्श',
+<<<<<<< HEAD
     guText: '15 મિનિટમાં તાત્કાલિક વીડિયો પરામર્શ',
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   },
   {
     icon: 'shield',
@@ -39,7 +45,10 @@ const marqueeFeatures: FeatureItem[] = [
     icon: 'lab',
     enText: '30-Min Doorstep Lab Sample Pickup',
     hiText: '30 मिनट में घर बैठे लैब सैंपल पिकअप',
+<<<<<<< HEAD
     guText: '30 મિનિટમાં ઘરેથી લેબ સેમ્પલ પિકઅપ',
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   },
   {
     icon: 'lock',
@@ -160,7 +169,11 @@ function FeatureSvg({ kind }: { kind: IconKind }) {
   }
 }
 
+<<<<<<< HEAD
 export function FeaturesMarquee() {
+=======
+export const FeaturesMarquee: React.FC = () => {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const { language } = useLanguage();
   const [paused, setPaused] = useState(false);
   const pauseLabel = {
@@ -179,6 +192,7 @@ export function FeaturesMarquee() {
   ));
 
   return (
+<<<<<<< HEAD
     <div className={styles.bar}>
       <div className={styles.viewport}>
         <div className={`${styles.track} ${paused ? styles.paused : ''}`}>
@@ -188,6 +202,35 @@ export function FeaturesMarquee() {
           <ul className={`${styles.featureList} ${styles.duplicate}`} aria-hidden="true">
             {features}
           </ul>
+=======
+    <div className={styles.marqueeWrapper} aria-label="Key Platform Features">
+      <div className={styles.marqueeMaskLeft}></div>
+      <div className={styles.marqueeMaskRight}></div>
+
+      <div className={styles.marqueeTrack}>
+        {/* Track 1 */}
+        <div className={styles.marqueeGroup}>
+          {marqueeFeatures.map((item, index) => (
+            <div key={`feat-1-${index}`} className={styles.featurePill}>
+              <span className={styles.featureIcon}>
+                <FeatureSvg kind={item.icon} />
+              </span>
+              <span>{language === 'en' ? item.enText : item.hiText}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Track 2 (Duplicate for infinite seamless loop) */}
+        <div className={styles.marqueeGroup} aria-hidden="true">
+          {marqueeFeatures.map((item, index) => (
+            <div key={`feat-2-${index}`} className={styles.featurePill}>
+              <span className={styles.featureIcon}>
+                <FeatureSvg kind={item.icon} />
+              </span>
+              <span>{language === 'en' ? item.enText : item.hiText}</span>
+            </div>
+          ))}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         </div>
       </div>
       <button

@@ -91,7 +91,11 @@ export default function ProviderPatientsPage() {
         ) : filtered.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No patients found.</p>
         ) : (
+<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Patients table">
+=======
+          <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>

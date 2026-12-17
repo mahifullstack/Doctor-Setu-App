@@ -48,7 +48,11 @@ export default async function LabDetailPage({
   }
 
   return (
+<<<<<<< HEAD
     <main id="main-content" tabIndex={-1} style={{ padding: 'clamp(2.5rem, 5vw, 4.5rem) 1rem 4rem', overflowWrap: 'anywhere', minHeight: '80vh', background: 'var(--bg-cream)' }}>
+=======
+    <main style={{ padding: '7rem 1.25rem 4rem', minHeight: '80vh', background: 'var(--bg-cream)' }}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <div className="container" style={{ maxWidth: '980px' }}>
         <Link
           href="/#lab-booking"
@@ -92,7 +96,11 @@ export default async function LabDetailPage({
             style={{
               marginTop: '1.25rem',
               display: 'grid',
+<<<<<<< HEAD
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
+=======
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               gap: '1rem',
               padding: '1rem',
               background: 'var(--bg-cream)',
@@ -126,7 +134,11 @@ export default async function LabDetailPage({
           {tests.length === 0 ? (
             <p style={{ color: 'var(--text-muted)' }}>No tests listed yet.</p>
           ) : (
+<<<<<<< HEAD
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem' }}>
+=======
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               {tests.map((test) => (
                 <div
                   key={test._id.toString()}

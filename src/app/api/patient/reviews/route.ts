@@ -1,8 +1,12 @@
+<<<<<<< HEAD
 import mongoose from 'mongoose';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requirePatient } from '@/lib/patient-guard';
+<<<<<<< HEAD
 import {
   AppointmentModel,
   LabBookingModel,
@@ -11,6 +15,9 @@ import {
   ReviewModel,
   UserModel,
 } from '@/models/db';
+=======
+import { ProviderModel, ReviewModel } from '@/models/db';
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
 const reviewSchema = z.object({
   providerId: z.string().min(1),
@@ -24,6 +31,7 @@ export async function GET() {
 
   try {
     await connectDB();
+<<<<<<< HEAD
     const [reviews, completedDoctorIds, completedLabIds] = await Promise.all([
       ReviewModel.find({ patientId: guard.user.userId }).sort({ createdAt: -1 }).lean(),
       AppointmentModel.find({
@@ -60,6 +68,13 @@ export async function GET() {
     const userMap = new Map(users.map((u) => [u._id.toString(), u.name]));
     const labNameMap = new Map(labProfiles.map((l) => [l.providerId.toString(), l.labName]));
 
+=======
+    const [reviews, providers] = await Promise.all([
+      ReviewModel.find({ patientId: guard.user.userId }).sort({ createdAt: -1 }).lean(),
+      ProviderModel.find({ status: 'approved' }).lean(),
+    ]);
+
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok({
       reviews: reviews.map((r) => ({
         id: r._id.toString(),
@@ -69,6 +84,7 @@ export async function GET() {
         isApproved: r.isApproved,
         createdAt: r.createdAt,
       })),
+<<<<<<< HEAD
       providers: providers.map((p) => {
         const pid = p._id.toString();
         const name =
@@ -82,6 +98,13 @@ export async function GET() {
           type: p.type,
         };
       }),
+=======
+      providers: providers.map((p) => ({
+        id: p._id.toString(),
+        slug: p.slug,
+        type: p.type,
+      })),
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to load reviews';
@@ -98,6 +121,7 @@ export async function POST(req: Request) {
     const parsed = reviewSchema.safeParse(body);
     if (!parsed.success) return fail(zodErrorToMessage(parsed.error), 400);
 
+<<<<<<< HEAD
     if (!mongoose.Types.ObjectId.isValid(parsed.data.providerId)) {
       return fail('Invalid provider id', 400);
     }
@@ -124,6 +148,9 @@ export async function POST(req: Request) {
       );
     }
 
+=======
+    await connectDB();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const created = await ReviewModel.create({
       patientId: guard.user.userId,
       providerId: parsed.data.providerId,
@@ -138,3 +165,7 @@ export async function POST(req: Request) {
     return fail(message, 500);
   }
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb

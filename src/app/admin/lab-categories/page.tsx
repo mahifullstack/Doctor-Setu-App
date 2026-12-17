@@ -1,7 +1,10 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface LabCategoryRow {
@@ -16,11 +19,19 @@ interface LabCategoryRow {
 }
 
 export default function AdminLabCategoriesPage() {
+<<<<<<< HEAD
   const { showToast } = useToast();
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [categories, setCategories] = useState<LabCategoryRow[]>([]);
   const [name, setName] = useState('');
   const [keywordsText, setKeywordsText] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
+<<<<<<< HEAD
+=======
+  const [msg, setMsg] = useState('');
+  const [errMsg, setErrMsg] = useState('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const load = async () => {
     const res = await fetch('/api/admin/lab-categories');
@@ -40,6 +51,11 @@ export default function AdminLabCategoriesPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+<<<<<<< HEAD
+=======
+    setMsg('');
+    setErrMsg('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
     const keywords = keywordsText
       .split(',')
@@ -65,11 +81,19 @@ export default function AdminLabCategoriesPage() {
 
     const json = (await res.json()) as { success: boolean; error?: string };
     if (!res.ok || !json.success) {
+<<<<<<< HEAD
       showToast(json.error || 'Failed to save diagnostic category.', 'error');
       return;
     }
 
     showToast(editingId ? 'Diagnostic category updated.' : 'Diagnostic category added.', 'success');
+=======
+      setErrMsg(json.error || 'Failed to save diagnostic category.');
+      return;
+    }
+
+    setMsg(editingId ? 'Diagnostic category updated.' : 'Diagnostic category added.');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     resetForm();
     load();
   };
@@ -100,10 +124,40 @@ export default function AdminLabCategoriesPage() {
         </div>
       </div>
 
+<<<<<<< HEAD
+=======
+      {msg && (
+        <div
+          className={styles.card}
+          style={{
+            background: 'var(--primary-green-light)',
+            color: 'var(--primary-green-dark)',
+            fontWeight: 600,
+          }}
+        >
+          {msg}
+        </div>
+      )}
+
+      {errMsg && (
+        <div
+          className={styles.card}
+          style={{
+            background: '#fef2f2',
+            color: '#b91c1c',
+            fontWeight: 600,
+          }}
+        >
+          {errMsg}
+        </div>
+      )}
+
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <div className={styles.card}>
         <h2 className={styles.cardTitle}>
           {editingId ? 'Edit Diagnostic Category' : 'Add New Diagnostic Category'}
         </h2>
+<<<<<<< HEAD
         <form onSubmit={handleSubmit} className={styles.entryForm}>
           <div className={styles.entryFields}>
             <label className={styles.field}>
@@ -136,11 +190,41 @@ export default function AdminLabCategoriesPage() {
               </button>
             )}
           </div>
+=======
+        <form onSubmit={handleSubmit} className={styles.toolbar}>
+          <input
+            className={styles.input}
+            placeholder="Category Name *"
+            style={{ minWidth: '240px', flex: 1 }}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+          <input
+            className={styles.input}
+            placeholder="Test Match Keywords (comma-separated, e.g. cbc, blood)"
+            style={{ minWidth: '260px', flex: 1 }}
+            value={keywordsText}
+            onChange={(e) => setKeywordsText(e.target.value)}
+          />
+          <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`}>
+            {editingId ? 'Update' : 'Add Category'}
+          </button>
+          {editingId && (
+            <button type="button" className={styles.btn} onClick={resetForm}>
+              Cancel
+            </button>
+          )}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         </form>
       </div>
 
       <div className={styles.card}>
+<<<<<<< HEAD
         <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Lab categories table">
+=======
+        <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           <table className={styles.table}>
             <thead>
               <tr>

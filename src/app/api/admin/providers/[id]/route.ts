@@ -2,7 +2,10 @@ import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requireAdmin, revalidatePublicSite } from '@/lib/admin-guard';
+<<<<<<< HEAD
 import { logAdminAction } from '@/lib/audit-log';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { sendMail } from '@/lib/mailer';
 import {
   DoctorProfileModel,
@@ -46,25 +49,34 @@ export async function PATCH(
     }
 
     const { status, isVerified, rejectionReason, fees, city, clinicName, labName } = parsed.data;
+<<<<<<< HEAD
     const prevStatus = provider.status;
     const prevVerified = provider.isVerified;
     const changeList: string[] = [];
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
     if (status === 'rejected' && !rejectionReason) {
       return fail('Rejection reason is required when rejecting a provider', 400);
     }
 
     if (typeof isVerified === 'boolean') {
+<<<<<<< HEAD
       if (prevVerified !== isVerified) {
         changeList.push(`isVerified: "${prevVerified}" → "${isVerified}"`);
       }
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       provider.isVerified = isVerified;
     }
 
     if (status) {
+<<<<<<< HEAD
       if (prevStatus !== status) {
         changeList.push(`status: "${prevStatus}" → "${status}"`);
       }
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       provider.status = status;
       if (status === 'approved') {
         provider.approvedAt = new Date();
@@ -104,6 +116,7 @@ export async function PATCH(
     }
 
     if (provider.type === 'doctor' && (fees !== undefined || city || clinicName)) {
+<<<<<<< HEAD
       const prevDoc = await DoctorProfileModel.findOne({ providerId: provider._id }).lean();
       const update: Record<string, unknown> = {};
       if (fees !== undefined) {
@@ -118,10 +131,17 @@ export async function PATCH(
         if (prevDoc && prevDoc.clinicName !== clinicName) changeList.push(`clinicName: "${prevDoc.clinicName}" → "${clinicName}"`);
         update.clinicName = clinicName;
       }
+=======
+      const update: Record<string, unknown> = {};
+      if (fees !== undefined) update.fees = fees;
+      if (city) update.city = city;
+      if (clinicName) update.clinicName = clinicName;
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       await DoctorProfileModel.updateOne({ providerId: provider._id }, { $set: update });
     }
 
     if (provider.type === 'lab' && (city || labName)) {
+<<<<<<< HEAD
       const prevLab = await LabProfileModel.findOne({ providerId: provider._id }).lean();
       const update: Record<string, unknown> = {};
       if (city) {
@@ -155,6 +175,15 @@ export async function PATCH(
           : `Updated ${provider.type} (${provider.slug})`,
       details: { type: provider.type, status, isVerified, fees, city, clinicName, labName },
     });
+=======
+      const update: Record<string, unknown> = {};
+      if (city) update.city = city;
+      if (labName) update.labName = labName;
+      await LabProfileModel.updateOne({ providerId: provider._id }, { $set: update });
+    }
+
+    revalidatePublicSite();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
     return ok({
       id: provider._id.toString(),
@@ -192,6 +221,7 @@ export async function DELETE(
     ]);
 
     revalidatePublicSite();
+<<<<<<< HEAD
     await logAdminAction({
       adminId: guard.user.userId,
       adminEmail: guard.user.email,
@@ -200,6 +230,8 @@ export async function DELETE(
       targetId: id,
       summary: `Deleted ${provider.type} provider (${provider.slug})`,
     });
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
     return ok({ deleted: true });
   } catch (error) {

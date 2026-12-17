@@ -1,9 +1,16 @@
 'use client';
 
+<<<<<<< HEAD
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { LogoutConfirmModal } from '@/views/components/LogoutConfirmModal/LogoutConfirmModal';
 import { WorkspaceShell } from '@/views/panel/WorkspaceShell';
+=======
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 const ADMIN_NAV = [
@@ -20,7 +27,10 @@ const ADMIN_NAV = [
   { href: '/admin/reviews', label: 'Reviews' },
   { href: '/admin/cms', label: 'CMS & Ads' },
   { href: '/admin/settings', label: 'Site Settings' },
+<<<<<<< HEAD
   { href: '/admin/audit-logs', label: 'Audit Logs' },
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   { href: '/admin/profile', label: 'My Profile' },
 ];
 
@@ -140,6 +150,7 @@ function renderNavIcon(href: string) {
           <circle cx="12" cy="7" r="4" />
         </svg>
       );
+<<<<<<< HEAD
     case '/admin/audit-logs':
       return (
         <svg {...props}>
@@ -148,6 +159,8 @@ function renderNavIcon(href: string) {
           <path d="M12 9v6" />
         </svg>
       );
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     default:
       return (
         <svg {...props}>
@@ -160,12 +173,17 @@ function renderNavIcon(href: string) {
 
 export function AdminShell({
   userName,
+<<<<<<< HEAD
+=======
+  userEmail,
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   children,
 }: {
   userName: string;
   userEmail: string;
   children: React.ReactNode;
 }) {
+<<<<<<< HEAD
   const router = useRouter();
 
   const [showLogoutModal, setShowLogoutModal] = useState(false);
@@ -181,10 +199,25 @@ export function AdminShell({
       setLoggingOut(false);
       setShowLogoutModal(false);
     }
+=======
+  const pathname = usePathname();
+  const router = useRouter();
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
+
+  const handleLogout = async () => {
+    await fetch('/api/auth/logout', { method: 'POST' });
+    router.push('/login');
+    router.refresh();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   return (
     <div className={styles.shell}>
+<<<<<<< HEAD
       <WorkspaceShell
         name="Administration"
         items={ADMIN_NAV}
@@ -201,6 +234,61 @@ export function AdminShell({
         onCancel={() => setShowLogoutModal(false)}
         onConfirm={handleLogout}
       />
+=======
+      <aside className={styles.sidebar}>
+        <div>
+          <div className={styles.sidebarHeader}>
+            <Link
+              href="/"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                padding: '0.2rem 0',
+              }}
+              title="Go to DoctorSetu Website"
+            >
+              <Image
+                src="/logo.png"
+                alt="DoctorSetu"
+                width={144}
+                height={38}
+                style={{ width: 'auto', height: '36px', objectFit: 'contain' }}
+              />
+            </Link>
+          </div>
+
+          <nav className={styles.navList} style={{ marginTop: '0.75rem' }}>
+            {ADMIN_NAV.map((item) => {
+              const active = (pendingHref ?? pathname) === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => {
+                    if (pathname !== item.href) setPendingHref(item.href);
+                  }}
+                  className={`${styles.navLink} ${active ? styles.navLinkActive : ''}`}
+                >
+                  <span>{renderNavIcon(item.href)}</span>
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        <button type="button" className={styles.logoutBtn} onClick={handleLogout}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Logout</span>
+        </button>
+      </aside>
+
+      <div className={styles.main}>{children}</div>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     </div>
   );
 }

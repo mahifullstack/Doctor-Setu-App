@@ -50,7 +50,11 @@ export default function AdminProfilePage() {
       </div>
 
       {loading ? (
+<<<<<<< HEAD
         <div className={styles.card} role="status">Loading profile...</div>
+=======
+        <div className={styles.card}>Loading profile...</div>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       ) : (
         <div className={styles.card} style={{ maxWidth: '720px' }}>
           <div
@@ -100,7 +104,11 @@ export default function AdminProfilePage() {
           <div
             style={{
               display: 'grid',
+<<<<<<< HEAD
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
+=======
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               gap: '1rem',
               marginBottom: '1.35rem',
             }}

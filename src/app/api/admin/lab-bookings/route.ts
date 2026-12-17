@@ -2,7 +2,10 @@ import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requireAdmin } from '@/lib/admin-guard';
+<<<<<<< HEAD
 import { logAdminAction } from '@/lib/audit-log';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import {
   LabBookingModel,
   LabProfileModel,
@@ -71,9 +74,12 @@ export async function PATCH(req: Request) {
     }
 
     await connectDB();
+<<<<<<< HEAD
     const existing = await LabBookingModel.findById(parsed.data.id).lean();
     if (!existing) return fail('Lab booking not found', 404);
 
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const updated = await LabBookingModel.findByIdAndUpdate(
       parsed.data.id,
       { $set: { status: parsed.data.status } },
@@ -81,6 +87,7 @@ export async function PATCH(req: Request) {
     );
     if (!updated) return fail('Lab booking not found', 404);
 
+<<<<<<< HEAD
     await logAdminAction({
       adminId: guard.user.userId,
       adminEmail: guard.user.email,
@@ -91,6 +98,8 @@ export async function PATCH(req: Request) {
       details: { status: updated.status },
     });
 
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok({ id: updated._id.toString(), status: updated.status });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to update lab booking';

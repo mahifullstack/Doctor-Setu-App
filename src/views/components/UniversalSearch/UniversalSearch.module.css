@@ -164,6 +164,7 @@
   }
 }
 
+<<<<<<< HEAD
 
 .searchBar {
   border-radius: var(--radius-md);
@@ -189,3 +190,5 @@
 .resultItem {
   overflow-wrap: anywhere;
 }
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb

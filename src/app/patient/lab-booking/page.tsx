@@ -1,8 +1,11 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
 import { SearchableSelect } from '@/views/components/SearchableSelect/SearchableSelect';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface LabOption {
@@ -14,32 +17,48 @@ interface LabOption {
 }
 
 export default function PatientLabBookingPage() {
+<<<<<<< HEAD
   const { showToast } = useToast();
   const [labs, setLabs] = useState<LabOption[]>([]);
   const [labId, setLabId] = useState('');
   const [testQuery, setTestQuery] = useState('');
+=======
+  const [labs, setLabs] = useState<LabOption[]>([]);
+  const [labId, setLabId] = useState('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [selectedTestIds, setSelectedTestIds] = useState<string[]>([]);
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [collectionType, setCollectionType] = useState<'home' | 'visit'>('home');
   const [address, setAddress] = useState('');
+<<<<<<< HEAD
 
   useEffect(() => {
     const requestedLabId = new URLSearchParams(window.location.search).get('labId');
+=======
+  const [msg, setMsg] = useState('');
+
+  useEffect(() => {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     fetch('/api/patient/lab-bookings')
       .then((res) => res.json())
       .then((json: { success: boolean; data: { labs: LabOption[] } | null }) => {
         if (json.success && json.data?.labs) {
           setLabs(json.data.labs);
+<<<<<<< HEAD
           if (requestedLabId && json.data.labs.some((l) => l.id === requestedLabId)) {
             setLabId(requestedLabId);
           } else if (json.data.labs.length > 0) {
             setLabId(json.data.labs[0].id);
           }
+=======
+          if (json.data.labs.length > 0) setLabId(json.data.labs[0].id);
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         }
       });
   }, []);
 
   const currentLab = labs.find((l) => l.id === labId);
+<<<<<<< HEAD
   const normalizedTestQuery = testQuery.trim().toLowerCase();
   const filteredTests = (currentLab?.tests || []).filter((t) => {
     if (!normalizedTestQuery) return true;
@@ -48,6 +67,8 @@ export default function PatientLabBookingPage() {
       t.sampleType.toLowerCase().includes(normalizedTestQuery)
     );
   });
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const toggleTest = (id: string) => {
     setSelectedTestIds((prev) =>
@@ -57,6 +78,7 @@ export default function PatientLabBookingPage() {
 
   const handleBook = async (e: FormEvent) => {
     e.preventDefault();
+<<<<<<< HEAD
     if (!labId) {
       showToast('Please select a laboratory.', 'error');
       return;
@@ -73,6 +95,9 @@ export default function PatientLabBookingPage() {
       showToast('Please add your pickup address.', 'error');
       return;
     }
+=======
+    setMsg('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const res = await fetch('/api/patient/lab-bookings', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -84,10 +109,17 @@ export default function PatientLabBookingPage() {
       error: string | null;
     };
     if (json.success && json.data) {
+<<<<<<< HEAD
       showToast(`Lab booking confirmed (${json.data.bookingId}) — Total ₹${json.data.totalAmount}`, 'success');
       setSelectedTestIds([]);
     } else {
       showToast(json.error || 'Booking failed', 'error');
+=======
+      setMsg(`Lab booking confirmed (${json.data.bookingId}) — Total ₹${json.data.totalAmount}`);
+      setSelectedTestIds([]);
+    } else {
+      setMsg(json.error || 'Booking failed');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     }
   };
 
@@ -97,6 +129,7 @@ export default function PatientLabBookingPage() {
         <h1 className={styles.pageTitle}>Lab Test Booking</h1>
       </div>
 
+<<<<<<< HEAD
       <div className={styles.card} style={{ maxWidth: '640px' }}>
         <form onSubmit={handleBook} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
           <div>
@@ -174,6 +207,63 @@ export default function PatientLabBookingPage() {
           )}
 
           <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`}>
+=======
+      {msg && (
+        <div className={styles.card} style={{ background: 'var(--primary-green-light)', color: 'var(--primary-green-dark)', fontWeight: 600 }}>
+          {msg}
+        </div>
+      )}
+
+      <div className={styles.card} style={{ maxWidth: '640px' }}>
+        <form onSubmit={handleBook} style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+          <select
+            className={styles.select}
+            value={labId}
+            onChange={(e) => {
+              setLabId(e.target.value);
+              setSelectedTestIds([]);
+            }}
+          >
+            {labs.map((l) => (
+              <option key={l.id} value={l.id}>
+                {l.name} ({l.city})
+              </option>
+            ))}
+          </select>
+
+          <div>
+            <div style={{ fontSize: '0.84rem', fontWeight: 600, marginBottom: '0.4rem' }}>Select Tests</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+              {(currentLab?.tests || []).map((t) => (
+                <label key={t.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.5rem 0.75rem', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
+                  <span>
+                    <input
+                      type="checkbox"
+                      checked={selectedTestIds.includes(t.id)}
+                      onChange={() => toggleTest(t.id)}
+                    />{' '}
+                    {t.name} ({t.sampleType})
+                  </span>
+                  <strong>₹{t.price}</strong>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+            <input type="date" className={styles.input} value={date} onChange={(e) => setDate(e.target.value)} required />
+            <select className={styles.select} value={collectionType} onChange={(e) => setCollectionType(e.target.value as 'home' | 'visit')}>
+              <option value="home">Home Sample Collection</option>
+              <option value="visit">Visit Lab Center</option>
+            </select>
+          </div>
+
+          {collectionType === 'home' && (
+            <input className={styles.input} placeholder="Pickup Address" value={address} onChange={(e) => setAddress(e.target.value)} required />
+          )}
+
+          <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`} disabled={selectedTestIds.length === 0}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             Confirm Lab Booking
           </button>
         </form>

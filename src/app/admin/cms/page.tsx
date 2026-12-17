@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
 import type { Doctor } from '@/models';
 import { SearchableSelect } from '@/views/components/SearchableSelect/SearchableSelect';
@@ -31,6 +32,15 @@ interface CmsPayload {
   testimonials: { id: string; name: string; role: string; quote: string; rating: number }[];
   pages: { id: string; slug: string; title: string; content: string }[];
   settings?: Record<string, string>;
+=======
+import styles from '@/views/panel/Panel.module.css';
+
+interface CmsPayload {
+  banners: { id: string; title: string; subtitle: string; imageUrl: string; linkUrl: string }[];
+  faqs: { id: string; question: string; answer: string }[];
+  testimonials: { id: string; name: string; role: string; quote: string; rating: number }[];
+  pages: { id: string; slug: string; title: string; content: string }[];
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 }
 
 const DEFAULT_SLOT_THUMBNAILS = [
@@ -53,15 +63,20 @@ function safePreviewUrl(raw: string | undefined, slotIndex: number): string {
 }
 
 export default function AdminCmsPage() {
+<<<<<<< HEAD
   const { showToast } = useToast();
   const [tab, setTab] = useState<'banner' | 'hero' | 'featured-doctor' | 'faq' | 'testimonial' | 'page'>('banner');
   const [doctorsList, setDoctorsList] = useState<Doctor[]>([]);
   const [featuredDoctorId, setFeaturedDoctorId] = useState('');
+=======
+  const [tab, setTab] = useState<'banner' | 'faq' | 'testimonial' | 'page'>('banner');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [cms, setCms] = useState<CmsPayload>({
     banners: [],
     faqs: [],
     testimonials: [],
     pages: [],
+<<<<<<< HEAD
     settings: {},
   });
 
@@ -95,16 +110,26 @@ export default function AdminCmsPage() {
   const [smallText, setSmallText] = useState('');
   const [imageBadge, setImageBadge] = useState('');
   const [imageBadgePos, setImageBadgePos] = useState<'top' | 'bottom'>('bottom');
+=======
+  });
+
+  // Form fields
+  const [title, setTitle] = useState('');
+  const [subtitle, setSubtitle] = useState('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [imageUrl, setImageUrl] = useState('');
   const [linkUrl, setLinkUrl] = useState('');
   const [bannerFile, setBannerFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+<<<<<<< HEAD
   // 3 Main Ad Section Priorities (1, 2, 3)
   const [sec1Priority, setSec1Priority] = useState('1');
   const [sec2Priority, setSec2Priority] = useState('2');
   const [sec3Priority, setSec3Priority] = useState('3');
 
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
   const [tName, setTName] = useState('');
@@ -114,6 +139,7 @@ export default function AdminCmsPage() {
   const [pTitle, setPTitle] = useState('');
   const [pContent, setPContent] = useState('');
   const [saving, setSaving] = useState(false);
+<<<<<<< HEAD
 
 
   const syncHeroFromSettings = useCallback((s?: Record<string, string>) => {
@@ -131,21 +157,30 @@ export default function AdminCmsPage() {
       setFeaturedDoctorId(s.featuredVisualizerDoctorId);
     }
   }, []);
+=======
+  const [statusMsg, setStatusMsg] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const load = useCallback(async () => {
     const res = await fetch('/api/admin/cms');
     const json = (await res.json()) as { success: boolean; data: CmsPayload | null };
+<<<<<<< HEAD
     if (json.success && json.data) {
       setCms(json.data);
       syncHeroFromSettings(json.data.settings);
     }
   }, [syncHeroFromSettings]);
+=======
+    if (json.success && json.data) setCms(json.data);
+  }, []);
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   useEffect(() => {
     let active = true;
     fetch('/api/admin/cms')
       .then((res) => res.json())
       .then((json: { success: boolean; data: CmsPayload | null }) => {
+<<<<<<< HEAD
         if (active && json.success && json.data) {
           setCms(json.data);
           syncHeroFromSettings(json.data.settings);
@@ -158,20 +193,32 @@ export default function AdminCmsPage() {
         if (active && json.success && Array.isArray(json.data?.doctors)) {
           setDoctorsList(json.data.doctors);
         }
+=======
+        if (active && json.success && json.data) setCms(json.data);
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       })
       .catch(() => {});
     return () => {
       active = false;
     };
+<<<<<<< HEAD
   }, [syncHeroFromSettings]);
+=======
+  }, []);
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSaving(true);
+<<<<<<< HEAD
+=======
+    setStatusMsg(null);
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
     try {
       let res: Response;
 
+<<<<<<< HEAD
       if (tab === 'hero') {
         const fd = new FormData();
         fd.append('kind', 'hero-cards');
@@ -245,6 +292,25 @@ export default function AdminCmsPage() {
           payload = { kind: 'testimonial', name: tName, role: tRole, quote: tQuote, rating: 5 };
         } else if (tab === 'featured-doctor') {
           payload = { kind: 'settings', items: { featuredVisualizerDoctorId: featuredDoctorId } };
+=======
+      if (tab === 'banner' && bannerFile) {
+        const fd = new FormData();
+        fd.append('kind', 'banner');
+        fd.append('title', title);
+        fd.append('subtitle', subtitle);
+        fd.append('imageUrl', imageUrl);
+        fd.append('linkUrl', linkUrl);
+        fd.append('image', bannerFile);
+        res = await fetch('/api/admin/cms', { method: 'POST', body: fd });
+      } else {
+        let payload: Record<string, unknown> = {};
+        if (tab === 'banner') {
+          payload = { kind: 'banner', title, subtitle, imageUrl, linkUrl };
+        } else if (tab === 'faq') {
+          payload = { kind: 'faq', question, answer };
+        } else if (tab === 'testimonial') {
+          payload = { kind: 'testimonial', name: tName, role: tRole, quote: tQuote, rating: 5 };
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         } else {
           payload = { kind: 'page', slug: pSlug, title: pTitle, content: pContent };
         }
@@ -258,6 +324,7 @@ export default function AdminCmsPage() {
 
       const json = (await res.json()) as { success: boolean; error?: string };
       if (!res.ok || !json.success) {
+<<<<<<< HEAD
         showToast(json.error || 'Failed to save CMS entry.', 'error');
         return;
       }
@@ -276,6 +343,14 @@ export default function AdminCmsPage() {
       setImageBadge('');
       setImageBadgePos('bottom');
       setIsPriorityCard(false);
+=======
+        setStatusMsg({ type: 'err', text: json.error || 'Failed to save CMS entry.' });
+        return;
+      }
+
+      setTitle('');
+      setSubtitle('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       setImageUrl('');
       setLinkUrl('');
       setBannerFile(null);
@@ -287,6 +362,7 @@ export default function AdminCmsPage() {
       setPSlug('');
       setPTitle('');
       setPContent('');
+<<<<<<< HEAD
       setHeroCard1File(null);
       setHeroCard2File(null);
       setHeroCard3File(null);
@@ -294,12 +370,16 @@ export default function AdminCmsPage() {
       setHeroCard2Preview('');
       setHeroCard3Preview('');
       showToast(`Saved ${tab} and updated live site.`, 'success');
+=======
+      setStatusMsg({ type: 'ok', text: `Saved ${tab} and updated live site.` });
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       await load();
     } finally {
       setSaving(false);
     }
   };
 
+<<<<<<< HEAD
   const resetBannerForm = () => {
     setEditingBannerId(null);
     setStatusBadge('');
@@ -348,10 +428,14 @@ export default function AdminCmsPage() {
     if (!window.confirm(`Are you sure you want to delete this ${kind}?`)) {
       return;
     }
+=======
+  const remove = async (kind: string, id: string) => {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     await fetch(`/api/admin/cms?kind=${kind}&id=${id}`, { method: 'DELETE' });
     load();
   };
 
+<<<<<<< HEAD
   const setPriorityCard = async (id: string) => {
     const res = await fetch('/api/admin/cms', {
       method: 'PATCH',
@@ -395,6 +479,8 @@ export default function AdminCmsPage() {
     }
   };
 
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   return (
     <div>
       <div className={styles.pageHeader}>
@@ -405,6 +491,7 @@ export default function AdminCmsPage() {
       </div>
 
       <div className={styles.toolbar}>
+<<<<<<< HEAD
         {(['banner', 'hero', 'featured-doctor', 'faq', 'testimonial', 'page'] as const).map((t) => (
           <button
             key={t}
@@ -420,10 +507,24 @@ export default function AdminCmsPage() {
               : t === 'featured-doctor'
                 ? 'FEATURED DOCTOR'
                 : t.toUpperCase()}
+=======
+        {(['banner', 'faq', 'testimonial', 'page'] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            className={`${styles.btn} ${tab === t ? styles.btnPrimary : ''}`}
+            onClick={() => {
+              setTab(t);
+              setStatusMsg(null);
+            }}
+          >
+            {t.toUpperCase()}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           </button>
         ))}
       </div>
 
+<<<<<<< HEAD
       <div className={styles.card}>
         <h2 className={styles.cardTitle}>
           {tab === 'hero'
@@ -651,10 +752,37 @@ export default function AdminCmsPage() {
               <input
                 className={styles.input}
                 placeholder="Main Topic Title *"
+=======
+      {statusMsg && (
+        <div
+          className={styles.card}
+          style={{
+            background: statusMsg.type === 'ok' ? 'var(--primary-green-light)' : '#fef2f2',
+            color: statusMsg.type === 'ok' ? 'var(--primary-green-dark)' : '#b91c1c',
+            fontWeight: 600,
+          }}
+        >
+          {statusMsg.text}
+        </div>
+      )}
+
+      <div className={styles.card}>
+        <h2 className={styles.cardTitle}>Add {tab.toUpperCase()}</h2>
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          {tab === 'banner' && (
+            <>
+              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>
+                Banners 1–5 customize the 4 homepage Big Banner ad placements (1: Spotlight after Doctors, 2 &amp; 5: Partner Cards after Labs, 3: Dark Wellness Campaign after Analytics, 4: Family Care Banner after Reports). Leave image empty to keep the built-in banner artwork.
+              </p>
+              <input
+                className={styles.input}
+                placeholder="Ad Headline / Banner Title *"
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
               />
+<<<<<<< HEAD
               <div>
                 <textarea
                   className={styles.textarea}
@@ -744,11 +872,26 @@ export default function AdminCmsPage() {
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.3rem', color: 'var(--text-muted)' }}>
                     Upload Card Image * (JPG / PNG / WEBP, max 5MB)
+=======
+              <input
+                className={styles.input}
+                placeholder="Ad Description / Subtitle"
+                value={subtitle}
+                onChange={(e) => setSubtitle(e.target.value)}
+              />
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.3rem', color: 'var(--text-muted)' }}>
+                    Upload Banner Image (JPG / PNG / WEBP, max 5MB)
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   </label>
                   <input
                     ref={fileInputRef}
                     type="file"
+<<<<<<< HEAD
                     aria-label="Upload banner image"
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     accept="image/jpeg,image/png,image/webp"
                     className={styles.input}
                     style={{ width: '100%' }}
@@ -757,7 +900,11 @@ export default function AdminCmsPage() {
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 600, marginBottom: '0.3rem', color: 'var(--text-muted)' }}>
+<<<<<<< HEAD
                     Or Image URL (optional)
+=======
+                    Or Banner Image URL (optional)
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   </label>
                   <input
                     className={styles.input}
@@ -768,6 +915,7 @@ export default function AdminCmsPage() {
                   />
                 </div>
               </div>
+<<<<<<< HEAD
 
               <input
                 className={styles.input}
@@ -859,10 +1007,25 @@ export default function AdminCmsPage() {
                 <span>Answer</span>
                 <textarea className={styles.textarea} placeholder="Answer" value={answer} onChange={(e) => setAnswer(e.target.value)} required />
               </label>
+=======
+              <input
+                className={styles.input}
+                placeholder="Target Link URL (optional, e.g. /patient/lab-booking or /#doctor-booking)"
+                value={linkUrl}
+                onChange={(e) => setLinkUrl(e.target.value)}
+              />
+            </>
+          )}
+          {tab === 'faq' && (
+            <>
+              <input className={styles.input} placeholder="Question" value={question} onChange={(e) => setQuestion(e.target.value)} required />
+              <textarea className={styles.textarea} placeholder="Answer" value={answer} onChange={(e) => setAnswer(e.target.value)} required />
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             </>
           )}
           {tab === 'testimonial' && (
             <>
+<<<<<<< HEAD
               <label className={styles.field}>
                 <span>Patient name</span>
                 <input className={styles.input} placeholder="Patient Name" value={tName} onChange={(e) => setTName(e.target.value)} required />
@@ -875,10 +1038,16 @@ export default function AdminCmsPage() {
                 <span>Testimonial quote</span>
                 <textarea className={styles.textarea} placeholder="Testimonial Quote" value={tQuote} onChange={(e) => setTQuote(e.target.value)} required />
               </label>
+=======
+              <input className={styles.input} placeholder="Patient Name" value={tName} onChange={(e) => setTName(e.target.value)} required />
+              <input className={styles.input} placeholder="Role / City" value={tRole} onChange={(e) => setTRole(e.target.value)} />
+              <textarea className={styles.textarea} placeholder="Testimonial Quote" value={tQuote} onChange={(e) => setTQuote(e.target.value)} required />
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             </>
           )}
           {tab === 'page' && (
             <>
+<<<<<<< HEAD
               <label className={styles.field}>
                 <span>Page slug</span>
                 <input className={styles.input} placeholder="Page Slug (e.g. about-us)" value={pSlug} onChange={(e) => setPSlug(e.target.value)} required />
@@ -906,10 +1075,22 @@ export default function AdminCmsPage() {
                 Cancel Edit
               </button>
             )}
+=======
+              <input className={styles.input} placeholder="Page Slug (e.g. about-us)" value={pSlug} onChange={(e) => setPSlug(e.target.value)} required />
+              <input className={styles.input} placeholder="Page Title" value={pTitle} onChange={(e) => setPTitle(e.target.value)} required />
+              <textarea className={styles.textarea} placeholder="Page Content" value={pContent} onChange={(e) => setPContent(e.target.value)} required />
+            </>
+          )}
+          <div>
+            <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`} disabled={saving}>
+              {saving ? 'Saving...' : `Save ${tab}`}
+            </button>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           </div>
         </form>
       </div>
 
+<<<<<<< HEAD
       {tab !== 'hero' && (
         <div className={styles.card}>
           <h2 className={styles.cardTitle}>Existing {tab.toUpperCase()}s</h2>
@@ -926,10 +1107,29 @@ export default function AdminCmsPage() {
                   borderBottom: '1px solid var(--border-light)',
                 }}
               >
+=======
+      <div className={styles.card}>
+        <h2 className={styles.cardTitle}>Existing {tab.toUpperCase()}s</h2>
+        {tab === 'banner' &&
+          cms.banners.map((b, idx) => (
+            <div
+              key={b.id}
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '0.85rem',
+                padding: '0.75rem 0',
+                borderBottom: '1px solid var(--border-light)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 <Image
                   src={safePreviewUrl(b.imageUrl, idx)}
                   alt={b.title}
                   width={112}
+<<<<<<< HEAD
                   height={72}
                   style={{
                     width: '112px',
@@ -996,6 +1196,48 @@ export default function AdminCmsPage() {
             ))}
         </div>
       )}
+=======
+                  height={64}
+                  style={{ objectFit: 'cover', borderRadius: '8px', flexShrink: 0, border: '1px solid var(--border-light)' }}
+                />
+                <div>
+                  <span className={`${styles.pill} ${styles.pillApproved}`} style={{ marginRight: '0.5rem' }}>
+                    Ad Slot {idx + 1}
+                  </span>
+                  <strong>{b.title}</strong>
+                  {b.subtitle ? ` — ${b.subtitle}` : ''}
+                  <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
+                    Image: {b.imageUrl?.trim() || 'Using built-in slot banner artwork'}
+                    {b.linkUrl ? ` • Link: ${b.linkUrl}` : ''}
+                  </div>
+                </div>
+              </div>
+              <button type="button" className={`${styles.btn} ${styles.btnDanger}`} onClick={() => remove('banner', b.id)}>Delete</button>
+            </div>
+          ))}
+        {tab === 'faq' &&
+          cms.faqs.map((f) => (
+            <div key={f.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.6rem 0', borderBottom: '1px solid var(--border-light)' }}>
+              <div><strong>{f.question}</strong><div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>{f.answer}</div></div>
+              <button type="button" className={`${styles.btn} ${styles.btnDanger}`} onClick={() => remove('faq', f.id)}>Delete</button>
+            </div>
+          ))}
+        {tab === 'testimonial' &&
+          cms.testimonials.map((t) => (
+            <div key={t.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.6rem 0', borderBottom: '1px solid var(--border-light)' }}>
+              <div><strong>{t.name}</strong> ({t.role}): “{t.quote}”</div>
+              <button type="button" className={`${styles.btn} ${styles.btnDanger}`} onClick={() => remove('testimonial', t.id)}>Delete</button>
+            </div>
+          ))}
+        {tab === 'page' &&
+          cms.pages.map((p) => (
+            <div key={p.id} style={{ display: 'flex', justifyContent: 'space-between', padding: '0.6rem 0', borderBottom: '1px solid var(--border-light)' }}>
+              <div><strong>{p.title}</strong> (/{p.slug})</div>
+              <button type="button" className={`${styles.btn} ${styles.btnDanger}`} onClick={() => remove('page', p.id)}>Delete</button>
+            </div>
+          ))}
+      </div>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     </div>
   );
 }

@@ -2,7 +2,10 @@ import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requireAdmin, revalidatePublicSite } from '@/lib/admin-guard';
+<<<<<<< HEAD
 import { logAdminAction } from '@/lib/audit-log';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { ensureDefaultLabCategories } from '@/lib/lab-categories';
 import { LabCategoryModel } from '@/models/db';
 
@@ -84,6 +87,7 @@ export async function POST(req: Request) {
     });
 
     revalidatePublicSite();
+<<<<<<< HEAD
     await logAdminAction({
       adminId: guard.user.userId,
       adminEmail: guard.user.email,
@@ -92,6 +96,8 @@ export async function POST(req: Request) {
       targetId: created._id.toString(),
       summary: `Created diagnostic category "${created.name}"`,
     });
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok(
       {
         id: created._id.toString(),

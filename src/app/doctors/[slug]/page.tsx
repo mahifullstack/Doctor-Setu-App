@@ -120,7 +120,11 @@ export default async function DoctorDetailPage({
   };
 
   return (
+<<<<<<< HEAD
     <main id="main-content" tabIndex={-1} style={{ padding: 'clamp(2.5rem, 5vw, 4.5rem) 1rem 4rem', overflowWrap: 'anywhere', minHeight: '80vh', background: 'var(--bg-cream)' }}>
+=======
+    <main style={{ padding: '7rem 1.25rem 4rem', minHeight: '80vh', background: 'var(--bg-cream)' }}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <div className="container" style={{ maxWidth: '980px' }}>
         <Link
           href="/#doctor-booking"
@@ -167,7 +171,11 @@ export default async function DoctorDetailPage({
               )}
             </div>
 
+<<<<<<< HEAD
             <div style={{ flex: '1 1 240px', minWidth: 0 }}>
+=======
+            <div style={{ flex: 1, minWidth: '240px' }}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               <span
                 style={{
                   display: 'inline-block',
@@ -204,7 +212,11 @@ export default async function DoctorDetailPage({
 
           <hr style={{ margin: '1.75rem 0', border: 'none', borderTop: '1px solid var(--border-light)' }} />
 
+<<<<<<< HEAD
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.5rem' }}>
+=======
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <div>
               <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '0.5rem' }}>Clinic & Location</h3>
               <p style={{ fontWeight: 600 }}>{profile.clinicName}</p>

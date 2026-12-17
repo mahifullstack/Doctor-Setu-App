@@ -9,12 +9,18 @@ export async function GET() {
 
   try {
     await connectDB();
+<<<<<<< HEAD
     const [list, patientUser] = await Promise.all([
       PrescriptionModel.find({ patientId: guard.user.userId })
         .sort({ createdAt: -1 })
         .lean(),
       UserModel.findById(guard.user.userId).select('name').lean(),
     ]);
+=======
+    const list = await PrescriptionModel.find({ patientId: guard.user.userId })
+      .sort({ createdAt: -1 })
+      .lean();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
     const providers = await ProviderModel.find({
       _id: { $in: list.map((p) => p.doctorId) },
@@ -30,7 +36,10 @@ export async function GET() {
     return ok(
       list.map((p) => ({
         id: p._id.toString(),
+<<<<<<< HEAD
         patientName: patientUser?.name || 'Patient',
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         doctorName: docMap.get(p.doctorId.toString()) || 'Doctor',
         diagnosis: p.diagnosis,
         medicines: p.medicines,

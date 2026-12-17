@@ -1,6 +1,10 @@
 'use client';
 
+<<<<<<< HEAD
 import React, { useEffect, useState } from 'react';
+=======
+import React, { useState } from 'react';
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { useRouter } from 'next/navigation';
 import { Doctor, Speciality, Lab } from '@/models';
 import type {
@@ -46,6 +50,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const router = useRouter();
   const [selectedDoctorForBooking, setSelectedDoctorForBooking] = useState<Doctor | null>(null);
   const [selectedLabForBooking, setSelectedLabForBooking] = useState<Lab | null>(null);
+<<<<<<< HEAD
   const [isLoggedInPatient, setIsLoggedInPatient] = useState(false);
 
   useEffect(() => {
@@ -83,6 +88,29 @@ export const HomeView: React.FC<HomeViewProps> = ({
       router.push('/patient/book');
     }
   };
+=======
+
+  const handleOpenGeneralBooking = () => {
+    if (initialDoctors[0]) {
+      setSelectedDoctorForBooking(initialDoctors[0]);
+    } else {
+      router.push('/patient/book');
+    }
+  };
+
+  const handleOpenGeneralLabBooking = () => {
+    if (verifiedLabs.length > 0) {
+      setSelectedLabForBooking(verifiedLabs[0]);
+    } else {
+      router.push('/patient/lab-booking');
+    }
+  };
+
+  return (
+    <main>
+      {/* 1. High-End Editorial Hero Section */}
+      <HeroSection onOpenBookingModal={handleOpenGeneralBooking} settings={settings} />
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const handleOpenGeneralLabBooking = () => {
     if (verifiedLabs.length > 0) {
@@ -114,10 +142,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
         onBookDoctor={(doc) => setSelectedDoctorForBooking(doc)}
       />
 
+<<<<<<< HEAD
       {/* Ad Placement 1 (Priority 1) */}
       <AdSection
         sectionSlot={orderedAdSlots[0].slot}
         cards={banners}
+=======
+      {/* Ad Placement 1: Diagnostic Checkup Spotlight Offer */}
+      <AdSection
+        placement="spotlight"
+        banner={banners[0]}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         onBookDoctor={handleOpenGeneralBooking}
         onBookLab={handleOpenGeneralLabBooking}
       />
@@ -128,19 +163,41 @@ export const HomeView: React.FC<HomeViewProps> = ({
         onBookLab={(lab) => setSelectedLabForBooking(lab)}
       />
 
+<<<<<<< HEAD
       {/* 5. 3-Step Simple Process (Easy to understand right after Doctors & Labs) */}
       <HowItWorksSection />
 
+=======
+      {/* Ad Placement 2: Dual Healthcare Partner Showcase (Insurance + Pharmacy) */}
+      <AdSection
+        placement="dual-partners"
+        banner={banners[1]}
+        secondaryBanner={banners[4]}
+        onBookDoctor={handleOpenGeneralBooking}
+        onBookLab={handleOpenGeneralLabBooking}
+      />
+
+      {/* 5. 3-Step Simple Process (Easy to understand right after Doctors & Labs) */}
+      <HowItWorksSection />
+
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       {/* 6. Real-Time Graphical Analytics & Health Telemetry Charts */}
       <HealthAnalyticsSection
         onBookDoctorSlot={handleOpenGeneralBooking}
         onBookLabTest={handleOpenGeneralLabBooking}
       />
 
+<<<<<<< HEAD
       {/* Ad Placement 2 (Priority 2) */}
       <AdSection
         sectionSlot={orderedAdSlots[1].slot}
         cards={banners}
+=======
+      {/* Ad Placement 3: Specialist Wellness & Heart/Diabetes Drive */}
+      <AdSection
+        placement="wellness-dark"
+        banner={banners[2]}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         onBookDoctor={handleOpenGeneralBooking}
         onBookLab={handleOpenGeneralLabBooking}
       />
@@ -153,6 +210,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             : null
         }
         onSelectDoctor={(name) => {
+<<<<<<< HEAD
           const featuredDoc = settings?.featuredVisualizerDoctorId
             ? initialDoctors.find((d) => d.id === settings.featuredVisualizerDoctorId)
             : undefined;
@@ -162,6 +220,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               d.name.toLowerCase().includes(name.toLowerCase())
             ) ||
             initialDoctors[0];
+=======
+          const doc =
+            initialDoctors.find((d) =>
+              d.name.toLowerCase().includes(name.toLowerCase())
+            ) || initialDoctors[0];
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           setSelectedDoctorForBooking(doc);
         }}
       />
@@ -169,10 +233,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 8. 3D Smart WhatsApp Diagnostics & Digital Health Locker */}
       <SmartReport3DSection />
 
+<<<<<<< HEAD
       {/* Ad Placement 3 (Priority 3) */}
       <AdSection
         sectionSlot={orderedAdSlots[2].slot}
         cards={banners}
+=======
+      {/* Ad Placement 4: Family Care Pass & Partner Network Strip */}
+      <AdSection
+        placement="compact-strip"
+        banner={banners[3]}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         onBookDoctor={handleOpenGeneralBooking}
         onBookLab={handleOpenGeneralLabBooking}
       />

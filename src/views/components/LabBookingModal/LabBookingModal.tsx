@@ -1,7 +1,10 @@
 'use client';
 
+<<<<<<< HEAD
 import { Dialog } from '@/views/components/Dialog/Dialog';
 
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Lab } from '@/models';
@@ -137,8 +140,13 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
   };
 
   return (
+<<<<<<< HEAD
     <Dialog titleId="lab-booking-title" onDismiss={onClose}>
       <div className={styles.modalBox} style={{ maxWidth: '560px' }}>
+=======
+    <div className={styles.modalOverlay} onClick={onClose}>
+      <div className={styles.modalBox} style={{ maxWidth: '560px' }} onClick={(e) => e.stopPropagation()}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         <button className={styles.modalCloseBtn} onClick={onClose} aria-label="Close modal">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18" />
@@ -148,7 +156,11 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
 
         <div className={styles.modalHeaderBanner}>
           <span className={styles.modalEyebrow}>NABL Certified Diagnostic Booking</span>
+<<<<<<< HEAD
           <h3 id="lab-booking-title" className={styles.modalTitle}>Book Lab Test</h3>
+=======
+          <h3 className={styles.modalTitle}>Book Lab Test</h3>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           <div className={styles.doctorSummaryCard}>
             <div className={styles.doctorAvatarBadge} aria-hidden="true">
               {lab.name.slice(0, 2).toUpperCase()}
@@ -171,7 +183,11 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
             </div>
           ) : successMsg ? (
             <div className={styles.successWrap}>
+<<<<<<< HEAD
               <div className={styles.successAlert} role="status">
+=======
+              <div className={styles.successAlert}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={styles.successIcon} aria-hidden="true">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
@@ -184,12 +200,21 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
             </div>
           ) : (
             <form onSubmit={handleSubmit} className={styles.bookingForm}>
+<<<<<<< HEAD
               {errorMsg && <div className={styles.errorAlert} role="alert">{errorMsg}</div>}
 
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
                   <label className={styles.formLabel} htmlFor="lab-booking-name">Patient Full Name *</label>
                   <input id="lab-booking-name"
+=======
+              {errorMsg && <div className={styles.errorAlert}>{errorMsg}</div>}
+
+              <div className={styles.formRow}>
+                <div className={styles.formGroup}>
+                  <label className={styles.formLabel}>Patient Full Name *</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.formInput}
@@ -199,8 +224,13 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
                   />
                 </div>
                 <div className={styles.formGroup}>
+<<<<<<< HEAD
                   <label className={styles.formLabel} htmlFor="lab-booking-phone">Mobile Number *</label>
                   <input id="lab-booking-phone"
+=======
+                  <label className={styles.formLabel}>Mobile Number *</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="tel"
                     inputMode="numeric"
                     maxLength={10}
@@ -276,8 +306,13 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
 
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
+<<<<<<< HEAD
                   <label className={styles.formLabel} htmlFor="lab-booking-date">Preferred Date *</label>
                   <input id="lab-booking-date"
+=======
+                  <label className={styles.formLabel}>Preferred Date *</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="date"
                     required
                     className={styles.formInput}
@@ -287,8 +322,13 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
                   />
                 </div>
                 <div className={styles.formGroup}>
+<<<<<<< HEAD
                   <label className={styles.formLabel} htmlFor="lab-collection-type">Collection Type *</label>
                   <select id="lab-collection-type"
+=======
+                  <label className={styles.formLabel}>Collection Type *</label>
+                  <select
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     className={styles.formSelect}
                     value={collectionType}
                     onChange={(e) => setCollectionType(e.target.value as 'home' | 'visit')}
@@ -301,8 +341,13 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
 
               {collectionType === 'home' && (
                 <div className={styles.formGroup}>
+<<<<<<< HEAD
                   <label className={styles.formLabel} htmlFor="lab-pickup-address">Pickup Address *</label>
                   <input id="lab-pickup-address"
+=======
+                  <label className={styles.formLabel}>Pickup Address *</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.formInput}
@@ -324,7 +369,11 @@ export const LabBookingModal: React.FC<LabBookingModalProps> = ({ lab, onClose }
           )}
         </div>
       </div>
+<<<<<<< HEAD
     </Dialog>
+=======
+    </div>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   );
 };
 

@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface PaymentItem {
@@ -15,9 +18,15 @@ interface PaymentItem {
 }
 
 export default function PatientPaymentsPage() {
+<<<<<<< HEAD
   const { showToast } = useToast();
   const [rows, setRows] = useState<PaymentItem[]>([]);
   const [loading, setLoading] = useState(true);
+=======
+  const [rows, setRows] = useState<PaymentItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [msg, setMsg] = useState('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [payingId, setPayingId] = useState<string | null>(null);
 
   const load = async () => {
@@ -33,7 +42,11 @@ export default function PatientPaymentsPage() {
   }, []);
 
   const payNow = async (item: PaymentItem) => {
+<<<<<<< HEAD
     if (!window.confirm(`Proceed to pay ₹${item.fees} for appointment ${item.bookingId}?`)) return;
+=======
+    setMsg('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     setPayingId(item.id);
     try {
       const orderRes = await fetch('/api/payments/create-order', {
@@ -47,7 +60,11 @@ export default function PatientPaymentsPage() {
         error?: string;
       };
       if (!orderJson.success || !orderJson.data) {
+<<<<<<< HEAD
         showToast(orderJson.error || 'Could not initiate payment.', 'error');
+=======
+        setMsg(orderJson.error || 'Could not initiate payment.');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         setPayingId(null);
         return;
       }
@@ -64,16 +81,28 @@ export default function PatientPaymentsPage() {
       });
       const verifyJson = (await verifyRes.json()) as { success: boolean; error?: string };
       if (!verifyJson.success) {
+<<<<<<< HEAD
         showToast(verifyJson.error || 'Payment verification failed.', 'error');
+=======
+        setMsg(verifyJson.error || 'Payment verification failed.');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         setPayingId(null);
         return;
       }
 
+<<<<<<< HEAD
       showToast(`Payment completed (Test Mode) for ${item.bookingId}.`, 'success');
       setPayingId(null);
       load();
     } catch {
       showToast('Network error during payment.', 'error');
+=======
+      setMsg(`Payment completed (Test Mode) for ${item.bookingId}.`);
+      setPayingId(null);
+      load();
+    } catch {
+      setMsg('Network error during payment.');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       setPayingId(null);
     }
   };
@@ -106,13 +135,33 @@ export default function PatientPaymentsPage() {
         </div>
       </div>
 
+<<<<<<< HEAD
+=======
+      {msg && (
+        <div
+          className={styles.card}
+          style={{
+            background: 'var(--primary-green-light)',
+            color: 'var(--primary-green-dark)',
+            fontWeight: 600,
+          }}
+        >
+          {msg}
+        </div>
+      )}
+
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <div className={styles.card}>
         {loading ? (
           <p>Loading transactions...</p>
         ) : rows.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No transactions yet.</p>
         ) : (
+<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Payments table">
+=======
+          <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>

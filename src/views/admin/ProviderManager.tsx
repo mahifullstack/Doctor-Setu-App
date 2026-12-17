@@ -1,9 +1,13 @@
 'use client';
 
+<<<<<<< HEAD
 import { Dialog } from '@/views/components/Dialog/Dialog';
 
 import { useCallback, useEffect, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
+=======
+import { useCallback, useEffect, useState } from 'react';
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface ProviderListRow {
@@ -17,7 +21,10 @@ interface ProviderListRow {
 }
 
 export function ProviderManager({ providerType }: { providerType: 'doctor' | 'lab' }) {
+<<<<<<< HEAD
   const { showToast } = useToast();
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [rows, setRows] = useState<ProviderListRow[]>([]);
   const [statusFilter, setStatusFilter] = useState('all');
   const [q, setQ] = useState('');
@@ -41,6 +48,7 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
   }, [load]);
 
   const updateStatus = async (id: string, status: string) => {
+<<<<<<< HEAD
     if (
       (status === 'suspended' || status === 'rejected') &&
       !window.confirm(`Are you sure you want to ${status === 'suspended' ? 'suspend/block' : 'reject'} this provider?`)
@@ -48,10 +56,14 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
       return;
     }
     const res = await fetch(`/api/admin/providers/${id}`, {
+=======
+    await fetch(`/api/admin/providers/${id}`, {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
     });
+<<<<<<< HEAD
     const json = (await res.json()) as { success: boolean; error?: string };
     if (res.ok && json.success) {
       showToast(`Provider ${status} successfully.`, 'success');
@@ -63,10 +75,18 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
 
   const toggleVerified = async (id: string, isVerified: boolean) => {
     const res = await fetch(`/api/admin/providers/${id}`, {
+=======
+    load();
+  };
+
+  const toggleVerified = async (id: string, isVerified: boolean) => {
+    await fetch(`/api/admin/providers/${id}`, {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ isVerified }),
     });
+<<<<<<< HEAD
     const json = (await res.json()) as { success: boolean; error?: string };
     if (res.ok && json.success) {
       showToast(
@@ -77,10 +97,14 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
     } else {
       showToast(json.error || 'Failed to update verification badge.', 'error');
     }
+=======
+    load();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   const handleDelete = async (id: string) => {
     if (!confirm('Delete this provider permanently?')) return;
+<<<<<<< HEAD
     const res = await fetch(`/api/admin/providers/${id}`, { method: 'DELETE' });
     const json = (await res.json()) as { success: boolean; error?: string };
     if (res.ok && json.success) {
@@ -89,6 +113,10 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
     } else {
       showToast(json.error || 'Failed to delete provider.', 'error');
     }
+=======
+    await fetch(`/api/admin/providers/${id}`, { method: 'DELETE' });
+    load();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   const openEdit = (row: ProviderListRow) => {
@@ -100,7 +128,11 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
 
   const saveEdit = async () => {
     if (!editing) return;
+<<<<<<< HEAD
     const res = await fetch(`/api/admin/providers/${editing.id}`, {
+=======
+    await fetch(`/api/admin/providers/${editing.id}`, {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(
@@ -109,6 +141,7 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
           : { city: editCity, labName: editName }
       ),
     });
+<<<<<<< HEAD
     const json = (await res.json()) as { success: boolean; error?: string };
     if (res.ok && json.success) {
       showToast('Provider details updated successfully.', 'success');
@@ -117,6 +150,10 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
     } else {
       showToast(json.error || 'Failed to update provider details.', 'error');
     }
+=======
+    setEditing(null);
+    load();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   return (
@@ -143,7 +180,10 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
             onChange={(e) => setQ(e.target.value)}
           />
           <select
+<<<<<<< HEAD
             aria-label="Provider status"
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             className={styles.select}
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
@@ -161,7 +201,11 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
         ) : rows.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No records found.</p>
         ) : (
+<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Providers table">
+=======
+          <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -282,9 +326,15 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
       </div>
 
       {editing && (
+<<<<<<< HEAD
         <Dialog titleId="edit-provider-title" onDismiss={() => setEditing(null)}>
           <div className={styles.modalBox} style={{ maxWidth: '440px' }}>
             <h2 id="edit-provider-title" className={styles.cardTitle}>Edit Provider</h2>
+=======
+        <div className={styles.modalOverlay} onClick={() => setEditing(null)}>
+          <div className={styles.modalBox} style={{ maxWidth: '440px' }} onClick={(e) => e.stopPropagation()}>
+            <h2 className={styles.cardTitle}>Edit Provider</h2>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <label>
                 <div style={{ fontSize: '0.82rem', fontWeight: 600 }}>
@@ -312,7 +362,11 @@ export function ProviderManager({ providerType }: { providerType: 'doctor' | 'la
               </div>
             </div>
           </div>
+<<<<<<< HEAD
         </Dialog>
+=======
+        </div>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       )}
     </div>
   );

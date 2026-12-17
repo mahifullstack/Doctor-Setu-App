@@ -111,7 +111,11 @@ function PatientRegisterForm() {
             Sign up in seconds to book doctors and diagnostic tests.
           </p>
 
+<<<<<<< HEAD
           {error && <div className={styles.errorBox} role="alert">{error}</div>}
+=======
+          {error && <div className={styles.errorBox}>{error}</div>}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
           <form className={styles.form} onSubmit={handleSubmit}>
             <div className={styles.gridTwo}>
@@ -120,7 +124,11 @@ function PatientRegisterForm() {
                   Full Name
                 </label>
                 <input
+<<<<<<< HEAD
                   id="name" autoComplete="name"
+=======
+                  id="name"
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   type="text"
                   required
                   className={styles.input}
@@ -135,7 +143,11 @@ function PatientRegisterForm() {
                   Mobile Number
                 </label>
                 <input
+<<<<<<< HEAD
                   id="mobile" autoComplete="tel"
+=======
+                  id="mobile"
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   type="tel"
                   inputMode="numeric"
                   maxLength={10}
@@ -154,7 +166,11 @@ function PatientRegisterForm() {
                 Email Address
               </label>
               <input
+<<<<<<< HEAD
                 id="email" autoComplete="email"
+=======
+                id="email"
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 type="email"
                 required
                 className={styles.input}
@@ -170,7 +186,11 @@ function PatientRegisterForm() {
               </label>
               <div className={styles.inputWrap}>
                 <input
+<<<<<<< HEAD
                   id="password" autoComplete="new-password"
+=======
+                  id="password"
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   type={showPwd ? 'text' : 'password'}
                   required
                   minLength={6}
@@ -229,7 +249,11 @@ function PatientRegisterForm() {
 
 export default function PatientRegisterPage() {
   return (
+<<<<<<< HEAD
     <main id="main-content" tabIndex={-1} className={styles.authWrapper}>
+=======
+    <main className={styles.authWrapper}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <Suspense fallback={<div className={styles.authCard}>Loading...</div>}>
         <PatientRegisterForm />
       </Suspense>

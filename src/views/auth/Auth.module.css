@@ -220,7 +220,11 @@
 
 .gridThree {
   display: grid;
+<<<<<<< HEAD
   grid-template-columns: repeat(3, minmax(0, 1fr));
+=======
+  grid-template-columns: 1fr 1fr 1fr;
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   gap: 1rem;
 }
 
@@ -264,7 +268,11 @@
 
 .toggleRow {
   display: grid;
+<<<<<<< HEAD
   grid-template-columns: repeat(2, minmax(0, 1fr));
+=======
+  grid-template-columns: 1fr 1fr;
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   gap: 0.45rem;
   background: var(--bg-subtle);
   padding: 0.3rem;
@@ -305,12 +313,19 @@
 
 .gridTwo {
   display: grid;
+<<<<<<< HEAD
   grid-template-columns: repeat(2, minmax(0, 1fr));
+=======
+  grid-template-columns: 1fr 1fr;
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   gap: 1rem;
 }
 
 .field {
+<<<<<<< HEAD
   min-inline-size: 0;
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   display: flex;
   flex-direction: column;
   gap: 0.38rem;
@@ -658,6 +673,7 @@
   border-color: var(--primary-green);
   color: var(--primary-green-dark);
 }
+<<<<<<< HEAD
 
 .authWrapper {
   background: var(--bg-cream);
@@ -714,3 +730,5 @@
     padding-inline: 0.55rem;
   }
 }
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb

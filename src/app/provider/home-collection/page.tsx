@@ -1,7 +1,11 @@
 'use client';
 
+<<<<<<< HEAD
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
+=======
+import { useEffect, useState } from 'react';
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface HomeRow {
@@ -16,6 +20,7 @@ interface HomeRow {
 }
 
 export default function ProviderHomeCollectionPage() {
+<<<<<<< HEAD
   const { showToast } = useToast();
   const [rows, setRows] = useState<HomeRow[]>([]);
   const [forbidden, setForbidden] = useState(false);
@@ -25,6 +30,12 @@ export default function ProviderHomeCollectionPage() {
   const [dateFilter, setDateFilter] = useState('');
 
   const load = useCallback(async () => {
+=======
+  const [rows, setRows] = useState<HomeRow[]>([]);
+  const [forbidden, setForbidden] = useState(false);
+
+  const load = async () => {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const res = await fetch('/api/provider/lab-bookings');
     if (res.status === 403) {
       setForbidden(true);
@@ -34,6 +45,7 @@ export default function ProviderHomeCollectionPage() {
     if (json.success && json.data) {
       setRows(json.data.filter((r) => r.collectionType === 'home'));
     }
+<<<<<<< HEAD
   }, []);
 
   useEffect(() => {
@@ -96,11 +108,20 @@ export default function ProviderHomeCollectionPage() {
     setDateFilter('');
   };
 
+=======
+  };
+
+  useEffect(() => {
+    load();
+  }, []);
+
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   if (forbidden) return <div className={styles.card}>403 Forbidden: Lab access only.</div>;
 
   return (
     <div>
       <div className={styles.pageHeader}>
+<<<<<<< HEAD
         <div>
           <h1 className={styles.pageTitle}>Home Sample Collection Requests</h1>
           <p className={styles.pageSubtitle}>Search and filter doorstep sample pickup requests by status, date, or address.</p>
@@ -150,6 +171,15 @@ export default function ProviderHomeCollectionPage() {
           </p>
         ) : (
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Home collection table">
+=======
+        <h1 className={styles.pageTitle}>Home Sample Collection Requests</h1>
+      </div>
+      <div className={styles.card}>
+        {rows.length === 0 ? (
+          <p style={{ color: 'var(--text-muted)' }}>No home sample collection requests yet.</p>
+        ) : (
+          <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -162,13 +192,18 @@ export default function ProviderHomeCollectionPage() {
                 </tr>
               </thead>
               <tbody>
+<<<<<<< HEAD
                 {filteredRows.map((r) => (
+=======
+                {rows.map((r) => (
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   <tr key={r.id}>
                     <td style={{ fontWeight: 700 }}>{r.bookingId}</td>
                     <td>{r.patientName}</td>
                     <td>{r.patientMobile}</td>
                     <td>{r.address || 'Registered Address'}</td>
                     <td>{r.date}</td>
+<<<<<<< HEAD
                     <td>
                       <select
                         className={styles.select}
@@ -181,6 +216,9 @@ export default function ProviderHomeCollectionPage() {
                         <option value="report_ready">Report Ready</option>
                       </select>
                     </td>
+=======
+                    <td>{r.status}</td>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   </tr>
                 ))}
               </tbody>
@@ -191,3 +229,7 @@ export default function ProviderHomeCollectionPage() {
     </div>
   );
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb

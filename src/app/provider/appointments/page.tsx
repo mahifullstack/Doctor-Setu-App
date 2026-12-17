@@ -1,9 +1,13 @@
 'use client';
 
+<<<<<<< HEAD
 import { Dialog } from '@/views/components/Dialog/Dialog';
 
 import { useEffect, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
+=======
+import { useEffect, useState } from 'react';
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface ApptRow {
@@ -18,7 +22,10 @@ interface ApptRow {
 }
 
 export default function ProviderAppointmentsPage() {
+<<<<<<< HEAD
   const { showToast } = useToast();
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [rows, setRows] = useState<ApptRow[]>([]);
   const [forbidden, setForbidden] = useState(false);
   const [rescheduleTarget, setRescheduleTarget] = useState<ApptRow | null>(null);
@@ -40,6 +47,7 @@ export default function ProviderAppointmentsPage() {
   }, []);
 
   const updateAppt = async (id: string, patch: { status?: string; date?: string; time?: string }) => {
+<<<<<<< HEAD
     if (
       patch.status === 'cancelled' &&
       !window.confirm('Are you sure you want to reject/cancel this appointment?')
@@ -47,10 +55,14 @@ export default function ProviderAppointmentsPage() {
       return;
     }
     const res = await fetch('/api/provider/appointments', {
+=======
+    await fetch('/api/provider/appointments', {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, ...patch }),
     });
+<<<<<<< HEAD
     const json = (await res.json()) as { success: boolean; error?: string };
     if (res.ok && json.success) {
       showToast(
@@ -61,6 +73,9 @@ export default function ProviderAppointmentsPage() {
     } else {
       showToast(json.error || 'Failed to update appointment.', 'error');
     }
+=======
+    load();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   if (forbidden) {
@@ -80,7 +95,11 @@ export default function ProviderAppointmentsPage() {
         {rows.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No appointments yet.</p>
         ) : (
+<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Appointments table">
+=======
+          <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -195,9 +214,15 @@ export default function ProviderAppointmentsPage() {
       </div>
 
       {rescheduleTarget && (
+<<<<<<< HEAD
         <Dialog titleId="reschedule-title" onDismiss={() => setRescheduleTarget(null)}>
           <div className={styles.modalBox} style={{ maxWidth: '420px' }}>
             <h2 id="reschedule-title" className={styles.cardTitle}>Reschedule Appointment</h2>
+=======
+        <div className={styles.modalOverlay} onClick={() => setRescheduleTarget(null)}>
+          <div className={styles.modalBox} style={{ maxWidth: '420px' }} onClick={(e) => e.stopPropagation()}>
+            <h2 className={styles.cardTitle}>Reschedule Appointment</h2>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <input type="date" className={styles.input} value={newDate} onChange={(e) => setNewDate(e.target.value)} />
               <input type="text" className={styles.input} placeholder="e.g. 05:00 PM" value={newTime} onChange={(e) => setNewTime(e.target.value)} />
@@ -218,7 +243,11 @@ export default function ProviderAppointmentsPage() {
               </div>
             </div>
           </div>
+<<<<<<< HEAD
         </Dialog>
+=======
+        </div>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       )}
     </div>
   );

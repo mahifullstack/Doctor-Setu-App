@@ -2,7 +2,10 @@ import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requireAdmin, revalidatePublicSite } from '@/lib/admin-guard';
+<<<<<<< HEAD
 import { logAdminAction, buildFieldDiffs } from '@/lib/audit-log';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { AppointmentModel, ProviderModel, UserModel } from '@/models/db';
 
 const updateApptSchema = z.object({
@@ -64,9 +67,12 @@ export async function PATCH(req: Request) {
     }
 
     await connectDB();
+<<<<<<< HEAD
     const existing = await AppointmentModel.findById(parsed.data.id).lean();
     if (!existing) return fail('Appointment not found', 404);
 
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const update: Record<string, unknown> = {};
     if (parsed.data.status) update.status = parsed.data.status;
     if (parsed.data.paymentStatus) update.paymentStatus = parsed.data.paymentStatus;
@@ -78,6 +84,7 @@ export async function PATCH(req: Request) {
     );
     if (!updated) return fail('Appointment not found', 404);
 
+<<<<<<< HEAD
     const diffs = buildFieldDiffs(
       existing as unknown as Record<string, unknown>,
       update,
@@ -97,6 +104,9 @@ export async function PATCH(req: Request) {
           : `Updated appointment (${updated.bookingId})`,
       details: update,
     });
+=======
+    revalidatePublicSite();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok({
       id: updated._id.toString(),
       status: updated.status,

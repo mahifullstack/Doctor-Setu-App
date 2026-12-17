@@ -14,4 +14,7 @@ export * from './CMS';
 export * from './Prescription';
 export * from './PatientProfile';
 export * from './LabCategory';
+<<<<<<< HEAD
 export * from './AuditLog';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb

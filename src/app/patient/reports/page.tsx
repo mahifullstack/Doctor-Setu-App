@@ -1,6 +1,10 @@
 'use client';
 
+<<<<<<< HEAD
 import { useEffect, useMemo, useState } from 'react';
+=======
+import { useEffect, useState } from 'react';
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface ReportRow {
@@ -15,6 +19,7 @@ interface ReportRow {
 
 export default function PatientReportsPage() {
   const [rows, setRows] = useState<ReportRow[]>([]);
+<<<<<<< HEAD
   const [loading, setLoading] = useState(true);
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -160,6 +165,27 @@ export default function PatientReportsPage() {
           </p>
         ) : (
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Reports table">
+=======
+
+  useEffect(() => {
+    fetch('/api/patient/lab-bookings')
+      .then((res) => res.json())
+      .then((json: { success: boolean; data: { bookings: ReportRow[] } | null }) => {
+        if (json.success && json.data?.bookings) setRows(json.data.bookings);
+      });
+  }, []);
+
+  return (
+    <div>
+      <div className={styles.pageHeader}>
+        <h1 className={styles.pageTitle}>My Lab Reports</h1>
+      </div>
+      <div className={styles.card}>
+        {rows.length === 0 ? (
+          <p style={{ color: 'var(--text-muted)' }}>No lab bookings found.</p>
+        ) : (
+          <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -172,12 +198,17 @@ export default function PatientReportsPage() {
                 </tr>
               </thead>
               <tbody>
+<<<<<<< HEAD
                 {filteredRows.map((r) => (
+=======
+                {rows.map((r) => (
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   <tr key={r.id}>
                     <td style={{ fontWeight: 700 }}>{r.bookingId}</td>
                     <td>{r.labName}</td>
                     <td>{r.tests.join(', ')}</td>
                     <td>{r.date}</td>
+<<<<<<< HEAD
                     <td>
                       <span
                         className={`${styles.pill} ${
@@ -187,6 +218,9 @@ export default function PatientReportsPage() {
                         {r.status.replace(/_/g, ' ')}
                       </span>
                     </td>
+=======
+                    <td>{r.status.replace('_', ' ')}</td>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     <td>
                       {r.reportFile ? (
                         <a href={`/api/reports/${r.id}`} className={`${styles.btn} ${styles.btnPrimary}`}>
@@ -206,3 +240,7 @@ export default function PatientReportsPage() {
     </div>
   );
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb

@@ -194,7 +194,11 @@ export default function ProviderRegisterPage() {
   ];
 
   return (
+<<<<<<< HEAD
     <main id="main-content" tabIndex={-1} className={styles.authWrapper}>
+=======
+    <main className={styles.authWrapper}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <div className={`${styles.authCard} ${styles.authCardWide}`}>
         <div className={styles.wideHeroBanner}>
           <div className={styles.wideBrandRow}>
@@ -244,11 +248,19 @@ export default function ProviderRegisterPage() {
             </button>
           </div>
 
+<<<<<<< HEAD
           {error && <div className={styles.errorBox} role="alert">{error}</div>}
           {successMsg && <div className={styles.successBox} role="status">{successMsg}</div>}
 
           {/* 4-Step Wizard Progress Stepper */}
           <div className={styles.wizardStepper} role="group" aria-label="Registration steps">
+=======
+          {error && <div className={styles.errorBox}>{error}</div>}
+          {successMsg && <div className={styles.successBox}>{successMsg}</div>}
+
+          {/* 4-Step Wizard Progress Stepper */}
+          <div className={styles.wizardStepper} role="tablist" aria-label="Registration Steps">
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             {wizardSteps.map((item, idx) => {
               const isCompleted = step > item.num;
               const isActive = step === item.num;
@@ -258,8 +270,11 @@ export default function ProviderRegisterPage() {
                   <button
                     type="button"
                     disabled={!canJump}
+<<<<<<< HEAD
                     aria-current={isActive ? 'step' : undefined}
                     aria-label={item.label}
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     onClick={() => canJump && setStep(item.num)}
                     className={`${styles.wizardStepBtn} ${
                       isActive ? styles.wizardStepActive : ''
@@ -297,9 +312,14 @@ export default function ProviderRegisterPage() {
               </div>
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-name">Full Name / Owner Name</label>
                   <input
                     id="provider-name" autoComplete="name"
+=======
+                  <label className={styles.label}>Full Name / Owner Name</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.input}
@@ -310,9 +330,14 @@ export default function ProviderRegisterPage() {
                   />
                 </div>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-email">Email Address</label>
                   <input
                     id="provider-email" autoComplete="email"
+=======
+                  <label className={styles.label}>Email Address</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="email"
                     required
                     className={styles.input}
@@ -326,9 +351,14 @@ export default function ProviderRegisterPage() {
 
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-mobile">Mobile Number (10 digits)</label>
                   <input
                     id="provider-mobile" autoComplete="tel"
+=======
+                  <label className={styles.label}>Mobile Number (10 digits)</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="tel"
                     inputMode="numeric"
                     maxLength={10}
@@ -342,9 +372,14 @@ export default function ProviderRegisterPage() {
                   />
                 </div>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-password">Password (min 6 chars)</label>
                   <input
                     id="provider-password" autoComplete="new-password"
+=======
+                  <label className={styles.label}>Password (min 6 chars)</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="password"
                     required
                     minLength={6}
@@ -358,7 +393,11 @@ export default function ProviderRegisterPage() {
               </div>
 
               <div className={styles.field} style={{ marginTop: '0.85rem' }}>
+<<<<<<< HEAD
                 <label className={styles.label} htmlFor="provider-photo">
+=======
+                <label className={styles.label}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   {providerType === 'doctor'
                     ? 'Doctor Profile Photo (Shown on Website Cards)'
                     : 'Laboratory Photo / Logo (Shown on Website Cards)'}
@@ -412,7 +451,10 @@ export default function ProviderRegisterPage() {
                   <div style={{ flex: 1, minWidth: '200px' }}>
                     <input
                       type="file"
+<<<<<<< HEAD
                       id="provider-photo"
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                       className={styles.input}
                       style={{ background: '#ffffff', padding: '0.45rem 0.65rem' }}
@@ -440,9 +482,14 @@ export default function ProviderRegisterPage() {
               </div>
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-departmentId">Department / Speciality</label>
                   <select
                     id="provider-departmentId"
+=======
+                  <label className={styles.label}>Department / Speciality</label>
+                  <select
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     required
                     className={styles.select}
                     value={departmentId}
@@ -456,9 +503,14 @@ export default function ProviderRegisterPage() {
                   </select>
                 </div>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-qualification">Qualification</label>
                   <input
                     id="provider-qualification"
+=======
+                  <label className={styles.label}>Qualification</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.input}
@@ -471,9 +523,14 @@ export default function ProviderRegisterPage() {
 
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-regNo">Registration Number</label>
                   <input
                     id="provider-regNo"
+=======
+                  <label className={styles.label}>Registration Number</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.input}
@@ -483,9 +540,14 @@ export default function ProviderRegisterPage() {
                   />
                 </div>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-regCouncil">Medical Council</label>
                   <input
                     id="provider-regCouncil"
+=======
+                  <label className={styles.label}>Medical Council</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.input}
@@ -498,9 +560,14 @@ export default function ProviderRegisterPage() {
 
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-experience">Experience (Years)</label>
                   <input
                     id="provider-experience"
+=======
+                  <label className={styles.label}>Experience (Years)</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="number"
                     min={0}
                     required
@@ -510,9 +577,14 @@ export default function ProviderRegisterPage() {
                   />
                 </div>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-fees">Consultation Fees (₹)</label>
                   <input
                     id="provider-fees"
+=======
+                  <label className={styles.label}>Consultation Fees (₹)</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="number"
                     min={0}
                     required
@@ -525,9 +597,14 @@ export default function ProviderRegisterPage() {
 
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-clinicName">Clinic / Hospital Name</label>
                   <input
                     id="provider-clinicName"
+=======
+                  <label className={styles.label}>Clinic / Hospital Name</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.input}
@@ -537,9 +614,14 @@ export default function ProviderRegisterPage() {
                   />
                 </div>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-consultType">Consultation Mode</label>
                   <select
                     id="provider-consultType"
+=======
+                  <label className={styles.label}>Consultation Mode</label>
+                  <select
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     className={styles.select}
                     value={consultType}
                     onChange={(e) =>
@@ -555,9 +637,14 @@ export default function ProviderRegisterPage() {
 
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-languages">Languages (comma separated)</label>
                   <input
                     id="provider-languages"
+=======
+                  <label className={styles.label}>Languages (comma separated)</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     className={styles.input}
                     value={languages}
@@ -565,9 +652,14 @@ export default function ProviderRegisterPage() {
                   />
                 </div>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-symptomTags">Symptom Tags (comma separated)</label>
                   <input
                     id="provider-symptomTags"
+=======
+                  <label className={styles.label}>Symptom Tags (comma separated)</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     className={styles.input}
                     placeholder="Chest Pain, BP, Fever"
@@ -578,9 +670,14 @@ export default function ProviderRegisterPage() {
               </div>
 
               <div className={styles.field}>
+<<<<<<< HEAD
                 <label className={styles.label} htmlFor="provider-bio">Short Bio</label>
                 <textarea
                   id="provider-bio"
+=======
+                <label className={styles.label}>Short Bio</label>
+                <textarea
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   className={styles.textarea}
                   placeholder="Describe your clinical experience..."
                   value={bio}
@@ -596,9 +693,14 @@ export default function ProviderRegisterPage() {
               </div>
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-labName">Laboratory Name</label>
                   <input
                     id="provider-labName"
+=======
+                  <label className={styles.label}>Laboratory Name</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.input}
@@ -608,9 +710,14 @@ export default function ProviderRegisterPage() {
                   />
                 </div>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-contactPerson">Contact Person</label>
                   <input
                     id="provider-contactPerson"
+=======
+                  <label className={styles.label}>Contact Person</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.input}
@@ -623,9 +730,14 @@ export default function ProviderRegisterPage() {
 
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-licenseNo">Clinical License No.</label>
                   <input
                     id="provider-licenseNo"
+=======
+                  <label className={styles.label}>Clinical License No.</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     required
                     className={styles.input}
@@ -635,9 +747,14 @@ export default function ProviderRegisterPage() {
                   />
                 </div>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-nablNo">NABL Accreditation No. (Optional)</label>
                   <input
                     id="provider-nablNo"
+=======
+                  <label className={styles.label}>NABL Accreditation No. (Optional)</label>
+                  <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     type="text"
                     className={styles.input}
                     placeholder="MC-1234"
@@ -649,9 +766,14 @@ export default function ProviderRegisterPage() {
 
               <div className={styles.gridTwo}>
                 <div className={styles.field}>
+<<<<<<< HEAD
                   <label className={styles.label} htmlFor="provider-homeCollection">Home Sample Collection</label>
                   <select
                     id="provider-homeCollection"
+=======
+                  <label className={styles.label}>Home Sample Collection</label>
+                  <select
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     className={styles.select}
                     value={homeCollection}
                     onChange={(e) => setHomeCollection(e.target.value)}
@@ -662,9 +784,14 @@ export default function ProviderRegisterPage() {
                 </div>
                 <div className={styles.gridTwo}>
                   <div className={styles.field}>
+<<<<<<< HEAD
                     <label className={styles.label} htmlFor="provider-opensAt">Opens At</label>
                     <input
                       id="provider-opensAt"
+=======
+                    <label className={styles.label}>Opens At</label>
+                    <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                       type="text"
                       required
                       className={styles.input}
@@ -673,9 +800,14 @@ export default function ProviderRegisterPage() {
                     />
                   </div>
                   <div className={styles.field}>
+<<<<<<< HEAD
                     <label className={styles.label} htmlFor="provider-closesAt">Closes At</label>
                     <input
                       id="provider-closesAt"
+=======
+                    <label className={styles.label}>Closes At</label>
+                    <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                       type="text"
                       required
                       className={styles.input}
@@ -687,9 +819,14 @@ export default function ProviderRegisterPage() {
               </div>
 
               <div className={styles.field}>
+<<<<<<< HEAD
                 <label className={styles.label} htmlFor="provider-about">About Laboratory</label>
                 <textarea
                   id="provider-about"
+=======
+                <label className={styles.label}>About Laboratory</label>
+                <textarea
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   className={styles.textarea}
                   placeholder="Describe your lab facilities & turnaround time..."
                   value={about}
@@ -706,9 +843,14 @@ export default function ProviderRegisterPage() {
               <span>Practice / Lab Address</span>
             </div>
             <div className={styles.field}>
+<<<<<<< HEAD
               <label className={styles.label} htmlFor="provider-address">Street Address</label>
               <input
                 id="provider-address"
+=======
+              <label className={styles.label}>Street Address</label>
+              <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 type="text"
                 required
                 className={styles.input}
@@ -720,9 +862,14 @@ export default function ProviderRegisterPage() {
 
             <div className={styles.gridThree}>
               <div className={styles.field}>
+<<<<<<< HEAD
                 <label className={styles.label} htmlFor="provider-city">City</label>
                 <input
                   id="provider-city"
+=======
+                <label className={styles.label}>City</label>
+                <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   type="text"
                   required
                   className={styles.input}
@@ -732,9 +879,14 @@ export default function ProviderRegisterPage() {
                 />
               </div>
               <div className={styles.field}>
+<<<<<<< HEAD
                 <label className={styles.label} htmlFor="provider-stateName">State</label>
                 <input
                   id="provider-stateName"
+=======
+                <label className={styles.label}>State</label>
+                <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   type="text"
                   required
                   className={styles.input}
@@ -744,9 +896,14 @@ export default function ProviderRegisterPage() {
                 />
               </div>
               <div className={styles.field}>
+<<<<<<< HEAD
                 <label className={styles.label} htmlFor="provider-pincode">Pincode (6 digits)</label>
                 <input
                   id="provider-pincode"
+=======
+                <label className={styles.label}>Pincode (6 digits)</label>
+                <input
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   type="text"
                   required
                   pattern="[0-9]{6}"
@@ -783,7 +940,10 @@ export default function ProviderRegisterPage() {
                 />
                 <input
                   type="file"
+<<<<<<< HEAD
                   aria-label={`Supporting document ${idx + 1}`}
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   accept=".pdf,.jpg,.jpeg,.png,.webp"
                   onChange={(e) => {
                     const file = e.target.files?.[0] ?? null;

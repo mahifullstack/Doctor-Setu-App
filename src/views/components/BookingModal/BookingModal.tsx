@@ -1,7 +1,10 @@
 'use client';
 
+<<<<<<< HEAD
 import { Dialog } from '@/views/components/Dialog/Dialog';
 
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Doctor } from '@/models';
@@ -123,7 +126,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({ doctor, onClose }) =
 
         <div className={styles.modalHeaderBanner}>
           <span className={styles.modalEyebrow}>Instant Clinic & Video Booking</span>
+<<<<<<< HEAD
           <h3 id="booking-title" className={styles.modalTitle}>{t.title}</h3>
+=======
+          <h3 className={styles.modalTitle}>{t.title}</h3>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           <div className={styles.doctorSummaryCard}>
             <div className={styles.doctorAvatarBadge} aria-hidden="true">
               {doctor.name.replace(/^Dr\.?\s*/i, '').slice(0, 2).toUpperCase()}
@@ -142,7 +149,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({ doctor, onClose }) =
         <div className={styles.modalBody}>
         {successMessage ? (
           <div className={styles.successWrap}>
+<<<<<<< HEAD
             <div className={styles.successAlert} role="status">
+=======
+            <div className={styles.successAlert}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={styles.successIcon} aria-hidden="true">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
@@ -189,7 +200,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({ doctor, onClose }) =
               </div>
             )}
             {errorMsg && (
+<<<<<<< HEAD
               <div className={styles.errorAlert} role="alert">
+=======
+              <div className={styles.errorAlert}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 {errorMsg}
               </div>
             )}
@@ -207,8 +222,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({ doctor, onClose }) =
 
             <div className={styles.formRow}>
               <div className={styles.formGroup}>
+<<<<<<< HEAD
                 <label className={styles.formLabel} htmlFor="booking-phone">{t.phoneLabel}</label>
                 <input id="booking-phone"
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
+=======
+                <label className={styles.formLabel}>{t.phoneLabel}</label>
+                <input
                   type="tel"
                   inputMode="numeric"
                   maxLength={10}
@@ -221,6 +243,28 @@ export const BookingModal: React.FC<BookingModalProps> = ({ doctor, onClose }) =
                 />
               </div>
 
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>{t.dateLabel}</label>
+                <input
+                  type="date"
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
+                  required
+                  pattern="[0-9]{10}"
+                  className={styles.formInput}
+<<<<<<< HEAD
+                  placeholder={t.phonePlaceholder}
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
+=======
+                  value={date}
+                  min={new Date().toISOString().split('T')[0]}
+                  onChange={(e) => setDate(e.target.value)}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
+                />
+              </div>
+            </div>
+
+<<<<<<< HEAD
               <div className={styles.formGroup}>
                 <label className={styles.formLabel} htmlFor="booking-date">{t.dateLabel}</label>
                 <input id="booking-date"
@@ -237,6 +281,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({ doctor, onClose }) =
             <div className={styles.formGroup}>
               <span className={styles.formLabel} id="booking-slot-label">{t.timeSlotLabel}</span>
               <div className={styles.slotGrid} role="group" aria-labelledby="booking-slot-label">
+=======
+            <div className={styles.formGroup}>
+              <label className={styles.formLabel}>{t.timeSlotLabel}</label>
+              <div className={styles.slotGrid}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 {(
                   [
                     { key: 'morning', title: 'Morning', time: '10 AM – 1 PM' },
@@ -250,7 +299,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({ doctor, onClose }) =
                     className={`${styles.slotCard} ${
                       timeSlot === slot.key ? styles.slotCardActive : ''
                     }`}
+<<<<<<< HEAD
                     aria-pressed={timeSlot === slot.key}
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     onClick={() => setTimeSlot(slot.key)}
                   >
                     <span className={styles.slotCardTitle}>{slot.title}</span>

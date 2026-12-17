@@ -1,7 +1,11 @@
 'use client';
 
+<<<<<<< HEAD
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
+=======
+import { useEffect, useState } from 'react';
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface LabBookingRow {
@@ -18,6 +22,7 @@ interface LabBookingRow {
 }
 
 export default function AdminLabBookingsPage() {
+<<<<<<< HEAD
   const { showToast } = useToast();
   const [rows, setRows] = useState<LabBookingRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -54,10 +59,30 @@ export default function AdminLabBookingsPage() {
 
   const updateStatus = async (id: string, status: string) => {
     const res = await fetch('/api/admin/lab-bookings', {
+=======
+  const [rows, setRows] = useState<LabBookingRow[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const load = async () => {
+    setLoading(true);
+    const res = await fetch('/api/admin/lab-bookings');
+    const json = (await res.json()) as { success: boolean; data: LabBookingRow[] | null };
+    if (json.success && json.data) setRows(json.data);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    load();
+  }, []);
+
+  const updateStatus = async (id: string, status: string) => {
+    await fetch('/api/admin/lab-bookings', {
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, status }),
     });
+<<<<<<< HEAD
     if (res.ok) {
       showToast('Lab booking status updated.', 'success');
       await load();
@@ -96,6 +121,9 @@ export default function AdminLabBookingsPage() {
     setStatusFilter('all');
     setCollectionFilter('all');
     setDateFilter('');
+=======
+    load();
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   return (
@@ -108,6 +136,7 @@ export default function AdminLabBookingsPage() {
       </div>
 
       <div className={styles.card}>
+<<<<<<< HEAD
         <div className={styles.toolbar}>
           <input
             className={styles.input}
@@ -163,6 +192,14 @@ export default function AdminLabBookingsPage() {
           </p>
         ) : (
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Lab bookings table">
+=======
+        {loading ? (
+          <p>Loading lab bookings...</p>
+        ) : rows.length === 0 ? (
+          <p style={{ color: 'var(--text-muted)' }}>No lab bookings yet.</p>
+        ) : (
+          <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -176,6 +213,7 @@ export default function AdminLabBookingsPage() {
                 </tr>
               </thead>
               <tbody>
+<<<<<<< HEAD
                 {filteredRows.map((r) => (
                   <tr key={r.id}>
                     <td style={{ fontWeight: 700 }}>{r.bookingId}</td>
@@ -185,6 +223,12 @@ export default function AdminLabBookingsPage() {
                         <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>{r.patientMobile}</div>
                       )}
                     </td>
+=======
+                {rows.map((r) => (
+                  <tr key={r.id}>
+                    <td style={{ fontWeight: 700 }}>{r.bookingId}</td>
+                    <td>{r.patientName}</td>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                     <td>{r.labName}</td>
                     <td>{r.tests.join(', ')}</td>
                     <td>{r.date} ({r.collectionType})</td>
@@ -211,3 +255,7 @@ export default function AdminLabBookingsPage() {
     </div>
   );
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb

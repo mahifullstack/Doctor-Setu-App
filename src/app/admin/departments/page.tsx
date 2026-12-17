@@ -1,7 +1,10 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface DeptRow {
@@ -15,13 +18,20 @@ interface DeptRow {
 }
 
 export default function AdminDepartmentsPage() {
+<<<<<<< HEAD
   const { showToast } = useToast();
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [departments, setDepartments] = useState<DeptRow[]>([]);
   const [name, setName] = useState('');
   const [nameHi, setNameHi] = useState('');
   const [icon, setIcon] = useState('🩺');
   const [description, setDescription] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
+<<<<<<< HEAD
+=======
+  const [msg, setMsg] = useState('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const load = async () => {
     const res = await fetch('/api/admin/departments');
@@ -35,20 +45,32 @@ export default function AdminDepartmentsPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+<<<<<<< HEAD
+=======
+    setMsg('');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     if (editingId) {
       await fetch(`/api/admin/departments/${editingId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, nameHi, icon, description }),
       });
+<<<<<<< HEAD
       showToast('Department updated.', 'success');
+=======
+      setMsg('Department updated.');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     } else {
       await fetch('/api/admin/departments', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, nameHi, icon, description }),
       });
+<<<<<<< HEAD
       showToast('Department added.', 'success');
+=======
+      setMsg('Department added.');
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     }
     setName('');
     setNameHi('');
@@ -82,6 +104,7 @@ export default function AdminDepartmentsPage() {
         </div>
       </div>
 
+<<<<<<< HEAD
       <div className={styles.card}>
         <h2 className={styles.cardTitle}>{editingId ? 'Edit Department' : 'Add New Department'}</h2>
         <form onSubmit={handleSubmit} className={styles.entryForm}>
@@ -135,11 +158,64 @@ export default function AdminDepartmentsPage() {
               </button>
             )}
           </div>
+=======
+      {msg && (
+        <div className={styles.card} style={{ background: 'var(--primary-green-light)', color: 'var(--primary-green-dark)', fontWeight: 600 }}>
+          {msg}
+        </div>
+      )}
+
+      <div className={styles.card}>
+        <h2 className={styles.cardTitle}>{editingId ? 'Edit Department' : 'Add New Department'}</h2>
+        <form onSubmit={handleSubmit} className={styles.toolbar}>
+          <input
+            className={styles.input}
+            placeholder="Department Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+          <input
+            className={styles.input}
+            placeholder="Hindi Title (Optional)"
+            value={nameHi}
+            onChange={(e) => setNameHi(e.target.value)}
+          />
+          <input
+            className={styles.input}
+            placeholder="Description"
+            style={{ flex: 1, minWidth: '220px' }}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+          <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`}>
+            {editingId ? 'Update' : 'Add Department'}
+          </button>
+          {editingId && (
+            <button
+              type="button"
+              className={styles.btn}
+              onClick={() => {
+                setEditingId(null);
+                setName('');
+                setNameHi('');
+                setIcon('🩺');
+                setDescription('');
+              }}
+            >
+              Cancel
+            </button>
+          )}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         </form>
       </div>
 
       <div className={styles.card}>
+<<<<<<< HEAD
         <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Departments table">
+=======
+        <div className={styles.tableWrap}>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           <table className={styles.table}>
             <thead>
               <tr>

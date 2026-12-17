@@ -309,8 +309,13 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
               {language === 'en'
                 ? '3D ANATOMICAL DIAGNOSTIC INTELLIGENCE'
                 : language === 'hi'
+<<<<<<< HEAD
                   ? '3D शारीरिक स्वास्थ्य एवं विशेषज्ञ डॉक्टर'
                   : '3D ઓર્ગન હેલ્થ અને નિષ્ણાત તબીબી સારવાર'}
+=======
+                ? '3D शारीरिक स्वास्थ्य एवं विशेषज्ञ डॉक्टर'
+                : '3D ઓર્ગન હેલ્થ અને નિષ્ણાત તબીબી સારવાર'}
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             </span>
           </div>
 
@@ -380,7 +385,11 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
+<<<<<<< HEAD
                   <span>{cardExperience}</span>
+=======
+                  <span>{currentSystem.experience}</span>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 </div>
 
                 <div className={styles.floatingBottomBadge}>
@@ -416,9 +425,15 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
                     <path d="M3 21h18" />
                     <path d="M5 21V7l8-4v18" />
                     <path d="M19 21V11l-6-4" />
+<<<<<<< HEAD
 
                   </svg>
                   <span>{cardHospital}</span>
+=======
+        
+                  </svg>
+                  <span>{currentSystem.hospital}</span>
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 </div>
 
                 <button

@@ -286,10 +286,19 @@
 .partnerMediaScrim {
   position: absolute;
   inset: 0;
+<<<<<<< HEAD
   background: linear-gradient(180deg,
       rgba(10, 36, 27, 0.28) 0%,
       rgba(10, 36, 27, 0.04) 45%,
       rgba(10, 36, 27, 0.68) 100%);
+=======
+  background: linear-gradient(
+    180deg,
+    rgba(10, 36, 27, 0.28) 0%,
+    rgba(10, 36, 27, 0.04) 45%,
+    rgba(10, 36, 27, 0.68) 100%
+  );
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   pointer-events: none;
   z-index: 1;
 }
@@ -558,11 +567,21 @@
 .darkMediaScrim {
   position: absolute;
   inset: 0;
+<<<<<<< HEAD
   background: linear-gradient(90deg,
       #0c3024 0%,
       rgba(12, 48, 36, 0.55) 22%,
       rgba(7, 30, 22, 0.08) 55%,
       rgba(7, 30, 22, 0.32) 100%);
+=======
+  background: linear-gradient(
+    90deg,
+    #0c3024 0%,
+    rgba(12, 48, 36, 0.55) 22%,
+    rgba(7, 30, 22, 0.08) 55%,
+    rgba(7, 30, 22, 0.32) 100%
+  );
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   pointer-events: none;
   z-index: 1;
 }
@@ -619,11 +638,21 @@
 .familyMediaScrim {
   position: absolute;
   inset: 0;
+<<<<<<< HEAD
   background: linear-gradient(270deg,
       #f9faf8 0%,
       rgba(249, 250, 248, 0.42) 18%,
       rgba(15, 61, 46, 0.05) 55%,
       rgba(10, 38, 29, 0.22) 100%);
+=======
+  background: linear-gradient(
+    270deg,
+    #f9faf8 0%,
+    rgba(249, 250, 248, 0.42) 18%,
+    rgba(15, 61, 46, 0.05) 55%,
+    rgba(10, 38, 29, 0.22) 100%
+  );
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   pointer-events: none;
   z-index: 1;
 }
@@ -674,7 +703,10 @@
    RESPONSIVE BREAKPOINTS
    ========================================================= */
 @media (max-width: 960px) {
+<<<<<<< HEAD
 
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   .spotlightBanner,
   .darkBigBanner,
   .familyBigBanner {
@@ -738,6 +770,7 @@
     justify-content: center;
   }
 }
+<<<<<<< HEAD
 
 
 /* =========================================================
@@ -837,3 +870,5 @@
     right: 6px;
   }
 }
+=======
+>>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
