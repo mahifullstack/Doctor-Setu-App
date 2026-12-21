@@ -2,10 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-<<<<<<< HEAD
 import { DashboardGreeting } from '@/views/components/DashboardGreeting/DashboardGreeting';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface RecentAppt {
@@ -68,10 +65,7 @@ export default function PatientDashboardPage() {
 
   return (
     <div>
-<<<<<<< HEAD
       <DashboardGreeting role="patient" />
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <div className={styles.pageHeader}>
         <div>
           <h1 className={styles.pageTitle}>Patient Dashboard</h1>
@@ -222,11 +216,7 @@ export default function PatientDashboardPage() {
             </Link>
           </div>
 
-<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Recent appointments table" style={{ marginTop: '0.65rem' }}>
-=======
-          <div className={styles.tableWrap} style={{ marginTop: '0.65rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>

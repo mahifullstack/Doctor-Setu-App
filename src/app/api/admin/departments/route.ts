@@ -2,10 +2,7 @@ import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requireAdmin, revalidatePublicSite } from '@/lib/admin-guard';
-<<<<<<< HEAD
 import { logAdminAction } from '@/lib/audit-log';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { DepartmentModel } from '@/models/db';
 
 const createDepartmentSchema = z.object({
@@ -80,7 +77,6 @@ export async function POST(req: Request) {
     });
 
     revalidatePublicSite();
-<<<<<<< HEAD
     await logAdminAction({
       adminId: guard.user.userId,
       adminEmail: guard.user.email,
@@ -89,8 +85,6 @@ export async function POST(req: Request) {
       targetId: dept._id.toString(),
       summary: `Created department "${dept.name}"`,
     });
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok(
       {
         id: dept._id.toString(),

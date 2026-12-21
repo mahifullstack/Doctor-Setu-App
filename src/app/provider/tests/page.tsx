@@ -1,10 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface TestRow {
@@ -18,10 +15,7 @@ interface TestRow {
 }
 
 export default function ProviderTestsPage() {
-<<<<<<< HEAD
   const { showToast } = useToast();
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [tests, setTests] = useState<TestRow[]>([]);
   const [name, setName] = useState('');
   const [price, setPrice] = useState('399');
@@ -45,16 +39,11 @@ export default function ProviderTestsPage() {
 
   const handleAdd = async (e: FormEvent) => {
     e.preventDefault();
-<<<<<<< HEAD
     const res = await fetch('/api/provider/tests', {
-=======
-    await fetch('/api/provider/tests', {
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, price: Number(price), sampleType, reportTime, isPackage: false }),
     });
-<<<<<<< HEAD
     const json = (await res.json()) as { success: boolean; error?: string };
     if (res.ok && json.success) {
       showToast('Diagnostic test added.', 'success');
@@ -75,15 +64,6 @@ export default function ProviderTestsPage() {
     } else {
       showToast(json.error || 'Failed to delete diagnostic test.', 'error');
     }
-=======
-    setName('');
-    load();
-  };
-
-  const removeTest = async (id: string) => {
-    await fetch(`/api/provider/tests?id=${id}`, { method: 'DELETE' });
-    load();
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   if (forbidden) return <div className={styles.card}>403 Forbidden: Lab access only.</div>;
@@ -91,7 +71,6 @@ export default function ProviderTestsPage() {
   return (
     <div>
       <div className={styles.pageHeader}>
-<<<<<<< HEAD
         <h1 className={styles.pageTitle}>Diagnostic Tests</h1>
       </div>
 
@@ -118,27 +97,11 @@ export default function ProviderTestsPage() {
           <div className={styles.entryActions}>
             <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`}>Add Test</button>
           </div>
-=======
-        <h1 className={styles.pageTitle}>Diagnostic Tests CRUD</h1>
-      </div>
-
-      <div className={styles.card}>
-        <form onSubmit={handleAdd} className={styles.toolbar}>
-          <input className={styles.input} placeholder="Test Name (e.g. CBC)" value={name} onChange={(e) => setName(e.target.value)} required />
-          <input type="number" className={styles.input} placeholder="Price (₹)" style={{ width: '110px' }} value={price} onChange={(e) => setPrice(e.target.value)} required />
-          <input className={styles.input} placeholder="Sample Type" value={sampleType} onChange={(e) => setSampleType(e.target.value)} required />
-          <input className={styles.input} placeholder="Report Time" value={reportTime} onChange={(e) => setReportTime(e.target.value)} required />
-          <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`}>Add Test</button>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         </form>
       </div>
 
       <div className={styles.card}>
-<<<<<<< HEAD
         <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Tests table">
-=======
-        <div className={styles.tableWrap}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           <table className={styles.table}>
             <thead>
               <tr>

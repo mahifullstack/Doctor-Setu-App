@@ -2,10 +2,7 @@ import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requireAdmin } from '@/lib/admin-guard';
-<<<<<<< HEAD
 import { logAdminAction } from '@/lib/audit-log';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { UserModel } from '@/models/db';
 
 const togglePatientSchema = z.object({
@@ -51,12 +48,9 @@ export async function PATCH(req: Request) {
     }
 
     await connectDB();
-<<<<<<< HEAD
     const existing = await UserModel.findOne({ _id: parsed.data.id, role: 'patient' }).lean();
     if (!existing) return fail('Patient not found', 404);
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const updated = await UserModel.findOneAndUpdate(
       { _id: parsed.data.id, role: 'patient' },
       { $set: { isActive: parsed.data.isActive } },
@@ -64,7 +58,6 @@ export async function PATCH(req: Request) {
     );
     if (!updated) return fail('Patient not found', 404);
 
-<<<<<<< HEAD
     await logAdminAction({
       adminId: guard.user.userId,
       adminEmail: guard.user.email,
@@ -75,8 +68,6 @@ export async function PATCH(req: Request) {
       details: { isActive: updated.isActive },
     });
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok({ id: updated._id.toString(), isActive: updated.isActive });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to update patient';

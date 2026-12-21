@@ -2,10 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import Link from 'next/link';
-<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface ProfilePayload {
@@ -52,12 +49,7 @@ export default function ProviderProfilePage() {
   const [stateName, setStateName] = useState('');
   const [pincode, setPincode] = useState('');
 
-<<<<<<< HEAD
   const { showToast } = useToast();
-=======
-  const [msg, setMsg] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -104,11 +96,6 @@ export default function ProviderProfilePage() {
   const handleSave = async (e: FormEvent) => {
     e.preventDefault();
     if (!data) return;
-<<<<<<< HEAD
-=======
-    setMsg('');
-    setErrorMsg('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     setSaving(true);
 
     const payload =
@@ -156,30 +143,17 @@ export default function ProviderProfilePage() {
       });
       const json = (await res.json()) as { success: boolean; error?: string };
       if (json.success) {
-<<<<<<< HEAD
         showToast('Profile updated successfully. Changes are now live on the website.', 'success');
       } else {
         showToast(json.error || 'Failed to update profile.', 'error');
       }
     } catch {
       showToast('Network error while saving profile.', 'error');
-=======
-        setMsg('Profile updated successfully. Changes are now live on the website.');
-      } else {
-        setErrorMsg(json.error || 'Failed to update profile.');
-      }
-    } catch {
-      setErrorMsg('Network error while saving profile.');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     }
     setSaving(false);
   };
 
-<<<<<<< HEAD
   if (!data) return <div className={styles.card} role="status">Loading profile...</div>;
-=======
-  if (!data) return <div className={styles.card}>Loading profile...</div>;
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const publicUrl = `/${data.type === 'doctor' ? 'doctors' : 'labs'}/${data.slug}`;
 
@@ -197,40 +171,11 @@ export default function ProviderProfilePage() {
         </Link>
       </div>
 
-<<<<<<< HEAD
-=======
-      {msg && (
-        <div
-          className={styles.card}
-          style={{
-            background: 'var(--primary-green-light)',
-            color: 'var(--primary-green-dark)',
-            fontWeight: 600,
-          }}
-        >
-          {msg}
-        </div>
-      )}
-
-      {errorMsg && (
-        <div
-          className={styles.card}
-          style={{ background: '#fef2f2', color: '#b91c1c', borderColor: '#fecaca', fontWeight: 600 }}
-        >
-          {errorMsg}
-        </div>
-      )}
-
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         {/* 1. Account Credentials */}
         <div className={styles.card} style={{ marginBottom: 0 }}>
           <h2 className={styles.cardTitle}>1. Account Information</h2>
-<<<<<<< HEAD
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.9rem' }}>
-=======
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.9rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <label>
               <div style={{ fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>
                 {data.type === 'doctor' ? 'Doctor Full Name' : 'Owner Full Name'}
@@ -276,11 +221,7 @@ export default function ProviderProfilePage() {
           </h2>
           {data.type === 'doctor' ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-<<<<<<< HEAD
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.9rem' }}>
-=======
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.9rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 <label>
                   <div style={{ fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>Clinic / Hospital Name</div>
                   <input className={styles.input} style={{ width: '100%' }} required value={clinicName} onChange={(e) => setClinicName(e.target.value)} />
@@ -295,11 +236,7 @@ export default function ProviderProfilePage() {
                 </label>
               </div>
 
-<<<<<<< HEAD
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.9rem' }}>
-=======
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.9rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 <label>
                   <div style={{ fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>Registration Number</div>
                   <input className={styles.input} style={{ width: '100%' }} value={regNo} onChange={(e) => setRegNo(e.target.value)} />
@@ -314,11 +251,7 @@ export default function ProviderProfilePage() {
                 </label>
               </div>
 
-<<<<<<< HEAD
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.9rem' }}>
-=======
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.9rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 <label>
                   <div style={{ fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>Consultation Mode</div>
                   <select className={styles.select} style={{ width: '100%' }} value={consultType} onChange={(e) => setConsultType(e.target.value as 'online' | 'offline' | 'both')}>
@@ -344,11 +277,7 @@ export default function ProviderProfilePage() {
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-<<<<<<< HEAD
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '0.9rem' }}>
-=======
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.9rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 <label>
                   <div style={{ fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>Laboratory Name</div>
                   <input className={styles.input} style={{ width: '100%' }} required value={labName} onChange={(e) => setLabName(e.target.value)} />
@@ -366,11 +295,7 @@ export default function ProviderProfilePage() {
                 </label>
               </div>
 
-<<<<<<< HEAD
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.9rem' }}>
-=======
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.9rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 <label>
                   <div style={{ fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>Clinical License No.</div>
                   <input className={styles.input} style={{ width: '100%' }} value={licenseNo} onChange={(e) => setLicenseNo(e.target.value)} />
@@ -405,11 +330,7 @@ export default function ProviderProfilePage() {
               <div style={{ fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>Street Address</div>
               <input className={styles.input} style={{ width: '100%' }} value={address} onChange={(e) => setAddress(e.target.value)} />
             </label>
-<<<<<<< HEAD
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '0.9rem' }}>
-=======
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.9rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               <label>
                 <div style={{ fontSize: '0.82rem', fontWeight: 600, marginBottom: '0.3rem' }}>City</div>
                 <input className={styles.input} style={{ width: '100%' }} required value={city} onChange={(e) => setCity(e.target.value)} />

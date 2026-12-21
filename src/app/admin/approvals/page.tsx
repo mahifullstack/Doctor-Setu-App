@@ -1,13 +1,9 @@
 'use client';
 
-<<<<<<< HEAD
 import { Dialog } from '@/views/components/Dialog/Dialog';
 
 import { useCallback, useEffect, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
-=======
-import { useCallback, useEffect, useState } from 'react';
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface ProviderDocItem {
@@ -60,10 +56,7 @@ interface ProviderRow {
 }
 
 export default function AdminApprovalsPage() {
-<<<<<<< HEAD
   const { showToast } = useToast();
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [items, setItems] = useState<ProviderRow[]>([]);
   const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
   const [typeFilter, setTypeFilter] = useState<'all' | 'doctor' | 'lab'>('all');
@@ -72,10 +65,6 @@ export default function AdminApprovalsPage() {
   const [selected, setSelected] = useState<ProviderRow | null>(null);
   const [rejectTarget, setRejectTarget] = useState<ProviderRow | null>(null);
   const [rejectionReason, setRejectionReason] = useState('');
-<<<<<<< HEAD
-=======
-  const [actionMsg, setActionMsg] = useState('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const loadRequests = useCallback(async () => {
     setLoading(true);
@@ -95,10 +84,6 @@ export default function AdminApprovalsPage() {
   }, [loadRequests]);
 
   const handleApprove = async (providerId: string, isVerified: boolean) => {
-<<<<<<< HEAD
-=======
-    setActionMsg('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const res = await fetch(`/api/admin/providers/${providerId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -106,33 +91,20 @@ export default function AdminApprovalsPage() {
     });
     const json = (await res.json()) as { success: boolean; error: string | null };
     if (json.success) {
-<<<<<<< HEAD
       showToast(
         `Provider approved as ${isVerified ? 'Verified' : 'Unverified'} and published to the website.`,
         'success'
-=======
-      setActionMsg(
-        `Provider approved as ${isVerified ? 'Verified' : 'Unverified'} and published to the website.`
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       );
       setSelected(null);
       loadRequests();
     } else {
-<<<<<<< HEAD
       showToast(json.error || 'Failed to approve', 'error');
-=======
-      setActionMsg(json.error || 'Failed to approve');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     }
   };
 
   const handleReject = async () => {
     if (!rejectTarget || !rejectionReason.trim()) return;
-<<<<<<< HEAD
     if (!window.confirm(`Are you sure you want to reject ${rejectTarget.user?.name || rejectTarget.slug}?`)) return;
-=======
-    setActionMsg('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const res = await fetch(`/api/admin/providers/${rejectTarget.id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -140,21 +112,13 @@ export default function AdminApprovalsPage() {
     });
     const json = (await res.json()) as { success: boolean; error: string | null };
     if (json.success) {
-<<<<<<< HEAD
       showToast('Provider rejected with reason.', 'success');
-=======
-      setActionMsg('Provider rejected with reason.');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       setRejectTarget(null);
       setSelected(null);
       setRejectionReason('');
       loadRequests();
     } else {
-<<<<<<< HEAD
       showToast(json.error || 'Failed to reject', 'error');
-=======
-      setActionMsg(json.error || 'Failed to reject');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     }
   };
 
@@ -169,15 +133,6 @@ export default function AdminApprovalsPage() {
         </div>
       </div>
 
-<<<<<<< HEAD
-=======
-      {actionMsg && (
-        <div className={styles.card} style={{ background: 'var(--primary-green-light)', color: 'var(--primary-green-dark)', fontWeight: 600 }}>
-          {actionMsg}
-        </div>
-      )}
-
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <div className={styles.card}>
         <div className={styles.toolbar} style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
           <div className={styles.btnGroup}>
@@ -210,10 +165,7 @@ export default function AdminApprovalsPage() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
             <select
-<<<<<<< HEAD
               aria-label="Provider type"
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               className={styles.select}
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value as 'all' | 'doctor' | 'lab')}
@@ -232,11 +184,7 @@ export default function AdminApprovalsPage() {
             No {statusFilter === 'all' ? '' : statusFilter} approval records found.
           </p>
         ) : (
-<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Approvals table">
-=======
-          <div className={styles.tableWrap}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -377,15 +325,9 @@ export default function AdminApprovalsPage() {
 
       {/* Detail Inspection Modal */}
       {selected && (
-<<<<<<< HEAD
         <Dialog titleId="provider-inspection-title" onDismiss={() => setSelected(null)}>
           <div className={styles.modalBox}>
             <h2 id="provider-inspection-title" className={styles.cardTitle}>
-=======
-        <div className={styles.modalOverlay} onClick={() => setSelected(null)}>
-          <div className={styles.modalBox} onClick={(e) => e.stopPropagation()}>
-            <h2 className={styles.cardTitle}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               Inspect {selected.type === 'doctor' ? 'Doctor' : 'Laboratory'} Application
             </h2>
             <p style={{ marginBottom: '0.75rem', color: 'var(--text-muted)' }}>
@@ -484,24 +426,14 @@ export default function AdminApprovalsPage() {
               </button>
             </div>
           </div>
-<<<<<<< HEAD
         </Dialog>
-=======
-        </div>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       )}
 
       {/* Rejection Reason Modal */}
       {rejectTarget && (
-<<<<<<< HEAD
         <Dialog titleId="provider-rejection-title" onDismiss={() => setRejectTarget(null)}>
           <div className={styles.modalBox} style={{ maxWidth: '460px' }}>
             <h2 id="provider-rejection-title" className={styles.cardTitle}>Reject Provider Application</h2>
-=======
-        <div className={styles.modalOverlay} onClick={() => setRejectTarget(null)}>
-          <div className={styles.modalBox} style={{ maxWidth: '460px' }} onClick={(e) => e.stopPropagation()}>
-            <h2 className={styles.cardTitle}>Reject Provider Application</h2>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginBottom: '0.75rem' }}>
               Provide a clear rejection reason (this will be shown to the provider if they attempt to log in).
             </p>
@@ -525,11 +457,7 @@ export default function AdminApprovalsPage() {
               </button>
             </div>
           </div>
-<<<<<<< HEAD
         </Dialog>
-=======
-        </div>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       )}
     </div>
   );

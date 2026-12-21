@@ -562,12 +562,8 @@
 
 /* Lab Card Footer */
 .labCardFooter {
-<<<<<<< HEAD
   margin-block-start: auto;
   flex-wrap: wrap;
-=======
-  margin-top: auto;
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   padding: 0.85rem 1.15rem;
   background: #ffffff;
   border-top: 1px solid var(--border-light);

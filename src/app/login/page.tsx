@@ -121,11 +121,7 @@ function LoginForm() {
           Enter your credentials to access your dashboard.
         </p>
 
-<<<<<<< HEAD
         {error && <div className={styles.errorBox} role="alert">{error}</div>}
-=======
-        {error && <div className={styles.errorBox}>{error}</div>}
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
         <form className={styles.form} onSubmit={handleSubmit}>
           <div className={styles.field}>
@@ -133,11 +129,7 @@ function LoginForm() {
               Email Address
             </label>
             <input
-<<<<<<< HEAD
               id="email" autoComplete="email"
-=======
-              id="email"
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               type="email"
               required
               className={styles.input}
@@ -153,11 +145,7 @@ function LoginForm() {
             </label>
             <div className={styles.inputWrap}>
               <input
-<<<<<<< HEAD
                 id="password" autoComplete="current-password"
-=======
-                id="password"
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                 type={showPwd ? 'text' : 'password'}
                 required
                 className={styles.input}
@@ -240,11 +228,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-<<<<<<< HEAD
     <main id="main-content" tabIndex={-1} className={styles.authWrapper}>
-=======
-    <main className={styles.authWrapper}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <Suspense fallback={<div className={styles.authCard}>Loading...</div>}>
         <LoginForm />
       </Suspense>

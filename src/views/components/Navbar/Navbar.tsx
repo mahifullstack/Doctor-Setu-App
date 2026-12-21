@@ -81,38 +81,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
         <nav id="public-navigation" aria-label="Main navigation" className={`${styles.navLinksList} ${mobileMenuOpen ? styles.open : ''}`}>
           <Link
             href="/#home"
-<<<<<<< HEAD
             aria-current={pathname === '/' ? 'page' : undefined}
             className={`${styles.navLinkItem} ${pathname === '/' ? styles.active : ''}`}
-=======
-            className={`${styles.navLinkItem} ${styles.active}`}
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             onClick={() => setMobileMenuOpen(false)}
           >
             {t.home}
           </Link>
           <Link
-<<<<<<< HEAD
             href="/doctors"
             aria-current={pathname === '/doctors' ? 'page' : undefined}
             className={`${styles.navLinkItem} ${pathname.startsWith('/doctors') ? styles.active : ''}`}
-=======
-            href="/#doctor-booking"
-            className={styles.navLinkItem}
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             onClick={() => setMobileMenuOpen(false)}
           >
             {t.doctorBooking}
           </Link>
           <Link
-<<<<<<< HEAD
             href="/labs"
             aria-current={pathname === '/labs' ? 'page' : undefined}
             className={`${styles.navLinkItem} ${pathname.startsWith('/labs') ? styles.active : ''}`}
-=======
-            href="/#lab-booking"
-            className={styles.navLinkItem}
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             onClick={() => setMobileMenuOpen(false)}
           >
             {t.labBooking}
@@ -131,11 +117,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
             </button>
           ) : (
             <Link
-<<<<<<< HEAD
               href={authUser?.role === 'patient' ? '/patient/book' : '/#doctor-booking'}
-=======
-              href="/#doctor-booking"
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               className={styles.navLinkItem}
               onClick={() => setMobileMenuOpen(false)}
             >
@@ -143,11 +125,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
             </Link>
           )}
           <Link
-<<<<<<< HEAD
             href={authUser ? panelHref : '/login'}
-=======
-            href="/login"
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             className={styles.navLinkItem}
             data-mobile-account=""
             onClick={() => setMobileMenuOpen(false)}
@@ -158,13 +136,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
 
         {/* Right Section: Login / Dashboard, Language Toggle, and Booking CTA */}
         <div className={styles.navRightActions}>
-<<<<<<< HEAD
           <Link href={authUser ? panelHref : '/login'} className={styles.loginBtn}>
             {authUser ? 'Dashboard' : t.loginSignUp}
-=======
-          <Link href="/login" className={styles.loginBtn}>
-            {t.loginSignUp}
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           </Link>
 
           {/* Multilingual Switcher (EN | HI | GU) */}
@@ -193,14 +166,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
               <span>→</span>
             </button>
           ) : (
-<<<<<<< HEAD
             <Link
               href={authUser?.role === 'patient' ? '/patient/book' : '/#doctor-booking'}
               className={`btn-pill ${styles.navCtaBtn}`}
             >
-=======
-            <Link href="/#doctor-booking" className={`btn-pill ${styles.navCtaBtn}`}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               <span>{t.bookAppointment}</span>
               <span>→</span>
             </Link>

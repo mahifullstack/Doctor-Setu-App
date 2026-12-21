@@ -2,10 +2,7 @@ import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requireAdmin, revalidatePublicSite } from '@/lib/admin-guard';
-<<<<<<< HEAD
 import { logAdminAction, buildFieldDiffs } from '@/lib/audit-log';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { LabCategoryModel } from '@/models/db';
 
 const updateLabCategorySchema = z.object({
@@ -33,12 +30,9 @@ export async function PATCH(
     }
 
     await connectDB();
-<<<<<<< HEAD
     const existing = await LabCategoryModel.findById(id).lean();
     if (!existing) return fail('Diagnostic category not found', 404);
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const updatePayload = {
       ...parsed.data,
       ...(parsed.data.keywords !== undefined
@@ -57,7 +51,6 @@ export async function PATCH(
     );
     if (!updated) return fail('Diagnostic category not found', 404);
 
-<<<<<<< HEAD
     const diffs = buildFieldDiffs(
       existing as unknown as Record<string, unknown>,
       updatePayload as unknown as Record<string, unknown>,
@@ -77,9 +70,6 @@ export async function PATCH(
           : `Updated diagnostic category "${updated.name}"`,
       details: parsed.data,
     });
-=======
-    revalidatePublicSite();
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok({
       id: updated._id.toString(),
       name: updated.name,
@@ -110,7 +100,6 @@ export async function DELETE(
     if (!deleted) return fail('Diagnostic category not found', 404);
 
     revalidatePublicSite();
-<<<<<<< HEAD
     await logAdminAction({
       adminId: guard.user.userId,
       adminEmail: guard.user.email,
@@ -119,8 +108,6 @@ export async function DELETE(
       targetId: id,
       summary: `Deleted diagnostic category "${deleted.name}"`,
     });
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok({ deleted: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to delete lab category';

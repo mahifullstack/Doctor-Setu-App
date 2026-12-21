@@ -5,15 +5,11 @@ import styles from '@/views/panel/Panel.module.css';
 
 interface RxRow {
   id: string;
-<<<<<<< HEAD
   patientName?: string;
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   doctorName: string;
   diagnosis: string;
   medicines: { name: string; dosage: string; duration: string }[];
   notes: string;
-<<<<<<< HEAD
   createdAt?: string;
 }
 
@@ -214,8 +210,6 @@ function printSinglePrescription(rx: RxRow) {
   setTimeout(() => {
     document.body.removeChild(iframe);
   }, 1500);
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 }
 
 export default function PatientPrescriptionsPage() {
@@ -229,7 +223,6 @@ export default function PatientPrescriptionsPage() {
       });
   }, []);
 
-<<<<<<< HEAD
   const downloadPdf = (rx: RxRow) => {
     const blob = buildPrescriptionPdfBlob(rx);
     const url = URL.createObjectURL(blob);
@@ -249,19 +242,12 @@ export default function PatientPrescriptionsPage() {
           <h1 className={styles.pageTitle}>My Prescriptions</h1>
           <p className={styles.pageSubtitle}>View, print, or directly download your doctor prescriptions as PDF.</p>
         </div>
-=======
-  return (
-    <div>
-      <div className={styles.pageHeader}>
-        <h1 className={styles.pageTitle}>My Prescriptions</h1>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       </div>
       <div className={styles.card}>
         {rows.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No prescriptions issued yet.</p>
         ) : (
           rows.map((r) => (
-<<<<<<< HEAD
             <div
               key={r.id}
               style={{
@@ -309,19 +295,6 @@ export default function PatientPrescriptionsPage() {
                   Print
                 </button>
               </div>
-=======
-            <div key={r.id} style={{ padding: '0.9rem 0', borderBottom: '1px solid var(--border-light)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <strong>{r.doctorName}</strong> — Diagnosis: {r.diagnosis}
-                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
-                  {r.medicines.map((m) => `${m.name} (${m.dosage} for ${m.duration})`).join(' | ')}
-                </div>
-                {r.notes && <div style={{ fontSize: '0.82rem', marginTop: '0.2rem' }}>Notes: {r.notes}</div>}
-              </div>
-              <button type="button" className={styles.btn} onClick={() => window.print()}>
-                Print / Save PDF
-              </button>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             </div>
           ))
         )}
@@ -329,7 +302,3 @@ export default function PatientPrescriptionsPage() {
     </div>
   );
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb

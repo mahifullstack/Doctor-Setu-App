@@ -52,11 +52,7 @@ export default function AdminPaymentsPage() {
       </div>
 
       <div className={styles.card}>
-<<<<<<< HEAD
         <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Payments table">
-=======
-        <div className={styles.tableWrap}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           <table className={styles.table}>
             <thead>
               <tr>

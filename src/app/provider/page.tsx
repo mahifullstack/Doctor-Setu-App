@@ -2,10 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-<<<<<<< HEAD
 import { DashboardGreeting } from '@/views/components/DashboardGreeting/DashboardGreeting';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface ProviderOverview {
@@ -55,11 +52,7 @@ export default function ProviderDashboardPage() {
       });
   }, []);
 
-<<<<<<< HEAD
   if (!data) return <div className={styles.card} role="status">Loading provider dashboard...</div>;
-=======
-  if (!data) return <div className={styles.card}>Loading provider dashboard...</div>;
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const isDoctor = data.type === 'doctor';
   const bookingsHref = isDoctor ? '/provider/appointments' : '/provider/lab-bookings';
@@ -77,10 +70,7 @@ export default function ProviderDashboardPage() {
 
   return (
     <div>
-<<<<<<< HEAD
       <DashboardGreeting role={data.type} />
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       <div className={styles.pageHeader}>
         <div>
           <h1 className={styles.pageTitle}>
@@ -267,11 +257,7 @@ export default function ProviderDashboardPage() {
             </Link>
           </div>
 
-<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Recent bookings table" style={{ marginTop: '0.65rem' }}>
-=======
-          <div className={styles.tableWrap} style={{ marginTop: '0.65rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>

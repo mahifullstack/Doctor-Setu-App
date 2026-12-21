@@ -5,10 +5,7 @@ import {
   getCachedApprovedLabs,
   getCachedDepartmentsWithCounts,
 } from '@/lib/home-data';
-<<<<<<< HEAD
 import { expandSearchQueries } from '@/lib/translate-server';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
 export async function GET(req: NextRequest) {
   try {
@@ -19,36 +16,19 @@ export async function GET(req: NextRequest) {
       return ok({ doctors: [], labs: [], departments: [] });
     }
 
-<<<<<<< HEAD
     const [allDoctors, allLabs, allDepts, searchTerms] = await Promise.all([
       getCachedApprovedDoctors(),
       getCachedApprovedLabs(),
       getCachedDepartmentsWithCounts(),
       expandSearchQueries(q),
-=======
-    const [allDoctors, allLabs, allDepts] = await Promise.all([
-      getCachedApprovedDoctors(),
-      getCachedApprovedLabs(),
-      getCachedDepartmentsWithCounts(),
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     ]);
 
     const doctors = allDoctors
       .filter((d) => {
-<<<<<<< HEAD
         const haystack = [d.name, d.specialty, d.hospital, d.city, ...d.symptoms]
           .join(' ')
           .toLowerCase();
         return searchTerms.some((term) => haystack.includes(term));
-=======
-        return (
-          d.name.toLowerCase().includes(q) ||
-          d.specialty.toLowerCase().includes(q) ||
-          d.hospital.toLowerCase().includes(q) ||
-          d.city.toLowerCase().includes(q) ||
-          d.symptoms.some((s) => s.toLowerCase().includes(q))
-        );
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       })
       .sort((a, b) => Number(b.isVerified ?? true) - Number(a.isVerified ?? true))
       .slice(0, 5)
@@ -65,7 +45,6 @@ export async function GET(req: NextRequest) {
 
     const labs = allLabs
       .filter((l) => {
-<<<<<<< HEAD
         const haystack = [
           l.name,
           l.city,
@@ -77,14 +56,6 @@ export async function GET(req: NextRequest) {
           .join(' ')
           .toLowerCase();
         return searchTerms.some((term) => haystack.includes(term));
-=======
-        return (
-          l.name.toLowerCase().includes(q) ||
-          l.city.toLowerCase().includes(q) ||
-          l.tagline.toLowerCase().includes(q) ||
-          l.popularTests.some((t) => t.name.toLowerCase().includes(q))
-        );
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       })
       .sort((a, b) => Number(b.isVerified ?? true) - Number(a.isVerified ?? true))
       .slice(0, 5)
@@ -99,17 +70,10 @@ export async function GET(req: NextRequest) {
 
     const departments = allDepts
       .filter((dept) => {
-<<<<<<< HEAD
         const haystack = [dept.title, dept.titleHi || '', ...dept.symptoms]
           .join(' ')
           .toLowerCase();
         return searchTerms.some((term) => haystack.includes(term));
-=======
-        return (
-          dept.title.toLowerCase().includes(q) ||
-          dept.symptoms.some((s) => s.toLowerCase().includes(q))
-        );
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       })
       .slice(0, 4)
       .map((dept) => ({

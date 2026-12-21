@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 .modalBox {
   background: #ffffff;
   border-radius: 22px;
@@ -68,89 +67,6 @@
   flex-shrink: 0;
 }
 
-=======
-.modalOverlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(18, 34, 24, 0.52);
-  backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  padding: 1.25rem;
-}
-
-.modalBox {
-  background: #ffffff;
-  border-radius: 22px;
-  max-width: 520px;
-  width: 100%;
-  max-height: 92vh;
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 24px 60px rgba(15, 32, 22, 0.22);
-  animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(59, 130, 86, 0.16);
-}
-
-.modalHeaderBanner {
-  background: linear-gradient(180deg, #f3faf5 0%, #ffffff 100%);
-  padding: 0.95rem 1.4rem 0.75rem;
-  border-bottom: 1px solid rgba(59, 130, 86, 0.12);
-  flex-shrink: 0;
-}
-
-.modalEyebrow {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--primary-green);
-  margin-bottom: 0.25rem;
-}
-
-.modalTitle {
-  font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--text-main);
-  margin: 0 0 0.9rem;
-  padding-right: 2.25rem;
-  line-height: 1.2;
-}
-
-.doctorSummaryCard {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.75rem 0.95rem;
-  background: #ffffff;
-  border: 1px solid rgba(59, 130, 86, 0.18);
-  border-radius: 14px;
-  box-shadow: 0 4px 14px rgba(22, 41, 30, 0.04);
-}
-
-.doctorAvatarBadge {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  background: var(--primary-green-light);
-  border: 1px solid var(--border-green);
-  color: var(--primary-green-dark);
-  font-weight: 800;
-  font-size: 0.88rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 .doctorSummaryInfo {
   display: flex;
   flex-direction: column;
@@ -334,11 +250,8 @@
 .formInput,
 .formSelect {
   width: 100%;
-<<<<<<< HEAD
   min-inline-size: 0;
   min-block-size: var(--control-height);
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   padding: 0.72rem 0.9rem;
   border: 1.5px solid #e2ece6;
   border-radius: 11px;
@@ -368,13 +281,6 @@
 }
 
 @media (max-width: 520px) {
-<<<<<<< HEAD
-=======
-  .modalOverlay {
-    padding: 0.65rem;
-  }
-
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   .modalBox {
     max-height: 94vh;
     border-radius: 18px;

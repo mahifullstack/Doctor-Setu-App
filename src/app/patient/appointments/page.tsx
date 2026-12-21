@@ -1,10 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface ApptItem {
@@ -31,17 +28,10 @@ interface LabBookingItem {
 }
 
 export default function PatientAppointmentsPage() {
-<<<<<<< HEAD
   const { showToast } = useToast();
   const [rows, setRows] = useState<ApptItem[]>([]);
   const [labBookings, setLabBookings] = useState<LabBookingItem[]>([]);
   const [tab, setTab] = useState<'all' | 'upcoming' | 'past'>('all');
-=======
-  const [rows, setRows] = useState<ApptItem[]>([]);
-  const [labBookings, setLabBookings] = useState<LabBookingItem[]>([]);
-  const [tab, setTab] = useState<'all' | 'upcoming' | 'past'>('all');
-  const [msg, setMsg] = useState('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const load = async () => {
     const [apptRes, labRes] = await Promise.all([
@@ -63,10 +53,7 @@ export default function PatientAppointmentsPage() {
   }, []);
 
   const cancelAppt = async (id: string) => {
-<<<<<<< HEAD
     if (!window.confirm('Are you sure you want to cancel this appointment?')) return;
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     await fetch('/api/patient/appointments', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -76,11 +63,7 @@ export default function PatientAppointmentsPage() {
   };
 
   const payNow = async (appt: ApptItem) => {
-<<<<<<< HEAD
     if (!window.confirm(`Proceed to pay ₹${appt.fees} for appointment ${appt.bookingId}?`)) return;
-=======
-    setMsg('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const orderRes = await fetch('/api/payments/create-order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -102,11 +85,7 @@ export default function PatientAppointmentsPage() {
         paymentId: `pay_test_${Date.now()}`,
       }),
     });
-<<<<<<< HEAD
     showToast(`Payment completed (Test Mode) for ${appt.bookingId}.`, 'success');
-=======
-    setMsg(`Payment completed (Test Mode) for ${appt.bookingId}.`);
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     load();
   };
 
@@ -130,7 +109,6 @@ export default function PatientAppointmentsPage() {
         </div>
       </div>
 
-<<<<<<< HEAD
       <div className={styles.toolbar}>
         <button type="button" className={`${styles.btn} ${tab === 'all' ? styles.btnPrimary : ''}`} aria-pressed={tab === 'all'} onClick={() => setTab('all')}>
           All ({rows.length})
@@ -139,22 +117,6 @@ export default function PatientAppointmentsPage() {
           Upcoming ({upcomingCount})
         </button>
         <button type="button" className={`${styles.btn} ${tab === 'past' ? styles.btnPrimary : ''}`} aria-pressed={tab === 'past'} onClick={() => setTab('past')}>
-=======
-      {msg && (
-        <div className={styles.card} style={{ background: 'var(--primary-green-light)', color: 'var(--primary-green-dark)', fontWeight: 600 }}>
-          {msg}
-        </div>
-      )}
-
-      <div className={styles.toolbar}>
-        <button type="button" className={`${styles.btn} ${tab === 'all' ? styles.btnPrimary : ''}`} onClick={() => setTab('all')}>
-          All ({rows.length})
-        </button>
-        <button type="button" className={`${styles.btn} ${tab === 'upcoming' ? styles.btnPrimary : ''}`} onClick={() => setTab('upcoming')}>
-          Upcoming ({upcomingCount})
-        </button>
-        <button type="button" className={`${styles.btn} ${tab === 'past' ? styles.btnPrimary : ''}`} onClick={() => setTab('past')}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           Past &amp; Cancelled ({pastCount})
         </button>
       </div>
@@ -163,11 +125,7 @@ export default function PatientAppointmentsPage() {
         {filtered.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No appointments in this tab.</p>
         ) : (
-<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Doctor appointments table">
-=======
-          <div className={styles.tableWrap}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -275,11 +233,7 @@ export default function PatientAppointmentsPage() {
         {labBookings.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No lab test bookings yet.</p>
         ) : (
-<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Lab bookings table">
-=======
-          <div className={styles.tableWrap}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>

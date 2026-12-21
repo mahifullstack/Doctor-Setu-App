@@ -1,10 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 const DAYS = [
@@ -26,10 +23,7 @@ interface ScheduleRow {
 }
 
 export default function ProviderSchedulePage() {
-<<<<<<< HEAD
   const { showToast } = useToast();
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [rows, setRows] = useState<ScheduleRow[]>(
     DAYS.map((day) => ({
       day,
@@ -40,10 +34,6 @@ export default function ProviderSchedulePage() {
     }))
   );
   const [forbidden, setForbidden] = useState(false);
-<<<<<<< HEAD
-=======
-  const [msg, setMsg] = useState('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   useEffect(() => {
     fetch('/api/provider/schedule')
@@ -63,22 +53,14 @@ export default function ProviderSchedulePage() {
   }, []);
 
   const handleSave = async () => {
-<<<<<<< HEAD
-=======
-    setMsg('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const res = await fetch('/api/provider/schedule', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ schedules: rows }),
     });
     const json = (await res.json()) as { success: boolean };
-<<<<<<< HEAD
     if (json.success) showToast('Weekly schedule saved & live slots updated.', 'success');
     else showToast('Failed to save schedule.', 'error');
-=======
-    if (json.success) setMsg('Weekly schedule saved & live slots updated.');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   if (forbidden) {
@@ -97,19 +79,8 @@ export default function ProviderSchedulePage() {
         </button>
       </div>
 
-<<<<<<< HEAD
       <div className={styles.card}>
         <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Schedule table">
-=======
-      {msg && (
-        <div className={styles.card} style={{ background: 'var(--primary-green-light)', color: 'var(--primary-green-dark)', fontWeight: 600 }}>
-          {msg}
-        </div>
-      )}
-
-      <div className={styles.card}>
-        <div className={styles.tableWrap}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           <table className={styles.table}>
             <thead>
               <tr>
@@ -128,10 +99,7 @@ export default function ProviderSchedulePage() {
                     <input
                       type="time"
                       className={styles.input}
-<<<<<<< HEAD
                       aria-label={`Start time for ${r.day}`}
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                       value={r.startTime}
                       disabled={r.isLeave}
                       onChange={(e) =>
@@ -145,10 +113,7 @@ export default function ProviderSchedulePage() {
                     <input
                       type="time"
                       className={styles.input}
-<<<<<<< HEAD
                       aria-label={`End time for ${r.day}`}
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                       value={r.endTime}
                       disabled={r.isLeave}
                       onChange={(e) =>
@@ -165,10 +130,7 @@ export default function ProviderSchedulePage() {
                       max={120}
                       className={styles.input}
                       style={{ width: '90px' }}
-<<<<<<< HEAD
                       aria-label={`Slot length in minutes for ${r.day}`}
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                       value={r.slotDuration}
                       disabled={r.isLeave}
                       onChange={(e) =>
@@ -183,10 +145,7 @@ export default function ProviderSchedulePage() {
                   <td>
                     <input
                       type="checkbox"
-<<<<<<< HEAD
                       aria-label={`Leave or holiday for ${r.day}`}
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                       checked={r.isLeave}
                       onChange={(e) =>
                         setRows((prev) =>

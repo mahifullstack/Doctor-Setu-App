@@ -56,7 +56,6 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <LanguageProvider>
-<<<<<<< HEAD
           <ToastProvider>
             <a className="skip-link" href="#main-content">Skip to main content</a>
             <Suspense fallback={null}>
@@ -67,15 +66,6 @@ export default function RootLayout({
               <FooterWithData />
             </Suspense>
           </ToastProvider>
-=======
-          <Suspense fallback={null}>
-            <Navbar />
-          </Suspense>
-          {children}
-          <Suspense fallback={null}>
-            <FooterWithData />
-          </Suspense>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         </LanguageProvider>
       </body>
     </html>

@@ -1,20 +1,14 @@
-<<<<<<< HEAD
 import { z } from 'zod';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { connectDB } from '@/lib/db';
 import { ok, fail } from '@/lib/api-response';
 import { requirePatient } from '@/lib/patient-guard';
 import { NotificationModel } from '@/models/db';
 
-<<<<<<< HEAD
 const toggleReadSchema = z.object({
   id: z.string().min(1),
   isRead: z.boolean().optional(),
 });
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 export async function GET() {
   const guard = await requirePatient();
   if (guard.errorResponse) return guard.errorResponse;
@@ -38,17 +32,12 @@ export async function GET() {
   }
 }
 
-<<<<<<< HEAD
 export async function PATCH(req: Request) {
-=======
-export async function PATCH() {
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const guard = await requirePatient();
   if (guard.errorResponse) return guard.errorResponse;
 
   try {
     await connectDB();
-<<<<<<< HEAD
     const rawText = await req.text();
     if (rawText.trim()) {
       const parsed = toggleReadSchema.safeParse(JSON.parse(rawText));
@@ -65,8 +54,6 @@ export async function PATCH() {
       return ok({ id: updated._id.toString(), isRead: updated.isRead });
     }
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     await NotificationModel.updateMany(
       { userId: guard.user.userId, isRead: false },
       { $set: { isRead: true } }

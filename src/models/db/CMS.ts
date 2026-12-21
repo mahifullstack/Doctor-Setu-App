@@ -5,7 +5,6 @@ export interface IBanner extends Document {
   subtitle?: string;
   imageUrl?: string;
   linkUrl?: string;
-<<<<<<< HEAD
   sectionSlot: 1 | 2 | 3;
   isPriority: boolean;
   statusBadge?: string;
@@ -16,8 +15,6 @@ export interface IBanner extends Document {
   smallText?: string;
   imageBadge?: string;
   imageBadgePos: 'top' | 'bottom';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   isActive: boolean;
   order: number;
 }
@@ -28,7 +25,6 @@ const BannerSchema = new Schema<IBanner>(
     subtitle: { type: String, default: '', trim: true },
     imageUrl: { type: String, default: '' },
     linkUrl: { type: String, default: '' },
-<<<<<<< HEAD
     sectionSlot: { type: Number, enum: [1, 2, 3], default: 1 },
     isPriority: { type: Boolean, default: false },
     statusBadge: { type: String, default: '', trim: true },
@@ -39,21 +35,16 @@ const BannerSchema = new Schema<IBanner>(
     smallText: { type: String, default: '', trim: true },
     imageBadge: { type: String, default: '', trim: true },
     imageBadgePos: { type: String, enum: ['top', 'bottom'], default: 'bottom' },
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     isActive: { type: Boolean, default: true },
     order: { type: Number, default: 0 },
   },
   { timestamps: true }
 );
 
-<<<<<<< HEAD
 if (mongoose.models.Banner && !mongoose.models.Banner.schema.path('sectionSlot')) {
   delete mongoose.models.Banner;
 }
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 export const BannerModel: Model<IBanner> =
   mongoose.models.Banner || mongoose.model<IBanner>('Banner', BannerSchema);
 

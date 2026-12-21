@@ -1,11 +1,7 @@
 'use client';
 
-<<<<<<< HEAD
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useToast } from '@/context/ToastContext';
-=======
-import { useEffect, useState } from 'react';
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface AppointmentRow {
@@ -22,7 +18,6 @@ interface AppointmentRow {
 }
 
 export default function AdminAppointmentsPage() {
-<<<<<<< HEAD
   const { showToast } = useToast();
   const [rows, setRows] = useState<AppointmentRow[]>([]);
   const [loading, setLoading] = useState(true);
@@ -59,30 +54,10 @@ export default function AdminAppointmentsPage() {
 
   const updateRow = async (id: string, patch: { status?: string; paymentStatus?: string }) => {
     const res = await fetch('/api/admin/appointments', {
-=======
-  const [rows, setRows] = useState<AppointmentRow[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  const load = async () => {
-    setLoading(true);
-    const res = await fetch('/api/admin/appointments');
-    const json = (await res.json()) as { success: boolean; data: AppointmentRow[] | null };
-    if (json.success && json.data) setRows(json.data);
-    setLoading(false);
-  };
-
-  useEffect(() => {
-    load();
-  }, []);
-
-  const updateRow = async (id: string, patch: { status?: string; paymentStatus?: string }) => {
-    await fetch('/api/admin/appointments', {
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, ...patch }),
     });
-<<<<<<< HEAD
     if (res.ok) {
       showToast('Appointment updated.', 'success');
       await load();
@@ -120,9 +95,6 @@ export default function AdminAppointmentsPage() {
     setStatusFilter('all');
     setPaymentFilter('all');
     setDateFilter('');
-=======
-    load();
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   return (
@@ -135,7 +107,6 @@ export default function AdminAppointmentsPage() {
       </div>
 
       <div className={styles.card}>
-<<<<<<< HEAD
         <div className={styles.toolbar}>
           <input
             className={styles.input}
@@ -192,14 +163,6 @@ export default function AdminAppointmentsPage() {
           </p>
         ) : (
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Appointments table">
-=======
-        {loading ? (
-          <p>Loading appointments...</p>
-        ) : rows.length === 0 ? (
-          <p style={{ color: 'var(--text-muted)' }}>No appointments booked yet.</p>
-        ) : (
-          <div className={styles.tableWrap}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>
@@ -213,11 +176,7 @@ export default function AdminAppointmentsPage() {
                 </tr>
               </thead>
               <tbody>
-<<<<<<< HEAD
                 {filteredRows.map((r) => (
-=======
-                {rows.map((r) => (
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
                   <tr key={r.id}>
                     <td style={{ fontWeight: 700 }}>{r.bookingId}</td>
                     <td>
@@ -260,7 +219,3 @@ export default function AdminAppointmentsPage() {
     </div>
   );
 }
-<<<<<<< HEAD
-=======
-
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb

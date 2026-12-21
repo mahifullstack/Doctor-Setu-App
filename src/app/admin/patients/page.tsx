@@ -1,10 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface PatientRow {
@@ -16,10 +13,7 @@ interface PatientRow {
 }
 
 export default function AdminPatientsPage() {
-<<<<<<< HEAD
   const { showToast } = useToast();
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [patients, setPatients] = useState<PatientRow[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'blocked'>('all');
@@ -38,18 +32,13 @@ export default function AdminPatientsPage() {
   }, []);
 
   const toggleBlock = async (id: string, isActive: boolean) => {
-<<<<<<< HEAD
     const actionLabel = isActive ? 'unblock' : 'block';
     if (!window.confirm(`Are you sure you want to ${actionLabel} this patient?`)) return;
     const res = await fetch('/api/admin/patients', {
-=======
-    await fetch('/api/admin/patients', {
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id, isActive }),
     });
-<<<<<<< HEAD
     const json = (await res.json()) as { success: boolean; error?: string };
     if (res.ok && json.success) {
       showToast(`Patient ${isActive ? 'unblocked' : 'blocked'} successfully.`, 'success');
@@ -57,9 +46,6 @@ export default function AdminPatientsPage() {
     } else {
       showToast(json.error || 'Failed to update patient status.', 'error');
     }
-=======
-    load();
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   const activeCount = patients.filter((p) => p.isActive).length;
@@ -107,10 +93,7 @@ export default function AdminPatientsPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
           <select
-<<<<<<< HEAD
             aria-label="Patient account status"
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             className={styles.select}
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'active' | 'blocked')}
@@ -126,11 +109,7 @@ export default function AdminPatientsPage() {
         ) : filteredPatients.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No matching patients found.</p>
         ) : (
-<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Patients table">
-=======
-          <div className={styles.tableWrap}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>

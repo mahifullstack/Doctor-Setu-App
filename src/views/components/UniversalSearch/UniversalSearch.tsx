@@ -1,10 +1,6 @@
 'use client';
 
-<<<<<<< HEAD
 import { useEffect, useId, useRef, useState } from 'react';
-=======
-import { useEffect, useRef, useState } from 'react';
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import styles from './UniversalSearch.module.css';
@@ -38,11 +34,8 @@ interface SearchResults {
 }
 
 export function UniversalSearch() {
-<<<<<<< HEAD
   const resultsId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const router = useRouter();
   const wrapRef = useRef<HTMLDivElement>(null);
 
@@ -110,7 +103,6 @@ export function UniversalSearch() {
     results.departments.length > 0;
 
   return (
-<<<<<<< HEAD
     <div
       className={styles.searchContainer}
       ref={wrapRef}
@@ -123,10 +115,6 @@ export function UniversalSearch() {
       }}
     >
       <form className={styles.searchBar} role="search" onSubmit={handleSearchSubmit}>
-=======
-    <div className={styles.searchContainer} ref={wrapRef}>
-      <form className={styles.searchBar} onSubmit={handleSearchSubmit}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         <span className={styles.searchIcon} aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="11" cy="11" r="8" />
@@ -135,12 +123,9 @@ export function UniversalSearch() {
         </span>
         <input
           type="text"
-<<<<<<< HEAD
           ref={inputRef}
           aria-label="Search doctors, specialties, symptoms or lab tests"
           aria-controls={open ? resultsId : undefined}
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           className={styles.searchInput}
           placeholder="Search doctors, specialties, symptoms, or lab tests..."
           value={query}
@@ -168,19 +153,11 @@ export function UniversalSearch() {
       </form>
 
       {open && (
-<<<<<<< HEAD
         <div className={styles.dropdown} id={resultsId}>
           {loading ? (
             <div className={styles.emptyState} role="status">Searching Doctor Setu...</div>
           ) : !hasAny ? (
             <div className={styles.emptyState} role="status">
-=======
-        <div className={styles.dropdown}>
-          {loading ? (
-            <div className={styles.emptyState}>Searching Doctor Setu...</div>
-          ) : !hasAny ? (
-            <div className={styles.emptyState}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
               No doctors, labs, or departments matched “{query}”.
             </div>
           ) : (

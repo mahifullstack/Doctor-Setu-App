@@ -2,10 +2,7 @@ import { z } from 'zod';
 import { connectDB } from '@/lib/db';
 import { ok, fail, zodErrorToMessage } from '@/lib/api-response';
 import { requireAdmin, revalidatePublicSite } from '@/lib/admin-guard';
-<<<<<<< HEAD
 import { logAdminAction, buildFieldDiffs } from '@/lib/audit-log';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import { savePublicPhoto } from '@/lib/private-storage';
 import {
   BannerModel,
@@ -22,7 +19,6 @@ const settingsBatchSchema = z.object({
 
 const bannerSchema = z.object({
   kind: z.literal('banner'),
-<<<<<<< HEAD
   title: z.string().trim().min(2, 'Title is required'),
   subtitle: z
     .string()
@@ -41,12 +37,6 @@ const bannerSchema = z.object({
   smallText: z.string().trim().optional().default(''),
   imageBadge: z.string().trim().optional().default(''),
   imageBadgePos: z.enum(['top', 'bottom']).optional().default('bottom'),
-=======
-  title: z.string().trim().min(2),
-  subtitle: z.string().trim().optional().default(''),
-  imageUrl: z.string().trim().optional().default(''),
-  linkUrl: z.string().trim().optional().default(''),
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   isActive: z.boolean().optional().default(true),
 });
 
@@ -108,7 +98,6 @@ export async function GET() {
         subtitle: b.subtitle || '',
         imageUrl: b.imageUrl || '',
         linkUrl: b.linkUrl || '',
-<<<<<<< HEAD
         sectionSlot: (b.sectionSlot === 2 || b.sectionSlot === 3 ? b.sectionSlot : 1) as 1 | 2 | 3,
         isPriority: Boolean(b.isPriority),
         statusBadge: b.statusBadge || '',
@@ -119,8 +108,6 @@ export async function GET() {
         smallText: b.smallText || '',
         imageBadge: b.imageBadge || '',
         imageBadgePos: (b.imageBadgePos === 'top' ? 'top' : 'bottom') as 'top' | 'bottom',
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         isActive: b.isActive,
       })),
       faqs: faqs.map((f) => ({
@@ -162,7 +149,6 @@ export async function POST(req: Request) {
 
     if (contentType.includes('multipart/form-data')) {
       const form = await req.formData();
-<<<<<<< HEAD
       const formKind = String(form.get('kind') || '');
 
       if (formKind === 'hero-cards') {
@@ -222,8 +208,6 @@ export async function POST(req: Request) {
         return ok({ saved: true, settings: updates });
       }
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       let imageUrl = String(form.get('imageUrl') || '').trim();
       const imageFile = form.get('image');
       if (imageFile instanceof File && imageFile.size > 0) {
@@ -236,7 +220,6 @@ export async function POST(req: Request) {
         }
       }
 
-<<<<<<< HEAD
       const rawTags = String(form.get('tags') || '');
       const parsedTags = rawTags
         .split(',')
@@ -246,15 +229,10 @@ export async function POST(req: Request) {
 
       body = {
         kind: formKind,
-=======
-      body = {
-        kind: String(form.get('kind') || ''),
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         title: String(form.get('title') || ''),
         subtitle: String(form.get('subtitle') || ''),
         imageUrl,
         linkUrl: String(form.get('linkUrl') || ''),
-<<<<<<< HEAD
         sectionSlot: Number(form.get('sectionSlot') || 1),
         isPriority: form.get('isPriority') === 'true',
         statusBadge: String(form.get('statusBadge') || ''),
@@ -265,8 +243,6 @@ export async function POST(req: Request) {
         smallText: String(form.get('smallText') || ''),
         imageBadge: String(form.get('imageBadge') || ''),
         imageBadgePos: form.get('imageBadgePos') === 'top' ? 'top' : 'bottom',
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         isActive: form.get('isActive') !== 'false',
       };
     } else {
@@ -282,7 +258,6 @@ export async function POST(req: Request) {
     const payload = parsed.data;
 
     if (payload.kind === 'settings') {
-<<<<<<< HEAD
       const pKeys = ['adSection1Priority', 'adSection2Priority', 'adSection3Priority'] as const;
       const hasSectionPriorities = pKeys.some((k) => k in payload.items);
       if (hasSectionPriorities) {
@@ -304,9 +279,6 @@ export async function POST(req: Request) {
         if (prevVal !== value) {
           settingDiffs.push(`${key}: "${prevVal}" → "${value}"`);
         }
-=======
-      for (const [key, value] of Object.entries(payload.items)) {
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         await SettingModel.updateOne(
           { key },
           { $set: { key, value } },
@@ -314,7 +286,6 @@ export async function POST(req: Request) {
         );
       }
       revalidatePublicSite();
-<<<<<<< HEAD
       await logAdminAction({
         adminId: guard.user.userId,
         adminEmail: guard.user.email,
@@ -326,13 +297,10 @@ export async function POST(req: Request) {
             : `${hasSectionPriorities ? 'Saved Ad Section Priorities' : 'Saved Site Settings'} (no changes)`,
         details: payload.items,
       });
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       return ok({ saved: true });
     }
 
     if (payload.kind === 'banner') {
-<<<<<<< HEAD
       const slot = payload.sectionSlot as 1 | 2 | 3;
       const existingCount = await BannerModel.countDocuments({ sectionSlot: slot });
       if (existingCount >= 3) {
@@ -343,14 +311,11 @@ export async function POST(req: Request) {
         await BannerModel.updateMany({ sectionSlot: slot }, { $set: { isPriority: false } });
       }
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       const created = await BannerModel.create({
         title: payload.title,
         subtitle: payload.subtitle,
         imageUrl: payload.imageUrl,
         linkUrl: payload.linkUrl,
-<<<<<<< HEAD
         sectionSlot: slot,
         isPriority: payload.isPriority,
         statusBadge: payload.statusBadge,
@@ -373,11 +338,6 @@ export async function POST(req: Request) {
         summary: `Created ad card "${payload.title}" in Section ${slot}`,
         details: { sectionSlot: slot, isPriority: payload.isPriority, discountedPrice: payload.discountedPrice },
       });
-=======
-        isActive: payload.isActive,
-      });
-      revalidatePublicSite();
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       return ok({ id: created._id.toString() }, 201);
     }
 
@@ -388,7 +348,6 @@ export async function POST(req: Request) {
         isActive: payload.isActive,
       });
       revalidatePublicSite();
-<<<<<<< HEAD
       await logAdminAction({
         adminId: guard.user.userId,
         adminEmail: guard.user.email,
@@ -397,8 +356,6 @@ export async function POST(req: Request) {
         targetId: created._id.toString(),
         summary: `Created FAQ "${payload.question}"`,
       });
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       return ok({ id: created._id.toString() }, 201);
     }
 
@@ -411,7 +368,6 @@ export async function POST(req: Request) {
         isActive: payload.isActive,
       });
       revalidatePublicSite();
-<<<<<<< HEAD
       await logAdminAction({
         adminId: guard.user.userId,
         adminEmail: guard.user.email,
@@ -420,8 +376,6 @@ export async function POST(req: Request) {
         targetId: created._id.toString(),
         summary: `Created testimonial by "${payload.name}"`,
       });
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       return ok({ id: created._id.toString() }, 201);
     }
 
@@ -438,7 +392,6 @@ export async function POST(req: Request) {
       { upsert: true, new: true }
     );
     revalidatePublicSite();
-<<<<<<< HEAD
     await logAdminAction({
       adminId: guard.user.userId,
       adminEmail: guard.user.email,
@@ -447,8 +400,6 @@ export async function POST(req: Request) {
       targetId: created._id.toString(),
       summary: `Saved static page "/${payload.slug}" (${payload.title})`,
     });
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok({ id: created._id.toString() }, 201);
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to save CMS entry';
@@ -456,7 +407,6 @@ export async function POST(req: Request) {
   }
 }
 
-<<<<<<< HEAD
 export async function PATCH(req: Request) {
   const guard = await requireAdmin();
   if (guard.errorResponse) return guard.errorResponse;
@@ -674,8 +624,6 @@ export async function PATCH(req: Request) {
   }
 }
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 export async function DELETE(req: Request) {
   const guard = await requireAdmin();
   if (guard.errorResponse) return guard.errorResponse;
@@ -694,7 +642,6 @@ export async function DELETE(req: Request) {
     else return fail('Invalid CMS kind', 400);
 
     revalidatePublicSite();
-<<<<<<< HEAD
     await logAdminAction({
       adminId: guard.user.userId,
       adminEmail: guard.user.email,
@@ -703,8 +650,6 @@ export async function DELETE(req: Request) {
       targetId: id,
       summary: `Deleted CMS ${kind} (${id})`,
     });
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     return ok({ deleted: true });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Failed to delete CMS entry';

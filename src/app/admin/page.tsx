@@ -39,11 +39,7 @@ export default function AdminDashboardPage() {
   }, []);
 
   if (loading) {
-<<<<<<< HEAD
     return <div className={styles.card} role="status">Loading dashboard metrics...</div>;
-=======
-    return <div className={styles.card}>Loading dashboard metrics...</div>;
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   }
 
   const counts = data?.counts || {
@@ -216,11 +212,7 @@ export default function AdminDashboardPage() {
               Manage →
             </Link>
           </div>
-<<<<<<< HEAD
           <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Recent appointments table" style={{ marginTop: '0.65rem' }}>
-=======
-          <div className={styles.tableWrap} style={{ marginTop: '0.65rem' }}>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
             <table className={styles.table}>
               <thead>
                 <tr>

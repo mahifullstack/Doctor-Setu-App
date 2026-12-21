@@ -1,10 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface ApptOption {
@@ -23,10 +20,7 @@ interface PrescriptionRow {
 }
 
 export default function ProviderPrescriptionsPage() {
-<<<<<<< HEAD
   const { showToast } = useToast();
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [appointments, setAppointments] = useState<ApptOption[]>([]);
   const [prescriptions, setPrescriptions] = useState<PrescriptionRow[]>([]);
   const [appointmentId, setAppointmentId] = useState('');
@@ -36,10 +30,6 @@ export default function ProviderPrescriptionsPage() {
   const [duration, setDuration] = useState('5 Days');
   const [notes, setNotes] = useState('');
   const [forbidden, setForbidden] = useState(false);
-<<<<<<< HEAD
-=======
-  const [msg, setMsg] = useState('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   const load = async () => {
     const [aRes, pRes] = await Promise.all([
@@ -65,10 +55,6 @@ export default function ProviderPrescriptionsPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-<<<<<<< HEAD
-=======
-    setMsg('');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     const res = await fetch('/api/provider/prescriptions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -81,21 +67,13 @@ export default function ProviderPrescriptionsPage() {
     });
     const json = (await res.json()) as { success: boolean; error: string | null };
     if (json.success) {
-<<<<<<< HEAD
       showToast('Prescription saved & patient notified.', 'success');
-=======
-      setMsg('Prescription saved & patient notified.');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       setDiagnosis('');
       setMedName('');
       setNotes('');
       load();
     } else {
-<<<<<<< HEAD
       showToast(json.error || 'Failed to save prescription', 'error');
-=======
-      setMsg(json.error || 'Failed to save prescription');
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
     }
   };
 
@@ -112,7 +90,6 @@ export default function ProviderPrescriptionsPage() {
         </div>
       </div>
 
-<<<<<<< HEAD
       <div className={styles.card}>
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', maxWidth: '600px' }}>
           <label className={styles.field}>
@@ -148,30 +125,6 @@ export default function ProviderPrescriptionsPage() {
             <span>Doctor advice or notes</span>
             <textarea className={styles.textarea} placeholder="Doctor Advice / Notes" value={notes} onChange={(e) => setNotes(e.target.value)} />
           </label>
-=======
-      {msg && (
-        <div className={styles.card} style={{ background: 'var(--primary-green-light)', color: 'var(--primary-green-dark)', fontWeight: 600 }}>
-          {msg}
-        </div>
-      )}
-
-      <div className={styles.card}>
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', maxWidth: '600px' }}>
-          <select className={styles.select} value={appointmentId} onChange={(e) => setAppointmentId(e.target.value)} required>
-            {appointments.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.bookingId} — {a.patientName} ({a.date})
-              </option>
-            ))}
-          </select>
-          <input className={styles.input} placeholder="Diagnosis" value={diagnosis} onChange={(e) => setDiagnosis(e.target.value)} required />
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '0.6rem' }}>
-            <input className={styles.input} placeholder="Medicine Name" value={medName} onChange={(e) => setMedName(e.target.value)} required />
-            <input className={styles.input} placeholder="Dosage" value={dosage} onChange={(e) => setDosage(e.target.value)} required />
-            <input className={styles.input} placeholder="Duration" value={duration} onChange={(e) => setDuration(e.target.value)} required />
-          </div>
-          <textarea className={styles.textarea} placeholder="Doctor Advice / Notes" value={notes} onChange={(e) => setNotes(e.target.value)} />
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
           <div>
             <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`} disabled={!appointmentId}>
               Save Prescription

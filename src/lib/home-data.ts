@@ -23,7 +23,6 @@ export interface CmsBannerItem {
   subtitle: string;
   imageUrl: string;
   linkUrl: string;
-<<<<<<< HEAD
   sectionSlot: 1 | 2 | 3;
   isPriority: boolean;
   statusBadge: string;
@@ -34,8 +33,6 @@ export interface CmsBannerItem {
   smallText: string;
   imageBadge: string;
   imageBadgePos: 'top' | 'bottom';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 }
 
 export interface CmsFaqItem {
@@ -60,7 +57,6 @@ export interface SiteSettingsMap {
   contactHours: string;
   heroRating: string;
   heroReviewsCount: string;
-<<<<<<< HEAD
   heroCard1Name: string;
   heroCard1Image: string;
   heroCard2Name: string;
@@ -71,8 +67,6 @@ export interface SiteSettingsMap {
   adSection2Priority: string;
   adSection3Priority: string;
   featuredVisualizerDoctorId: string;
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 }
 
 export interface HomePageData {
@@ -94,7 +88,6 @@ const DEFAULT_SETTINGS: SiteSettingsMap = {
   contactHours: '24/7 Telemedicine & Emergency',
   heroRating: '4.9/5',
   heroReviewsCount: '18,500+',
-<<<<<<< HEAD
   heroCard1Name: '',
   heroCard1Image: '/images/doctor-male.jpg',
   heroCard2Name: '',
@@ -105,8 +98,6 @@ const DEFAULT_SETTINGS: SiteSettingsMap = {
   adSection2Priority: '2',
   adSection3Priority: '3',
   featuredVisualizerDoctorId: '',
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 };
 
 async function fetchApprovedDoctorsRaw(): Promise<Doctor[]> {
@@ -363,7 +354,6 @@ export const getCachedCmsData = unstable_cache(
         subtitle: b.subtitle || '',
         imageUrl: b.imageUrl || '',
         linkUrl: b.linkUrl || '',
-<<<<<<< HEAD
         sectionSlot: (b.sectionSlot === 2 || b.sectionSlot === 3 ? b.sectionSlot : 1) as 1 | 2 | 3,
         isPriority: Boolean(b.isPriority),
         statusBadge: b.statusBadge || '',
@@ -374,8 +364,6 @@ export const getCachedCmsData = unstable_cache(
         smallText: b.smallText || '',
         imageBadge: b.imageBadge || '',
         imageBadgePos: (b.imageBadgePos === 'top' ? 'top' : 'bottom') as 'top' | 'bottom',
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       })),
       faqs: faqs.map((f) => ({
         id: f._id.toString(),

@@ -1,10 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
-<<<<<<< HEAD
 import { useToast } from '@/context/ToastContext';
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from '@/views/panel/Panel.module.css';
 
 interface PackageRow {
@@ -17,10 +14,7 @@ interface PackageRow {
 }
 
 export default function ProviderPackagesPage() {
-<<<<<<< HEAD
   const { showToast } = useToast();
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const [packages, setPackages] = useState<PackageRow[]>([]);
   const [name, setName] = useState('');
   const [price, setPrice] = useState('999');
@@ -43,11 +37,7 @@ export default function ProviderPackagesPage() {
 
   const handleAdd = async (e: FormEvent) => {
     e.preventDefault();
-<<<<<<< HEAD
     const res = await fetch('/api/provider/tests', {
-=======
-    await fetch('/api/provider/tests', {
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -59,7 +49,6 @@ export default function ProviderPackagesPage() {
         includedTests: included.split(',').map((s) => s.trim()).filter(Boolean),
       }),
     });
-<<<<<<< HEAD
     const json = (await res.json()) as { success: boolean; error?: string };
     if (res.ok && json.success) {
       showToast('Health package added.', 'success');
@@ -80,15 +69,6 @@ export default function ProviderPackagesPage() {
     } else {
       showToast(json.error || 'Failed to delete health package.', 'error');
     }
-=======
-    setName('');
-    load();
-  };
-
-  const removePkg = async (id: string) => {
-    await fetch(`/api/provider/tests?id=${id}`, { method: 'DELETE' });
-    load();
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   };
 
   if (forbidden) return <div className={styles.card}>403 Forbidden: Lab access only.</div>;
@@ -100,7 +80,6 @@ export default function ProviderPackagesPage() {
       </div>
 
       <div className={styles.card}>
-<<<<<<< HEAD
         <form onSubmit={handleAdd} className={styles.entryForm}>
           <div className={styles.entryFields}>
             <label className={styles.field}>
@@ -119,13 +98,6 @@ export default function ProviderPackagesPage() {
           <div className={styles.entryActions}>
             <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`}>Add Package</button>
           </div>
-=======
-        <form onSubmit={handleAdd} className={styles.toolbar}>
-          <input className={styles.input} placeholder="Package Name" value={name} onChange={(e) => setName(e.target.value)} required />
-          <input type="number" className={styles.input} placeholder="Price (₹)" style={{ width: '110px' }} value={price} onChange={(e) => setPrice(e.target.value)} required />
-          <input className={styles.input} placeholder="Included Tests (comma separated)" style={{ flex: 1 }} value={included} onChange={(e) => setIncluded(e.target.value)} />
-          <button type="submit" className={`${styles.btn} ${styles.btnPrimary}`}>Add Package</button>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         </form>
       </div>
 

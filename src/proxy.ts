@@ -14,7 +14,6 @@ export async function proxy(request: NextRequest) {
   const token = request.cookies.get(AUTH_COOKIE_NAME)?.value;
   const user = token ? await verifyAuthToken(token) : null;
 
-<<<<<<< HEAD
   if (pathname === '/login' || pathname === '/register') {
     if (user) {
       return NextResponse.redirect(new URL(ROLE_HOME[user.role], request.url));
@@ -22,8 +21,6 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-=======
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   if (!user) {
     const loginUrl = new URL('/login', request.url);
     loginUrl.searchParams.set('redirect', pathname);
@@ -46,10 +43,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-<<<<<<< HEAD
   matcher: ['/admin/:path*', '/provider/:path*', '/patient/:path*', '/login', '/register'],
-=======
-  matcher: ['/admin/:path*', '/provider/:path*', '/patient/:path*'],
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 };
 

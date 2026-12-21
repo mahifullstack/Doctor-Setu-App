@@ -1,14 +1,6 @@
-<<<<<<< HEAD
 :root {
   /* Smooth Eucalyptus & Soft Moss Dual-Green Theme */
   --bg-cream: #f4f7f5;          /* Warm velvety sage-ivory */
-=======
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,400..800&display=swap');
-
-:root {
-  /* Smooth Eucalyptus & Soft Moss Dual-Green Theme */
-  --bg-cream: #f8fbf9;          /* Warm velvety sage-ivory */
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   --bg-surface: #ffffff;
   --bg-surface-elevated: #ffffff;
   --bg-subtle: #eff5f1;         /* Soft moss-tinted surface */
@@ -42,11 +34,7 @@
   /* Text colors (soft organic charcoal-green) */
   --text-main: #16291e;
   --text-muted: #506658;
-<<<<<<< HEAD
   --text-light: #596d61;
-=======
-  --text-light: #89a091;
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   --text-inverse: #ffffff;
 
   /* Borders & Shadows */
@@ -61,7 +49,6 @@
   --shadow-float: 0 22px 48px -10px rgba(59, 130, 86, 0.16);
 
   /* Typography */
-<<<<<<< HEAD
   --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: var(--font-sans);
   --content-width: 1280px;
@@ -76,10 +63,6 @@
   --status-error-text: #a12627;
   --status-info-bg: #eaf2f9;
   --status-info-text: #224e71;
-=======
-  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 
   /* Radius */
   --radius-sm: 8px;

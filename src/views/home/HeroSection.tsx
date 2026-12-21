@@ -5,10 +5,6 @@ import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/models/language';
 import type { SiteSettingsMap } from '@/lib/home-data';
 import { UniversalSearch } from '@/views/components/UniversalSearch/UniversalSearch';
-<<<<<<< HEAD
-=======
-import { HeroCursorSatellites } from './HeroCursorSatellites/HeroCursorSatellites';
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
 import styles from './HeroSection.module.css';
 
 interface HeroSectionProps {
@@ -16,14 +12,7 @@ interface HeroSectionProps {
   settings?: SiteSettingsMap;
 }
 
-<<<<<<< HEAD
 export function HeroSection({ onOpenBookingModal, settings }: HeroSectionProps) {
-=======
-export const HeroSection: React.FC<HeroSectionProps> = ({
-  onOpenBookingModal,
-  settings,
-}) => {
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
   const { language } = useLanguage();
   const t = translations[language].hero;
   const verifiedLabel = {
@@ -71,7 +60,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span>{t.titleLine2} {t.titleLine3}</span>
           </h1>
           <p className={styles.heroSubtitle}>{t.subtitle}</p>
-<<<<<<< HEAD
           <UniversalSearch />
           <div className={styles.heroActions}>
             <button type="button" className="btn-pill btn-green" onClick={onOpenBookingModal}>
@@ -87,54 +75,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               ? `${settings.heroRating} from ${settings.heroReviewsCount} patient reviews & verified hospital partners`
               : t.socialProof}
           </p>
-=======
-
-          {/* Integrated Universal Search Bar */}
-          <div data-no-trail="true" style={{ width: '100%' }}>
-            <UniversalSearch />
-          </div>
-
-          {/* Action CTAs */}
-          <div className={styles.heroCtaGroup} data-no-trail="true">
-            <button
-              type="button"
-              className="btn-pill btn-green"
-              style={{ padding: '0.85rem 2rem', fontSize: '1rem' }}
-              onClick={onOpenBookingModal}
-            >
-              <span>{t.ctaPrimary}</span>
-              <span style={{ fontSize: '1.15rem' }}>→</span>
-            </button>
-
-            <a
-              href="#doctor-booking"
-              className="btn-pill btn-pill-outline"
-              style={{ padding: '0.85rem 1.6rem' }}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green-dark)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.35-4.35" />
-              </svg>
-              <span>
-                {language === 'en'
-                  ? 'Find Specialists'
-                  : language === 'hi'
-                  ? 'विशेषज्ञ खोजें'
-                  : 'નિષ્ણાત તબીબો શોધો'}
-              </span>
-            </a>
-          </div>
-
-          {/* Social Proof */}
-          <div className={styles.socialProofText}>
-            <span className={styles.starRating}>★★★★★</span>
-            <span>
-              {settings?.heroRating && settings?.heroReviewsCount && language === 'en'
-                ? `${settings.heroRating} from ${settings.heroReviewsCount} patient reviews & verified hospital partners`
-                : t.socialProof}
-            </span>
-          </div>
->>>>>>> f64b9f81b9cec3883dd318403b0294960bf3bccb
         </div>
         <div className={styles.gallery}>
           {cards.map((card, index) => (
