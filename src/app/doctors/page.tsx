@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { getCachedApprovedDoctors, getCachedDepartmentsWithCounts } from '@/lib/home-data';
 import { DoctorsDirectoryView } from '@/views/doctors/DoctorsDirectoryView';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Doctor Booking — Find & Book Specialists | Doctor Setu',
   description:

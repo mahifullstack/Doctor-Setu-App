@@ -3,6 +3,8 @@ import { getCachedApprovedLabs } from '@/lib/home-data';
 import { getActiveLabCategories } from '@/lib/lab-categories';
 import { LabsDirectoryView } from '@/views/labs/LabsDirectoryView';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Lab & Test Booking — Diagnostic Centers | Doctor Setu',
   description:
