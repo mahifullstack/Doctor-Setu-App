@@ -10,6 +10,7 @@
     "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.1",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.19",
     "mongoose": "^9.13.1",

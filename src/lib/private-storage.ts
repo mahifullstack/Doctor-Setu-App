@@ -1,10 +1,15 @@
 import { mkdir, readFile, writeFile } from 'fs/promises';
 import path from 'path';
 import crypto from 'crypto';
+import { put } from '@vercel/blob';
 
 const PRIVATE_ROOT = path.join(process.cwd(), 'private', 'uploads');
 const PUBLIC_UPLOAD_ROOT = path.join(process.cwd(), 'public', 'uploads');
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
+
+function hasBlobToken(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+}
 
 const ALLOWED_IMAGE_MIME_TYPES = new Set([
   'image/jpeg',
@@ -55,17 +60,29 @@ export async function savePrivateDocument(
   }
 
   const safeFolder = folder.replace(/[^a-zA-Z0-9_-]/g, '');
-  const targetDir = path.join(PRIVATE_ROOT, safeFolder);
-  await mkdir(targetDir, { recursive: true });
-
   const ext =
     MIME_TO_EXT[file.type] ||
     path.extname(file.name).toLowerCase() ||
     '.bin';
-  const uniqueName = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`;
-  const fullPath = path.join(targetDir, uniqueName);
-
+  const uniqueName = `${Date.now()}-${crypto.randomBytes(12).toString('hex')}${ext}`;
   const buffer = Buffer.from(await file.arrayBuffer());
+
+  if (hasBlobToken()) {
+    const blob = await put(`private/${safeFolder}/${uniqueName}`, buffer, {
+      access: 'public',
+      contentType: file.type,
+      addRandomSuffix: false,
+    });
+    return {
+      relativePath: blob.url,
+      originalName: file.name,
+      mimeType: file.type,
+    };
+  }
+
+  const targetDir = path.join(PRIVATE_ROOT, safeFolder);
+  await mkdir(targetDir, { recursive: true });
+  const fullPath = path.join(targetDir, uniqueName);
   await writeFile(fullPath, buffer);
 
   return {
@@ -76,9 +93,18 @@ export async function savePrivateDocument(
 }
 
 /**
- * Reads a private document safely, preventing path traversal.
+ * Reads a private document safely, supporting both Vercel Blob URLs
+ * and local private files (with path traversal protection).
  */
 export async function readPrivateDocument(relativePath: string): Promise<Buffer> {
+  if (relativePath.startsWith('http://') || relativePath.startsWith('https://')) {
+    const res = await fetch(relativePath, { cache: 'no-store' });
+    if (!res.ok) {
+      throw new Error(`Failed to fetch stored document (${res.status})`);
+    }
+    return Buffer.from(await res.arrayBuffer());
+  }
+
   const resolved = path.resolve(PRIVATE_ROOT, relativePath);
   if (!resolved.startsWith(path.resolve(PRIVATE_ROOT))) {
     throw new Error('Invalid document path');
@@ -87,7 +113,8 @@ export async function readPrivateDocument(relativePath: string): Promise<Buffer>
 }
 
 /**
- * Saves a public profile/lab image into /public/uploads and returns its URL path.
+ * Saves a public profile/lab image to Vercel Blob (when configured)
+ * or into /public/uploads in local development, and returns its URL path.
  */
 export async function savePublicPhoto(
   file: File,
@@ -106,14 +133,22 @@ export async function savePublicPhoto(
   }
 
   const safeFolder = folder.replace(/[^a-zA-Z0-9_-]/g, '');
-  const targetDir = path.join(PUBLIC_UPLOAD_ROOT, safeFolder);
-  await mkdir(targetDir, { recursive: true });
-
   const ext = MIME_TO_EXT[file.type] || path.extname(file.name).toLowerCase() || '.jpg';
   const uniqueName = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`;
-  const fullPath = path.join(targetDir, uniqueName);
-
   const buffer = Buffer.from(await file.arrayBuffer());
+
+  if (hasBlobToken()) {
+    const blob = await put(`uploads/${safeFolder}/${uniqueName}`, buffer, {
+      access: 'public',
+      contentType: file.type,
+      addRandomSuffix: false,
+    });
+    return blob.url;
+  }
+
+  const targetDir = path.join(PUBLIC_UPLOAD_ROOT, safeFolder);
+  await mkdir(targetDir, { recursive: true });
+  const fullPath = path.join(targetDir, uniqueName);
   await writeFile(fullPath, buffer);
 
   return `/uploads/${safeFolder}/${uniqueName}`;
