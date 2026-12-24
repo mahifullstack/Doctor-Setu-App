@@ -41,7 +41,8 @@ export interface SavedPrivateFile {
 }
 
 /**
- * Saves an uploaded File into a private directory outside /public.
+ * Saves an uploaded File into Vercel Private Blob (when configured)
+ * or into a private local directory outside /public.
  */
 export async function savePrivateDocument(
   file: File,
@@ -69,7 +70,7 @@ export async function savePrivateDocument(
 
   if (hasBlobToken()) {
     const blob = await put(`private/${safeFolder}/${uniqueName}`, buffer, {
-      access: 'public',
+      access: 'private',
       contentType: file.type,
       addRandomSuffix: false,
     });
@@ -93,12 +94,16 @@ export async function savePrivateDocument(
 }
 
 /**
- * Reads a private document safely, supporting both Vercel Blob URLs
+ * Reads a private document safely, supporting both Vercel Private Blob URLs
  * and local private files (with path traversal protection).
  */
 export async function readPrivateDocument(relativePath: string): Promise<Buffer> {
   if (relativePath.startsWith('http://') || relativePath.startsWith('https://')) {
-    const res = await fetch(relativePath, { cache: 'no-store' });
+    const headers: HeadersInit = {};
+    if (process.env.BLOB_READ_WRITE_TOKEN) {
+      headers.Authorization = `Bearer ${process.env.BLOB_READ_WRITE_TOKEN}`;
+    }
+    const res = await fetch(relativePath, { cache: 'no-store', headers });
     if (!res.ok) {
       throw new Error(`Failed to fetch stored document (${res.status})`);
     }
@@ -113,8 +118,8 @@ export async function readPrivateDocument(relativePath: string): Promise<Buffer>
 }
 
 /**
- * Saves a public profile/lab image to Vercel Blob (when configured)
- * or into /public/uploads in local development, and returns its URL path.
+ * Saves a public profile/lab image as a data URL on Vercel
+ * (compatible with Private Blob stores) or into /public/uploads locally.
  */
 export async function savePublicPhoto(
   file: File,
@@ -132,22 +137,18 @@ export async function savePublicPhoto(
     );
   }
 
-  const safeFolder = folder.replace(/[^a-zA-Z0-9_-]/g, '');
-  const ext = MIME_TO_EXT[file.type] || path.extname(file.name).toLowerCase() || '.jpg';
-  const uniqueName = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`;
   const buffer = Buffer.from(await file.arrayBuffer());
 
   if (hasBlobToken()) {
-    const blob = await put(`uploads/${safeFolder}/${uniqueName}`, buffer, {
-      access: 'public',
-      contentType: file.type,
-      addRandomSuffix: false,
-    });
-    return blob.url;
+    return `data:${file.type};base64,${buffer.toString('base64')}`;
   }
 
+  const safeFolder = folder.replace(/[^a-zA-Z0-9_-]/g, '');
   const targetDir = path.join(PUBLIC_UPLOAD_ROOT, safeFolder);
   await mkdir(targetDir, { recursive: true });
+
+  const ext = MIME_TO_EXT[file.type] || path.extname(file.name).toLowerCase() || '.jpg';
+  const uniqueName = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${ext}`;
   const fullPath = path.join(targetDir, uniqueName);
   await writeFile(fullPath, buffer);
 
