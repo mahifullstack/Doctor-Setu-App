@@ -81,6 +81,14 @@ export async function savePrivateDocument(
     };
   }
 
+  if (process.env.VERCEL) {
+    return {
+      relativePath: `data:${file.type};base64,${buffer.toString('base64')}`,
+      originalName: file.name,
+      mimeType: file.type,
+    };
+  }
+
   const targetDir = path.join(PRIVATE_ROOT, safeFolder);
   await mkdir(targetDir, { recursive: true });
   const fullPath = path.join(targetDir, uniqueName);
@@ -98,6 +106,12 @@ export async function savePrivateDocument(
  * and local private files (with path traversal protection).
  */
 export async function readPrivateDocument(relativePath: string): Promise<Buffer> {
+  if (relativePath.startsWith('data:')) {
+    const commaIdx = relativePath.indexOf(',');
+    const base64 = commaIdx >= 0 ? relativePath.slice(commaIdx + 1) : '';
+    return Buffer.from(base64, 'base64');
+  }
+
   if (relativePath.startsWith('http://') || relativePath.startsWith('https://')) {
     const headers: HeadersInit = {};
     if (process.env.BLOB_READ_WRITE_TOKEN) {
@@ -139,7 +153,7 @@ export async function savePublicPhoto(
 
   const buffer = Buffer.from(await file.arrayBuffer());
 
-  if (hasBlobToken()) {
+  if (hasBlobToken() || process.env.VERCEL) {
     return `data:${file.type};base64,${buffer.toString('base64')}`;
   }
 
