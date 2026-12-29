@@ -6,9 +6,26 @@
   perspective: 1200px;
 }
 
-.ambient3dGlow1,
+.ambient3dGlow1 {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 86, 0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+
 .ambient3dGlow2 {
-  display: none;
+  position: absolute;
+  bottom: -120px;
+  left: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 154, 115, 0.08) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .sectionHeader {
@@ -82,303 +99,358 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
-  margin-top: 1.75rem;
+  margin-top: 1.65rem;
 }
 
 .systemTabBtn {
   background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: var(--radius-pill);
-  padding: 0.65rem 1.35rem;
+  border: 1px solid #e2e8e6;
+  border-radius: 10px;
+  padding: 0.6rem 1.25rem;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: #475569;
   cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    border-color 0.24s ease,
+    color 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
 .systemTabBtn:hover {
-  border-color: var(--primary-green);
+  border-color: rgba(4, 140, 96, 0.45);
+  color: #046c4e;
   transform: translateY(-2px);
-  color: var(--text-main);
+  box-shadow: 0 6px 14px rgba(4, 140, 96, 0.12);
 }
 
 .systemTabBtn.activeTab {
-  background: linear-gradient(135deg, var(--primary-green) 0%, #059669 100%);
-  border-color: transparent;
+  background: #048c60;
+  border-color: #048c60;
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
-  transform: translateY(-2px) scale(1.03);
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(4, 140, 96, 0.26);
+  transform: translateY(-1px);
 }
 
-/* ---------------- 3D HOLOGRAM DECK ---------------- */
-.hologramDeckGrid {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 2.5rem;
-  align-items: center;
-  margin-top: 3rem;
+/* ---------------- STACKED CLEAN DECK ---------------- */
+.stackedDeck {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin-top: 2rem;
   position: relative;
   z-index: 5;
 }
 
-/* Left 3D Doctor Perspective Card */
-.doctor3dCardWrap {
-  perspective: 1200px;
-  position: relative;
+@keyframes panelFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
-.doctor3dCard {
+@keyframes ringSweepIn {
+  from {
+    stroke-dashoffset: var(--ring-circumference, 238.76);
+  }
+  to {
+    stroke-dashoffset: var(--ring-offset, 0);
+  }
+}
+
+@keyframes softHaloPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+/* Card 1: Horizontal Doctor Profile Card */
+.doctorRowCard {
   background: #ffffff;
-  border: 2px solid rgba(16, 185, 129, 0.3);
-  border-radius: 28px;
-  padding: 1.75rem;
-  box-shadow: 
-    0 25px 60px -15px rgba(15, 23, 42, 0.12),
-    0 0 30px rgba(16, 185, 129, 0.15);
-  transform-style: preserve-3d;
-  transform: rotateY(-6deg) rotateX(4deg);
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-  position: relative;
-  overflow: hidden;
+  border: 1px solid #e4ebe7;
+  border-radius: 18px;
+  padding: 1.6rem 2rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.75rem;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  animation: panelFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.doctor3dCard:hover {
-  transform: rotateY(0deg) rotateX(0deg) translateY(-8px);
-  box-shadow: 
-    0 35px 75px -15px rgba(16, 185, 129, 0.25),
-    0 0 40px rgba(16, 185, 129, 0.25);
+.doctorRowCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(4, 140, 96, 0.32);
+  box-shadow: 0 18px 38px -12px rgba(15, 23, 42, 0.09), 0 0 0 1px rgba(4, 140, 96, 0.08);
+}
+
+.doctorAvatarWrap {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctorAvatarRing {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(4, 140, 96, 0.25);
+  pointer-events: none;
+  animation: softHaloPulse 3.2s ease-in-out infinite;
 }
 
 .doctorImageFrame {
   position: relative;
-  width: 100%;
-  height: 330px;
-  border-radius: 20px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
   overflow: hidden;
-  background: #f1f5f9;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  background: #e9f1ed;
+  border: 3px solid #ffffff;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
 }
 
 .doctorPhoto {
   object-fit: cover;
   object-position: top center;
-  transition: transform 0.6s ease;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.doctor3dCard:hover .doctorPhoto {
-  transform: scale(1.05);
+.doctorRowCard:hover .doctorPhoto {
+  transform: scale(1.07);
 }
 
-/* 3D Scanning Line Laser Effect */
-.laserScannerLine {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #10b981, #34d399, transparent);
-  box-shadow: 0 0 12px #10b981;
-  animation: laserScan 3.5s linear infinite;
-  pointer-events: none;
-  z-index: 5;
-}
-
-@keyframes laserScan {
-  0% {
-    top: 0%;
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    top: 100%;
-    opacity: 0;
-  }
-}
-
-/* Floating 3D Badges on Image */
-.floatingTopBadge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  font-size: 0.76rem;
-  font-weight: 800;
-  padding: 0.4rem 0.85rem;
-  border-radius: var(--radius-pill);
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  z-index: 6;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.floatingBottomBadge {
-  position: absolute;
-  bottom: 14px;
-  right: 14px;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #ffffff;
-  font-size: 0.76rem;
-  font-weight: 800;
-  padding: 0.4rem 0.85rem;
-  border-radius: var(--radius-pill);
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  z-index: 6;
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-}
-
-/* Doctor Details Under Image */
 .doctorInfoBlock {
-  margin-top: 1.4rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
 }
 
 .doctorName {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 0.25rem;
+  color: #0f172a;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .doctorSpecialty {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: var(--primary-green);
-  margin-bottom: 0.35rem;
+  color: #048c60;
 }
 
 .doctorHospitalMeta {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 0.84rem;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+}
+
+.doctorBadgesRow {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  margin-bottom: 1.25rem;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.expBadgePill {
+  background: #0d1626;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.34rem 0.78rem;
+  border-radius: 7px;
+  transition: transform 0.22s ease;
+}
+
+.slotBadgePill {
+  background: #048c60;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.34rem 0.78rem;
+  border-radius: 7px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.doctorRowCard:hover .expBadgePill,
+.doctorRowCard:hover .slotBadgePill {
+  transform: translateY(-1px);
+}
+
+.doctorActionCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+  flex-shrink: 0;
+}
+
+.ratingBadgePill {
+  background: #e9f8f1;
+  border: 1px solid rgba(4, 140, 96, 0.2);
+  color: #046c4e;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.3rem 0.78rem;
+  border-radius: 9999px;
+  white-space: nowrap;
 }
 
 .bookSpecialistCta {
-  width: 100%;
-  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  background: #0d1626;
   color: #ffffff;
   border: none;
-  border-radius: 14px;
-  padding: 0.85rem 1.2rem;
+  border-radius: 10px;
+  padding: 0.72rem 1.35rem;
   font-family: var(--font-sans);
-  font-size: 0.92rem;
-  font-weight: 800;
-  display: flex;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.45rem;
+  white-space: nowrap;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+  box-shadow: 0 6px 16px rgba(13, 22, 38, 0.16);
+  transition: background-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.ctaArrow {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bookSpecialistCta:hover {
-  background: linear-gradient(135deg, var(--primary-green) 0%, #059669 100%);
+  background: #048c60;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 10px 22px rgba(4, 140, 96, 0.28);
 }
 
-/* Right Column: 3D Telemetry & Visual Biomarker Cockpit */
+.bookSpecialistCta:hover .ctaArrow {
+  transform: translateX(4px);
+}
+
+/* Card 2: Biomarker Telemetry Panel */
 .telemetryCockpitCard {
   background: #ffffff;
-  border: 2px solid rgba(16, 185, 129, 0.25);
-  border-radius: 28px;
-  padding: 2.4rem;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
-  position: relative;
-  overflow: hidden;
+  border: 1px solid #e4ebe7;
+  border-radius: 18px;
+  padding: 1.85rem 2rem 1.9rem;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  animation: panelFadeUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.telemetryCockpitCard:hover {
+  border-color: rgba(4, 140, 96, 0.25);
+  box-shadow: 0 14px 34px -10px rgba(15, 23, 42, 0.07);
 }
 
 .cockpitHeader {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
 }
 
 .systemTitleGroup h3 {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.38rem;
   font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 0.3rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+  color: #0f172a;
+  margin-bottom: 0.22rem;
+  letter-spacing: -0.015em;
 }
 
 .systemTitleGroup p {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.hologramStatusBadge {
-  background: #ecfdf5;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: #047857;
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-pill);
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: #64748b;
 }
 
 /* 3 Circular Animated SVG Biomarker Gauges */
 .circularGaugesRow {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
 }
 
 .gaugeCard {
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 1.25rem 1rem;
+  background: #f8fafb;
+  border: 1px solid #edf2f5;
+  border-radius: 14px;
+  padding: 1.35rem 1rem 1.2rem;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: all 0.3s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+  animation: panelFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .gaugeCard:hover {
-  transform: translateY(-4px);
-  border-color: var(--primary-green);
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.12);
+  transform: translateY(-5px);
+  background: #ffffff;
+  border-color: var(--gauge-accent, #048c60);
+  box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.12);
 }
 
 .gaugeSvgWrap {
   position: relative;
-  width: 95px;
-  height: 95px;
-  margin-bottom: 0.75rem;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 0.72rem;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gaugeCard:hover .gaugeSvgWrap {
+  transform: scale(1.06);
+}
+
+.gaugeSvg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gaugeProgressRing {
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+.deckVisible .gaugeProgressRing {
+  animation: ringSweepIn 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gaugeCard:hover .gaugeProgressRing {
+  filter: drop-shadow(0 0 6px var(--gauge-accent, #048c60));
 }
 
 .gaugeCenterValue {
@@ -387,129 +459,189 @@
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.08rem;
   font-weight: 800;
-  color: var(--text-main);
+  color: #0f172a;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .gaugeLabel {
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 0.2rem;
+  color: #0f172a;
+  margin-bottom: 0.16rem;
 }
 
 .gaugeStatus {
-  color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 700;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
-/* Symptoms & Doorstep Diagnostics Grid */
+/* Bottom 2-Column Symptoms & Doorstep Diagnostic Tests */
 .symptomChecksGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
 }
 
 .symptomBlock {
-  background: #f0fdf4;
-  border: 1px solid rgba(16, 185, 129, 0.2);
-  border-radius: 18px;
-  padding: 1.25rem;
+  background: #edf9f3;
+  border: 1px solid rgba(4, 140, 96, 0.12);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.symptomBlock:hover {
+  transform: translateY(-2px);
+  border-color: rgba(4, 140, 96, 0.3);
+  box-shadow: 0 10px 22px -12px rgba(4, 140, 96, 0.22);
 }
 
 .symptomBlockTitle {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 800;
-  color: #065f46;
-  margin-bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+  color: #048c60;
+  margin-bottom: 0.78rem;
 }
 
 .symptomTagsList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.48rem;
 }
 
 .symptomTagItem {
   background: #ffffff;
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #047857;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #1e293b;
   font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-pill);
+  padding: 0.34rem 0.74rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  animation: panelFadeUp 0.4s ease both;
 }
 
-/* Doorstep Test Availability Callout */
+.symptomTagItem:hover {
+  transform: translateY(-2px);
+  border-color: rgba(4, 140, 96, 0.4);
+  color: #046c4e;
+}
+
+/* Right Box: Doorstep Lab Test Available */
 .doorstepDiagnosticCallout {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 18px;
-  padding: 1.25rem;
+  background: #f1f5f8;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  border-radius: 14px;
+  padding: 1.25rem 1.35rem;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 0.38rem;
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+.doorstepDiagnosticCallout:hover {
+  transform: translateY(-2px);
+  border-color: rgba(2, 132, 199, 0.28);
+  box-shadow: 0 10px 22px -12px rgba(2, 132, 199, 0.18);
 }
 
 .doorstepTitle {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 0.4rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+  color: #0f172a;
 }
 
 .doorstepDesc {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  line-height: 1.4;
-  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  color: #64748b;
+  line-height: 1.48;
 }
 
-.doorstepPickupPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
+.doorstepPickupLink {
+  font-size: 0.78rem;
   font-weight: 800;
-  color: var(--status-info-text);
-  background: #f0f9ff;
-  border: 1px solid rgba(14, 165, 233, 0.25);
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--radius-pill);
+  color: #0369a1;
+  margin-top: 0.25rem;
   width: fit-content;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.doorstepDiagnosticCallout:hover .doorstepPickupLink {
+  color: #0284c7;
+  transform: translateX(3px);
 }
 
 /* Responsive */
-@media (max-width: 1024px) {
-  .hologramDeckGrid {
-    grid-template-columns: 1fr;
+@media (max-width: 900px) {
+  .doctorRowCard {
+    grid-template-columns: auto 1fr;
+    gap: 1.25rem;
   }
-  .doctor3dCard {
-    transform: none;
-    max-width: 480px;
-    margin: 0 auto;
+
+  .doctorActionCol {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
   }
 }
 
 @media (max-width: 640px) {
-  .circularGaugesRow {
+  .doctorRowCard {
     grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding: 1.4rem 1.25rem;
   }
+
+  .doctorInfoBlock {
+    align-items: center;
+  }
+
+  .doctorBadgesRow {
+    justify-content: center;
+  }
+
+  .doctorActionCol {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ratingBadgePill {
+    align-self: center;
+  }
+
+  .bookSpecialistCta {
+    width: 100%;
+  }
+
+  .circularGaugesRow,
   .symptomChecksGrid {
     grid-template-columns: 1fr;
   }
+
   .telemetryCockpitCard {
-    padding: 1.5rem 1.25rem;
+    padding: 1.4rem 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctorRowCard,
+  .telemetryCockpitCard,
+  .gaugeCard,
+  .symptomTagItem,
+  .doctorAvatarRing,
+  .deckVisible .gaugeProgressRing {
+    animation: none !important;
   }
 }
 

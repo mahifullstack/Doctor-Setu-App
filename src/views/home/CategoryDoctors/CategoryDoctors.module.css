@@ -1,23 +1,125 @@
 .departmentSection {
+  --doc-scroll: 0;
+  --doc-rail: 0;
+  --doc-parallax: 0;
   position: relative;
-  padding: 4.5rem 0 3.25rem 0;
-  background: #ffffff;
+  padding: 4.5rem 0 3.5rem 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f9fcfa 52%, #ffffff 100%);
   overflow: hidden;
 }
 
+/* Scroll-linked parallax ambient halos & decorative medical crosses */
 .ambientHalo {
-  display: none;
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 86, 0.13) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(
+    calc(var(--doc-parallax) * -28px),
+    calc(var(--doc-parallax) * 56px),
+    0
+  ) scale(calc(1 + var(--doc-scroll) * 0.08));
+  will-change: transform;
+}
+
+.ambientHaloLeft {
+  position: absolute;
+  bottom: -140px;
+  left: -130px;
+  width: 430px;
+  height: 430px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 154, 115, 0.11) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(
+    calc(var(--doc-parallax) * 26px),
+    calc(var(--doc-parallax) * -48px),
+    0
+  );
+  will-change: transform;
+}
+
+.decorCross {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: rgba(59, 130, 86, 0.09);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.decorCrossOne {
+  top: 76px;
+  left: 5%;
+  font-size: 4.5rem;
+  transform: translate3d(0, calc(var(--doc-parallax) * -44px), 0)
+    rotate(calc(var(--doc-scroll) * 90deg));
+}
+
+.decorCrossTwo {
+  bottom: 92px;
+  right: 4.5%;
+  font-size: 5.5rem;
+  transform: translate3d(0, calc(var(--doc-parallax) * 42px), 0)
+    rotate(calc(var(--doc-scroll) * -75deg));
+}
+
+.decorOrb {
+  position: absolute;
+  top: 38%;
+  right: 2.5%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary-green);
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow: 0 0 0 10px rgba(59, 130, 86, 0.06);
+  transform: translate3d(0, calc(var(--doc-parallax) * -72px), 0);
+  will-change: transform;
+}
+
+.scrollRail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(59, 130, 86, 0.08);
+  z-index: 3;
+  overflow: hidden;
+}
+
+.scrollRailFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-green-light), var(--primary-green), var(--secondary-teal));
+  transform-origin: 0% 50%;
+  transform: scaleX(var(--doc-rail));
+  will-change: transform;
 }
 
 .sectionHeader {
   text-align: center;
   max-width: 780px;
-  margin: 0 auto 1.65rem auto;
+  margin: 0 auto 1.75rem auto;
   position: relative;
   z-index: 2;
 }
 
 .sectionBadge {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -27,10 +129,46 @@
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  padding: 0.4rem 1.15rem;
+  padding: 0.42rem 1.2rem;
   border-radius: var(--radius-pill);
   margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.92);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sectionBadge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.72) 50%, transparent 75%);
+  transform: translateX(-130%);
+}
+
+.sectionInView .sectionBadge {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.sectionInView .sectionBadge::after {
+  animation: badgeSheen 4.4s ease-in-out 0.8s infinite;
+}
+
+@keyframes badgeSheen {
+  0%, 72% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+.badgePulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+  animation: pulseGreenDot 2.1s infinite;
 }
 
 .sectionTitle {
@@ -40,12 +178,63 @@
   line-height: 1.15;
   color: var(--text-main);
   letter-spacing: -0.025em;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.7rem;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.sectionInView .sectionTitle {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .sectionTitle span {
+  display: inline-block;
   color: var(--primary-green);
   font-style: italic;
+  background: linear-gradient(120deg, var(--primary-green-dark), var(--primary-green), #4fae78, var(--primary-green-dark));
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.96);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+}
+
+.sectionInView .sectionTitle span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  animation: textGradientShift 6s ease-in-out infinite;
+}
+
+@keyframes textGradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.titleAccentLine {
+  width: 84px;
+  height: 4px;
+  border-radius: 9999px;
+  margin: 0 auto 0.95rem auto;
+  background: linear-gradient(90deg, var(--primary-green), var(--secondary-teal));
+  transform-origin: center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+    opacity 0.5s ease 0.3s;
+}
+
+.sectionInView .titleAccentLine {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 .sectionSubtitle {
@@ -53,27 +242,58 @@
   font-size: 1.05rem;
   color: var(--text-muted);
   line-height: 1.6;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+.sectionInView .sectionSubtitle {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 /* ---------------- DEDICATED DOCTOR SEARCH BAR ---------------- */
 .doctorSearchWrapper {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   background: #ffffff;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 0.5rem 0.6rem;
-  box-shadow: 0 10px 30px rgba(22, 41, 30, 0.06);
-  margin-bottom: 2rem;
+  border: 1.5px solid #8ea395;
+  border-radius: 9999px;
+  padding: 0.44rem 0.48rem 0.44rem 0.56rem;
+  min-height: 62px;
+  box-shadow: 0 8px 24px rgba(22, 41, 30, 0.05);
+  margin-bottom: 2.1rem;
   position: relative;
   z-index: 10;
-  transition: all var(--transition-normal);
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.975);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
 }
 
-.doctorSearchWrapper:focus-within {
+.sectionInView .doctorSearchWrapper {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.sectionInView .doctorSearchWrapper:hover {
+  transition-delay: 0s;
+  transform: translateY(-2px);
   border-color: var(--primary-green);
-  box-shadow: 0 12px 34px var(--green-glow);
+  box-shadow: 0 14px 34px rgba(59, 130, 86, 0.14);
+}
+
+.sectionInView .doctorSearchWrapper:focus-within {
+  transition-delay: 0s;
+  transform: translateY(-2px);
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 4px rgba(59, 130, 86, 0.13), 0 18px 38px rgba(59, 130, 86, 0.18);
 }
 
 .doctorBadgePill {
@@ -83,11 +303,16 @@
   background: var(--primary-green-light);
   border: 1px solid var(--border-green);
   color: var(--primary-green-dark);
-  padding: 0.55rem 0.85rem;
-  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
   font-weight: 700;
   font-size: 0.86rem;
   flex-shrink: 0;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.doctorSearchWrapper:focus-within .doctorBadgePill {
+  background: var(--primary-green-tint);
 }
 
 .doctorCountBadge {
@@ -121,22 +346,28 @@
   gap: 0.6rem;
   background: var(--bg-cream);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border-radius: 9999px;
   font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-main);
   cursor: pointer;
-  padding: 0.6rem 0.85rem;
+  padding: 0.64rem 1.05rem;
   text-align: left;
-  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .deptDropdownTrigger:hover,
 .deptDropdownTriggerOpen {
   border-color: var(--primary-green);
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(59, 130, 86, 0.08);
+  box-shadow: 0 0 0 3px rgba(59, 130, 86, 0.1);
+}
+
+.deptDropdownTrigger:focus-visible {
+  outline: none;
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgba(59, 130, 86, 0.16);
 }
 
 .deptDropdownTriggerLabel {
@@ -151,7 +382,7 @@
   justify-content: center;
   color: var(--text-muted);
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
 }
 
 .dropdownArrowOpen {
@@ -159,26 +390,52 @@
   color: var(--primary-green-dark);
 }
 
-.deptDropdownMenu {
+/* Invisible hover bridge keeps cursor connected between trigger and menu */
+.deptDropdownPanel {
   position: absolute;
-  top: calc(100% + 0.45rem);
+  top: 100%;
   left: 0;
+  padding-top: 0.5rem;
   min-width: 100%;
   width: max-content;
-  max-width: min(340px, calc(100vw - 3rem));
-  max-height: 270px;
+  max-width: min(350px, calc(100vw - 3rem));
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -10px, 0) scale(0.95);
+  transform-origin: top left;
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s ease;
+}
+
+.deptDropdownPanelOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.deptDropdownMenu {
+  width: 100%;
+  max-height: 290px;
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  background: #ffffff;
-  border: 1px solid rgba(59, 130, 86, 0.16);
-  border-radius: 14px;
-  box-shadow: 0 16px 40px rgba(15, 32, 22, 0.13);
-  padding: 0.4rem;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(59, 130, 86, 0.22);
+  border-radius: 16px;
+  box-shadow:
+    0 20px 44px rgba(15, 32, 22, 0.14),
+    0 4px 14px rgba(59, 130, 86, 0.08);
+  padding: 0.45rem;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  z-index: 50;
+  gap: 0.18rem;
 }
 
 .deptDropdownMenu::-webkit-scrollbar {
@@ -186,31 +443,69 @@
 }
 
 .deptDropdownOption {
+  --opt-i: 0;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.8rem;
   border: none;
   background: transparent;
-  padding: 0.55rem 0.78rem;
-  border-radius: 9px;
+  padding: 0.56rem 0.8rem;
+  border-radius: 10px;
   font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-main);
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  opacity: 0;
+  transform: translate3d(-10px, 4px, 0);
+  transition:
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    color 0.18s ease;
+  transition-delay: 0ms;
 }
 
-.deptDropdownOption:hover {
-  background: #f3faf5;
+.deptDropdownPanelOpen .deptDropdownOption {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: calc(min(var(--opt-i), 10) * 32ms);
+}
+
+.deptOptionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.deptOptionDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-green-tint);
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+}
+
+.deptDropdownPanelOpen .deptDropdownOption:hover {
+  transition-delay: 0ms;
+  background: #eff8f2;
   color: var(--primary-green-dark);
+  transform: translate3d(4px, 0, 0);
+}
+
+.deptDropdownOption:hover .deptOptionDot,
+.deptDropdownOptionActive .deptOptionDot {
+  background: var(--primary-green);
+  transform: scale(1.35);
 }
 
 .deptDropdownOptionActive {
-  background: #eaf6ee;
+  background: #e7f5ec;
   color: var(--primary-green-dark);
   font-weight: 700;
 }
@@ -220,6 +515,18 @@
   font-size: 0.85rem;
   font-weight: 800;
   flex-shrink: 0;
+  animation: checkPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes checkPop {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 .searchInputWrap {
@@ -232,7 +539,16 @@
 
 .searchIconLens {
   font-size: 1.15rem;
-  color: #94a3b8;
+  color: var(--primary-green-dark);
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.24s ease, transform 0.24s ease;
+}
+
+.doctorSearchWrapper:focus-within .searchIconLens,
+.doctorSearchWrapper:hover .searchIconLens {
+  color: var(--primary-green);
+  transform: scale(1.08);
 }
 
 .searchInput {
@@ -241,48 +557,75 @@
   outline: none;
   background: transparent;
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   font-weight: 500;
   color: var(--text-main);
 }
 
+.searchInput:focus,
+.searchInput:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 .searchInput::placeholder {
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .clearSearchBtn {
-  background: #e2e8f0;
+  background: var(--primary-green-light);
   border: none;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
-  color: #475569;
+  color: var(--primary-green-dark);
   cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.clearSearchBtn:hover {
+  background: var(--primary-green-tint);
+  transform: scale(1.08);
 }
 
 .searchActionBtn {
-  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
+  background: var(--primary-hover);
   color: #ffffff;
   border: none;
-  padding: 0.68rem 1.45rem;
-  border-radius: 10px;
+  min-height: 46px;
+  padding: 0.68rem 1.75rem;
+  border-radius: 9999px;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.94rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: all var(--transition-normal);
-  box-shadow: 0 4px 14px var(--green-glow);
+  transition:
+    background-color 0.24s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+  box-shadow: 0 4px 14px rgba(47, 107, 70, 0.22);
   flex-shrink: 0;
 }
 
 .searchActionBtn:hover {
-  background: linear-gradient(135deg, var(--primary-green-hover) 0%, var(--primary-green-dark) 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px var(--green-glow);
+  background: var(--primary-dark);
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 10px 22px rgba(36, 84, 55, 0.32);
+}
+
+.searchActionBtn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.searchActionBtn:focus-visible,
+.clearSearchBtn:focus-visible {
+  outline: 2px solid var(--primary-green-dark);
+  outline-offset: 2px;
+  border-radius: 9999px;
 }
 
 /* ---------------- HORIZONTAL CAROUSEL (EXACTLY 4 CARDS + ARROWS) ---------------- */
@@ -331,22 +674,71 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: 1.75rem;
-  padding: 0.65rem 0 1rem;
+  gap: 1.45rem;
+  padding: 0.5rem 0 0.9rem;
+  perspective: 1200px;
+}
+
+/* Outer slot delegates per-row sequential reveal to ScrollReveal so inner card owns hover + 3D tilt cleanly */
+.cardSlot {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+}
+
+@keyframes cardWaveIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .doctorPassCard {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  width: 100%;
   background: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--primary-green);
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(22, 41, 30, 0.06);
-  transition: all var(--transition-normal);
+  box-shadow: 0 12px 28px -8px rgba(22, 41, 30, 0.09);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
   position: relative;
   min-width: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cardSpotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    rgba(59, 130, 86, 0.14),
+    transparent 62%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.doctorPassCard:hover .cardSpotlight {
+  opacity: 1;
 }
 
 @media (max-width: 1024px) {
@@ -364,103 +756,170 @@
 }
 
 .doctorPassCard:hover {
-  transform: translateY(-4px);
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, -8px, 0);
   border-color: var(--primary-green);
-  box-shadow: var(--shadow-float);
+  box-shadow:
+    0 28px 56px -12px rgba(22, 41, 30, 0.18),
+    0 12px 26px -8px rgba(59, 130, 86, 0.26);
+}
+
+.doctorPassCard:hover .doctorPhotoFrame {
+  transform: translate3d(0, -3px, 0) scale(1.05);
+  box-shadow:
+    0 12px 26px rgba(36, 84, 55, 0.24),
+    0 0 0 4px rgba(59, 130, 86, 0.18);
+}
+
+.doctorPassCard:hover .doctorPhotoFrame img {
+  transform: scale(1.09);
+}
+
+.doctorPassCard:hover .ribbonSheen {
+  animation: ribbonSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.doctorPassCard:hover .verifiedShield svg {
+  transform: scale(1.18) rotate(-4deg);
+}
+
+.doctorPassCard:hover .liveSlotAlert {
+  border-color: var(--primary-green);
+  background: var(--primary-green-light);
 }
 
 .cardTopRibbon {
-  padding: 0.75rem 1.15rem 0.25rem;
-  background: transparent;
+  position: relative;
+  overflow: hidden;
+  min-height: 66px;
+  padding: 0.65rem 1rem 1.2rem;
+  background: linear-gradient(120deg, var(--primary-dark) 0%, var(--primary-hover) 60%, #3b8256 100%);
   border-bottom: none;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--primary-green-dark);
+  gap: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+}
+
+.ribbonSheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  transform: translateX(-120%);
+}
+
+@keyframes ribbonSweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
 }
 
 .verifiedShield {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.22rem 0.58rem;
+  padding: 0;
   border-radius: 9999px;
-  background: var(--primary-green-light);
-  color: var(--primary-green-dark);
+  background: transparent;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.verifiedShield svg {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .experienceBadge {
-  color: var(--text-muted);
-  font-weight: 600;
-  font-size: 0.75rem;
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.96);
+  font-weight: 700;
+  font-size: 0.74rem;
+  white-space: nowrap;
 }
 
 .doctorProfileHeader {
-  padding: 0.9rem 1rem 0.6rem 1rem;
+  padding: 0 1.05rem 0.45rem;
+  margin-top: -36px;
   display: flex;
-  gap: 0.85rem;
+  flex-direction: column;
+  gap: 0.5rem;
   align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
 .doctorPhotoFrame {
   position: relative;
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
   overflow: hidden;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 4px 14px rgba(59, 130, 86, 0.18);
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 8px 18px rgba(22, 41, 30, 0.14);
   flex-shrink: 0;
-  background: #e2e8f0;
+  background: var(--primary-green-light);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .doctorPhotoFrame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 15%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cardLiveIndicator {
   position: absolute;
-  bottom: 4px;
-  right: 4px;
-  width: 13px;
-  height: 13px;
+  bottom: 10px;
+  right: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: var(--primary-green);
   border: 2px solid #ffffff;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 0 0 1.5px rgba(59, 130, 86, 0.32);
+  animation: pulseGreenDot 2s infinite;
 }
 
 .doctorInfoMain {
   display: flex;
   flex-direction: column;
+  align-items: center;
   min-width: 0;
-  flex: 1;
+  width: 100%;
 }
 
 .doctorName {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: var(--text-main);
-  line-height: 1.25;
-  margin-bottom: 0.15rem;
-  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  margin-bottom: 0.16rem;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .doctorSpecialtyTitle {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--primary-green);
+  letter-spacing: 0.05em;
+  color: var(--primary-hover);
   margin-bottom: 0.3rem;
-  white-space: nowrap;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -470,18 +929,17 @@
   color: var(--text-muted);
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
-  margin-bottom: 0.4rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  margin-bottom: 0.3rem;
 }
 
 .ratingRow {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.82rem;
+  justify-content: center;
+  gap: 0.38rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-main);
 }
@@ -493,87 +951,108 @@
 .reviewsCount {
   font-weight: 500;
   color: var(--text-muted);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
 }
 
-/* Clean, Airy In-Clinic Details */
+/* Clean, Airy Centered In-Clinic Details */
 .cardBody {
-  padding: 0.35rem 1.15rem 0.9rem 1.15rem;
+  padding: 0.25rem 1.05rem 0.85rem;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  align-items: center;
+  text-align: center;
+  gap: 0.58rem;
 }
 
 .clinicLocationInfo {
+  order: 0;
   background: transparent;
   border: none;
-  padding: 0.2rem 0 0;
+  padding: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
+  align-items: center;
+  gap: 0.16rem;
 }
 
 .clinicNameLine {
-  font-size: 0.81rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--text-main);
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  justify-content: center;
+  gap: 0.3rem;
+  max-width: 100%;
+  text-align: center;
 }
 
 .clinicAddressLine {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.liveSlotAlert {
-  background: var(--primary-green-light);
-  border: none;
-  border-radius: 8px;
-  padding: 0.42rem 0.65rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.4rem;
   font-size: 0.75rem;
-}
-
-.slotLabel {
   color: var(--text-muted);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.slotTime {
-  font-weight: 700;
-  color: var(--primary-green-dark);
-  white-space: nowrap;
+  justify-content: center;
+  align-items: center !important;
+  max-width: 100%;
+  text-align: center;
 }
 
 .symptomsTagRow {
+  order: 1;
   display: flex;
-  gap: 0.35rem;
-  flex-wrap: nowrap;
-  overflow: hidden;
-  margin-top: auto;
+  justify-content: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+  margin-top: 0;
 }
 
 .symptomTag {
-  font-size: 0.7rem;
+  font-size: 0.71rem;
   background: var(--primary-green-light);
   color: var(--primary-green-dark);
   border: 1px solid rgba(59, 130, 86, 0.14);
-  padding: 0.22rem 0.6rem;
+  padding: 0.24rem 0.68rem;
   border-radius: 9999px;
   font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.symptomTag:hover {
+  background: var(--primary-green-tint);
+  transform: translateY(-1px);
+}
+
+.liveSlotAlert {
+  order: 2;
+  width: 100%;
+  margin-top: auto;
+  background: #f8fbf9;
+  border: 1.5px dashed rgba(59, 130, 86, 0.45);
+  border-radius: 12px;
+  padding: 0.56rem 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  transition: background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.slotLabel {
+  color: var(--text-main);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.slotLabel svg {
+  display: none;
+}
+
+.slotTime {
+  font-weight: 800;
+  color: var(--primary-hover);
   white-space: nowrap;
 }
 
@@ -581,56 +1060,215 @@
 .doctorCardFooter {
   margin-block-start: auto;
   flex-wrap: wrap;
-  padding: 0.85rem 1.15rem;
+  padding: 0.78rem 1.05rem 0.95rem;
   background: #ffffff;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .feePreviewBlock {
   display: flex;
   flex-direction: column;
+  text-align: left;
 }
 
 .feePreviewLabel {
   font-size: 0.72rem;
   color: var(--text-muted);
   font-weight: 600;
+  margin-bottom: 0.06rem;
 }
 
 .feePreviewAmount {
-  font-size: 1.3rem;
+  font-size: 1.48rem;
   font-weight: 800;
   color: var(--primary-green-dark);
-  line-height: 1.1;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
 .bookDoctorBtn {
-  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-hover) 100%);
   color: #ffffff;
   border: none;
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  padding: 0.62rem 1.25rem;
-  border-radius: var(--radius-pill);
+  min-height: 40px;
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
   white-space: nowrap;
   cursor: pointer;
-  transition: all var(--transition-normal);
-  box-shadow: 0 4px 14px var(--green-glow);
-  display: flex;
+  transition:
+    background-color 0.24s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+  box-shadow: 0 5px 14px rgba(47, 107, 70, 0.22);
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  white-space: nowrap;
+  gap: 0.38rem;
+}
+
+.bookDoctorBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.bookBtnLabel,
+.bookBtnArrow {
+  position: relative;
+  z-index: 1;
+}
+
+.bookBtnArrow {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bookDoctorBtn:hover {
-  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  background: var(--primary-dark);
+  transform: translateY(-2px) scale(1.035);
+  box-shadow: 0 12px 26px rgba(36, 84, 55, 0.34);
+}
+
+.bookDoctorBtn:hover::after {
+  animation: ribbonSweep 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bookDoctorBtn:hover .bookBtnArrow {
+  transform: translateX(4px);
+}
+
+.bookDoctorBtn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Shimmer Skeleton Loading Cards */
+.skeletonCard {
+  --sk-i: 0;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 1rem;
+  animation: cardWaveIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--sk-i) * 55ms);
+}
+
+.skeletonRibbon {
+  width: 100%;
+  height: 66px;
+  background: linear-gradient(90deg, #e7f0ea 25%, #f3f8f5 50%, #e7f0ea 75%);
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.35s ease-in-out infinite;
+}
+
+.skeletonAvatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  margin-top: -36px;
+  border: 3.5px solid #ffffff;
+  background: linear-gradient(90deg, #dce8e0 25%, #eef5f0 50%, #dce8e0 75%);
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.35s ease-in-out infinite;
+}
+
+.skeletonLine {
+  height: 12px;
+  border-radius: 9999px;
+  margin-top: 0.7rem;
+  background: linear-gradient(90deg, #e4eee7 25%, #f3f8f5 50%, #e4eee7 75%);
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.35s ease-in-out infinite;
+}
+
+.skeletonLineLg { width: 58%; height: 15px; }
+.skeletonLineSm { width: 38%; }
+.skeletonLineMd { width: 72%; margin-top: 1.05rem; }
+.skeletonLineFee { width: 68px; height: 22px; margin-top: 0; }
+
+.skeletonSlot {
+  width: calc(100% - 2.1rem);
+  height: 36px;
+  border-radius: 12px;
+  margin-top: 1.1rem;
+  background: linear-gradient(90deg, #eef5f1 25%, #f8fbf9 50%, #eef5f1 75%);
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.35s ease-in-out infinite;
+}
+
+.skeletonFooter {
+  width: 100%;
+  margin-top: 1.1rem;
+  padding: 0.8rem 1.05rem 0;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skeletonBtn {
+  width: 104px;
+  height: 38px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #dce8e0 25%, #eef5f0 50%, #dce8e0 75%);
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.35s ease-in-out infinite;
+}
+
+@keyframes shimmerLoad {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes dropdownReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.emptyStateBox {
+  text-align: center;
+  padding: 2.75rem 1.25rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  animation: dropdownReveal 0.3s ease both;
+}
+
+.resetFilterBtn {
+  padding: 0.58rem 1.3rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--primary-green);
+  background: #ffffff;
+  color: var(--primary-green-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resetFilterBtn:hover {
+  background: var(--primary-green-light);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 8px 18px rgba(59, 130, 86, 0.14);
 }
 
 /* Explore More Button */
@@ -661,8 +1299,66 @@
 .exploreMoreBtn:hover {
   background: var(--primary-green-light);
   border-color: var(--primary-green);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.18);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(16, 185, 129, 0.2);
+}
+
+.exploreMoreBtn > span:last-child {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exploreMoreBtn:hover > span:last-child {
+  transform: translateY(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambientHalo,
+  .ambientHaloLeft,
+  .decorCross,
+  .decorOrb,
+  .scrollRailFill,
+  .sectionBadge,
+  .badgePulseDot,
+  .sectionTitle,
+  .sectionTitle span,
+  .titleAccentLine,
+  .sectionSubtitle,
+  .doctorSearchWrapper,
+  .cardSlot,
+  .doctorPassCard,
+  .cardLiveIndicator,
+  .skeletonRibbon,
+  .skeletonAvatar,
+  .skeletonLine,
+  .skeletonSlot,
+  .skeletonBtn {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sectionBadge::after,
+  .ribbonSheen,
+  .bookDoctorBtn::after,
+  .cardSpotlight {
+    display: none !important;
+  }
+
+  .deptDropdownPanel,
+  .deptDropdownOption,
+  .deptOptionDot,
+  .deptDropdownCheck,
+  .dropdownArrow {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .deptDropdownPanelOpen .deptDropdownOption {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Responsive */
@@ -686,6 +1382,10 @@
   }
   .deptDropdownWrap {
     min-width: 100%;
+  }
+  .deptDropdownPanel {
+    width: 100%;
+    max-width: 100%;
   }
   .deptDropdownMenu {
     width: 100%;

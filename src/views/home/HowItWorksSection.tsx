@@ -1,11 +1,56 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import styles from './HowItWorksSection.module.css';
 
 export const HowItWorksSection: React.FC = () => {
   const { language } = useLanguage();
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const [autoStep, setAutoStep] = useState<number>(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const gridRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const node = gridRef.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      const rafId = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(rafId);
+    }
+    // Keep observer connected so auto-highlight runs whenever section is in view
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setIsVisible(entry.isIntersecting);
+          if (entry.isIntersecting) {
+            setAutoStep(0);
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  // Auto-cycle luminous highlight across Step 01 -> 02 -> 03 while section is visible
+  useEffect(() => {
+    if (!isVisible || hoveredStep !== null) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setAutoStep((prev) => (prev + 1) % 3);
+    }, 800);
+
+    return () => window.clearInterval(timer);
+  }, [isVisible, hoveredStep]);
+
+  const activeStep = hoveredStep !== null ? hoveredStep : isVisible ? autoStep : null;
 
   const content = {
     en: {
@@ -147,32 +192,85 @@ export const HowItWorksSection: React.FC = () => {
           <p className={styles.sectionSubtitle}>{content.subtitle}</p>
         </div>
 
-        <div className={styles.stepsGrid}>
-          <div className={styles.timelineTrack}></div>
-
-          {(['step1', 'step2', 'step3'] as const).map((key) => {
+        <div
+          ref={gridRef}
+          className={`${styles.stepsGrid} ${isVisible ? styles.stepsVisible : ''}`}
+        >
+          {(['step1', 'step2', 'step3'] as const).map((key, idx) => {
             const step = content[key];
+            const isStepActive = activeStep === idx;
+            const isConnectorActive = activeStep !== null && activeStep === idx;
             return (
-              <div key={key} className={styles.stepCard}>
-                <div className={styles.stepTopBar}>
-                  <div className={styles.stepNumberPill}>STEP {step.num}</div>
-                  <div className={styles.stepIconWrap}>{renderStepIcon(key)}</div>
+              <React.Fragment key={key}>
+                <div
+                  className={`${styles.stepCard} ${
+                    idx === 1 ? styles.stepCardSecond : idx === 2 ? styles.stepCardThird : ''
+                  } ${isStepActive ? styles.stepCardActive : ''}`}
+                  onMouseEnter={() => {
+                    setHoveredStep(idx);
+                    setAutoStep(idx);
+                  }}
+                  onMouseLeave={() => setHoveredStep(null)}
+                  onFocus={() => {
+                    setHoveredStep(idx);
+                    setAutoStep(idx);
+                  }}
+                  onBlur={() => setHoveredStep(null)}
+                >
+                  <span className={styles.cardLightGlow} aria-hidden="true" />
+                  <span
+                    key={isStepActive ? `sweep-${idx}-on` : `sweep-${idx}-off`}
+                    className={styles.cardLightSweep}
+                    aria-hidden="true"
+                  />
+                  <div className={styles.stepTopBar}>
+                    <div className={styles.stepNumberPill}>STEP {step.num}</div>
+                    <div className={styles.stepIconWrap}>{renderStepIcon(key)}</div>
+                  </div>
+                  <h3 className={styles.stepTitle}>{step.title}</h3>
+                  <p className={styles.stepDesc}>{step.desc}</p>
+                  <div className={styles.stepHighlights}>
+                    {step.highlights.map((h, i) => (
+                      <div key={i} className={styles.highlightItem}>
+                        <span className={styles.checkDot} aria-hidden="true">
+                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                        </span>
+                        <span>{h}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <h3 className={styles.stepTitle}>{step.title}</h3>
-                <p className={styles.stepDesc}>{step.desc}</p>
-                <div className={styles.stepHighlights}>
-                  {step.highlights.map((h, i) => (
-                    <div key={i} className={styles.highlightItem}>
-                      <span className={styles.checkDot} aria-hidden="true">
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                      </span>
-                      <span>{h}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+
+                {idx < 2 && (
+                  <div
+                    className={`${styles.jointConnector} ${isConnectorActive ? styles.jointConnectorActive : ''
+                      } ${idx === 1 ? styles.jointConnectorSecond : ''}`}
+                    aria-hidden="true"
+                  >
+                    <span className={styles.jointLineTrack}>
+                      <span className={styles.jointLineFill} />
+                      <span className={styles.jointFlowPulse} />
+                    </span>
+                    <span className={styles.jointNode}>
+                      <svg
+                        className={styles.jointChevron}
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </span>
+                  </div>
+                )}
+              </React.Fragment>
             );
           })}
         </div>

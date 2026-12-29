@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { LogoutConfirmModal } from '@/views/components/LogoutConfirmModal/LogoutConfirmModal';
 import { WorkspaceShell } from '@/views/panel/WorkspaceShell';
 import styles from '@/views/panel/Panel.module.css';
@@ -122,8 +121,6 @@ export function PatientShell({
   userEmail: string;
   children: React.ReactNode;
 }) {
-  const router = useRouter();
-
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
@@ -131,8 +128,7 @@ export function PatientShell({
     setLoggingOut(true);
     try {
       await fetch('/api/auth/logout', { method: 'POST' });
-      router.push('/login');
-      router.refresh();
+      window.location.assign('/login');
     } finally {
       setLoggingOut(false);
       setShowLogoutModal(false);

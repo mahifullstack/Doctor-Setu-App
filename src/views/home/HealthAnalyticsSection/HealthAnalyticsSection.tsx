@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { AnimatedCounter } from '@/views/components/AnimatedCounter/AnimatedCounter';
+import { ScrollReveal } from '@/views/home/ScrollReveal/ScrollReveal';
 import styles from './HealthAnalyticsSection.module.css';
 
 type TimeRange = '7d' | '30d' | '12m';
@@ -25,6 +27,28 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
   const [timeRange, setTimeRange] = useState<TimeRange>('30d');
   const [hoveredPointIndex, setHoveredPointIndex] = useState<number | null>(null);
   const [selectedDeptIndex, setSelectedDeptIndex] = useState<number | null>(null);
+  const [chartsVisible, setChartsVisible] = useState(false);
+  const chartsSectionRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const node = chartsSectionRef.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      const rafId = requestAnimationFrame(() => setChartsVisible(true));
+      return () => cancelAnimationFrame(rafId);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setChartsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   // Dynamic datasets depending on selected timeframe
   const datasetMap: Record<TimeRange, { points: DatasetPoint[]; maxVal: number }> = {
@@ -63,62 +87,62 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
   };
 
   const currentData = datasetMap[timeRange];
-  const chartWidth = 580;
-  const chartHeight = 220;
-  const paddingX = 40;
-  const paddingY = 25;
-  const availableWidth = chartWidth - paddingX * 2;
-  const availableHeight = chartHeight - paddingY * 2;
 
-  // Generate SVG curve coordinates
-  const getCoordinates = (points: DatasetPoint[], key: 'consultations' | 'labTests') => {
-    return points.map((p, idx) => {
-      const x = paddingX + (idx / (points.length - 1)) * availableWidth;
-      const y = chartHeight - paddingY - (p[key] / currentData.maxVal) * availableHeight;
-      return { x, y, value: p[key], label: p.label };
-    });
+  // Semi-circular segmented arc gauge geometry (180deg -> 0deg, opening downward)
+  const arcCenterX = 180;
+  const arcCenterY = 178;
+  const arcOuterR = 138;
+  const arcInnerR = 104;
+  const arcGapDeg = 1.6;
+  const arcMidR = (arcOuterR + arcInnerR) / 2;
+  const arcRevealLength = Math.PI * arcMidR;
+
+  const polarToCartesian = (cx: number, cy: number, r: number, angleDeg: number) => {
+    const rad = (angleDeg * Math.PI) / 180;
+    return {
+      x: cx + r * Math.cos(rad),
+      y: cy - r * Math.sin(rad),
+    };
   };
 
-  const consultCoords = getCoordinates(currentData.points, 'consultations');
-  const labCoords = getCoordinates(currentData.points, 'labTests');
+  const describeArcSegment = (
+    cx: number,
+    cy: number,
+    outerR: number,
+    innerR: number,
+    startDeg: number,
+    endDeg: number
+  ) => {
+    const outerStart = polarToCartesian(cx, cy, outerR, startDeg);
+    const outerEnd = polarToCartesian(cx, cy, outerR, endDeg);
+    const innerEnd = polarToCartesian(cx, cy, innerR, endDeg);
+    const innerStart = polarToCartesian(cx, cy, innerR, startDeg);
+    const largeArc = Math.abs(startDeg - endDeg) > 180 ? 1 : 0;
 
-  // Build SVG path with smooth cubic bezier curves
-  const buildSmoothPath = (coords: { x: number; y: number }[]) => {
-    if (coords.length === 0) return '';
-    let d = `M ${coords[0].x} ${coords[0].y}`;
-    for (let i = 0; i < coords.length - 1; i++) {
-      const curr = coords[i];
-      const next = coords[i + 1];
-      const cpx1 = curr.x + (next.x - curr.x) / 2;
-      const cpy1 = curr.y;
-      const cpx2 = curr.x + (next.x - curr.x) / 2;
-      const cpy2 = next.y;
-      d += ` C ${cpx1} ${cpy1}, ${cpx2} ${cpy2}, ${next.x} ${next.y}`;
-    }
-    return d;
+    return [
+      `M ${outerStart.x.toFixed(2)} ${outerStart.y.toFixed(2)}`,
+      `A ${outerR} ${outerR} 0 ${largeArc} 1 ${outerEnd.x.toFixed(2)} ${outerEnd.y.toFixed(2)}`,
+      `L ${innerEnd.x.toFixed(2)} ${innerEnd.y.toFixed(2)}`,
+      `A ${innerR} ${innerR} 0 ${largeArc} 0 ${innerStart.x.toFixed(2)} ${innerStart.y.toFixed(2)}`,
+      'Z',
+    ].join(' ');
   };
 
-  const consultLinePath = buildSmoothPath(consultCoords);
-  const consultAreaPath = `${consultLinePath} L ${consultCoords[consultCoords.length - 1].x} ${chartHeight - paddingY} L ${consultCoords[0].x} ${chartHeight - paddingY} Z`;
-  const labLinePath = buildSmoothPath(labCoords);
-
-  // Donut chart segments with doctor capacity stats
-  const radius = 65;
-  const circumference = 2 * Math.PI * radius;
+  // Donut/arc segments with doctor capacity stats
   const donutSegments = [
     {
       label: language === 'en' ? 'Cardiology' : language === 'hi' ? 'कार्डियोलॉजी' : 'કાર્ડિયોલોજી',
       pct: 32,
       activeDocs: '14 Active Specialists',
       capacityPct: 92,
-      color: '#10b981',
+      color: '#00c97f',
     },
     {
       label: language === 'en' ? 'Pediatrics' : language === 'hi' ? 'बाल रोग' : 'બાળરોગ',
       pct: 24,
       activeDocs: '11 Active Specialists',
       capacityPct: 85,
-      color: '#0ea5e9',
+      color: '#06a8f5',
     },
     {
       label: language === 'en' ? 'Orthopedics' : language === 'hi' ? 'हड्डी रोग' : 'હાડકાના રોગ',
@@ -132,14 +156,14 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
       pct: 16,
       activeDocs: '4 NABL Certified Labs',
       capacityPct: 96,
-      color: '#8b5cf6',
+      color: '#9360ff',
     },
     {
       label: language === 'en' ? 'General Medicine' : language === 'hi' ? 'सामान्य चिकित्सा' : 'સામાન્ય તબીબ',
       pct: 10,
       activeDocs: '19 Active Specialists',
       capacityPct: 90,
-      color: '#f43f5e',
+      color: '#f8425c',
     },
   ];
 
@@ -147,6 +171,7 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
   const kpiData = {
     '7d': {
       consults: '4,120+',
+      shortTotal: '4.1k+',
       growth: '+14% vs last week',
       growthHi: '+14% पिछले सप्ताह की तुलना में',
       growthGu: '+14% ગયા અઠવાડિયા કરતા વધુ',
@@ -156,6 +181,7 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
     },
     '30d': {
       consults: '18,500+',
+      shortTotal: '18.5k+',
       growth: '+28% monthly growth',
       growthHi: '+28% मासिक वृद्धि',
       growthGu: '+28% માસિક વૃદ્ધિ',
@@ -165,6 +191,7 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
     },
     '12m': {
       consults: '124,000+',
+      shortTotal: '124k+',
       growth: '+142% annual growth',
       growthHi: '+142% वार्षिक वृद्धि',
       growthGu: '+142% વાર્ષિક વૃદ્ધિ',
@@ -174,14 +201,30 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
     },
   }[timeRange];
 
+  const activeSegment = selectedDeptIndex !== null ? donutSegments[selectedDeptIndex] : null;
+  let runningArcAngle = 180;
+  const arcSegments = donutSegments.map((segment, idx) => {
+    const sweep = (segment.pct / 100) * 180;
+    const startDeg = runningArcAngle - (idx === 0 ? 0 : arcGapDeg / 2);
+    const endDeg =
+      runningArcAngle - sweep + (idx === donutSegments.length - 1 ? 0 : arcGapDeg / 2);
+    const midDeg = (startDeg + endDeg) / 2;
+    const midRad = (midDeg * Math.PI) / 180;
+    runningArcAngle -= sweep;
+    return {
+      ...segment,
+      path: describeArcSegment(arcCenterX, arcCenterY, arcOuterR, arcInnerR, startDeg, endDeg),
+      offsetX: Math.cos(midRad) * 6,
+      offsetY: -Math.sin(midRad) * 6,
+    };
+  });
+
   // SVG ECG continuous cardiac waveform pattern
   const ecgPathString =
     'M 0 45 L 35 45 L 42 35 L 48 55 L 53 10 L 60 80 L 65 45 L 85 45 L 92 38 L 98 45 L 140 45 ' +
     'L 175 45 L 182 35 L 188 55 L 193 10 L 200 80 L 205 45 L 225 45 L 232 38 L 238 45 L 280 45 ' +
     'L 315 45 L 322 35 L 328 55 L 333 10 L 340 80 L 345 45 L 365 45 L 372 38 L 378 45 L 420 45 ' +
     'L 455 45 L 462 35 L 468 55 L 473 10 L 480 80 L 485 45 L 505 45 L 512 38 L 518 45 L 560 45';
-
-  let accumulatedDonutPct = 0;
 
   const pickLang = (en: string, hi: string, gu: string) =>
     language === 'en' ? en : language === 'hi' ? hi : gu;
@@ -282,73 +325,82 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
       <div className={styles.ambientGlowLeft} aria-hidden="true" />
 
       <div className="container">
-        {/* Section Header */}
+        {/* Section Header — reveals one by one */}
         <div className={styles.sectionHeader}>
-          <div className={styles.sectionBadge}>
-            <span className={styles.liveIndicatorPulse} aria-hidden="true" />
-            <span>
+          <ScrollReveal variant="up" delayMs={0}>
+            <div className={styles.sectionBadge}>
+              <span className={styles.liveIndicatorPulse} aria-hidden="true" />
+              <span>
+                {language === 'en'
+                  ? 'REAL-TIME CLINICAL INTELLIGENCE & TELEMETRY'
+                  : language === 'hi'
+                  ? 'रीयल-टाइम स्वास्थ्य एनालिटिक्स और डेटा'
+                  : 'લાઇવ ક્લિનિકલ ડેટા, ચાર્ટ્સ અને ટેલિમેટ્રી'}
+              </span>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal variant="up" delayMs={160}>
+            <h2 className={styles.sectionTitle}>
+              {language === 'en' ? (
+                <>
+                  Transparent Healthcare <span>Backed by Visual Data</span>
+                </>
+              ) : language === 'hi' ? (
+                <>
+                  पारदर्शी स्वास्थ्य सेवा <span>एनिमेटेड ग्राफ और डेटा</span>
+                </>
+              ) : (
+                <>
+                  સંપૂર્ણ પારદર્શક સારવાર <span>એનિમેટેડ ચાર્ટ્સ અને ગ્રાફ સાથે</span>
+                </>
+              )}
+            </h2>
+          </ScrollReveal>
+
+          <ScrollReveal variant="up" delayMs={320}>
+            <p className={styles.sectionSubtitle}>
               {language === 'en'
-                ? 'REAL-TIME CLINICAL INTELLIGENCE & TELEMETRY'
+                ? 'Real-time telemetry showing live consultations, cardiac vitals, 30-min doorstep lab dispatch, and verified hospital performance across Gujarat.'
                 : language === 'hi'
-                ? 'रीयल-टाइम स्वास्थ्य एनालिटिक्स और डेटा'
-                : 'લાઇવ ક્લિનિકલ ડેટા, ચાર્ટ્સ અને ટેલિમેટ્રી'}
-            </span>
-          </div>
-
-          <h2 className={styles.sectionTitle}>
-            {language === 'en' ? (
-              <>
-                Transparent Healthcare <span>Backed by Visual Data</span>
-              </>
-            ) : language === 'hi' ? (
-              <>
-                पारदर्शी स्वास्थ्य सेवा <span>एनिमेटेड ग्राफ और डेटा</span>
-              </>
-            ) : (
-              <>
-                સંપૂર્ણ પારદર્શક સારવાર <span>એનિમેટેડ ચાર્ટ્સ અને ગ્રાફ સાથે</span>
-              </>
-            )}
-          </h2>
-
-          <p className={styles.sectionSubtitle}>
-            {language === 'en'
-              ? 'Real-time telemetry showing live consultations, cardiac vitals, 30-min doorstep lab dispatch, and verified hospital performance across Gujarat.'
-              : language === 'hi'
-              ? 'गुजरात भर में लाइव परामर्श, कार्डियक वाइटल्स, 30-मिनट डोरस्टेप लैब डिलीवरी और अस्पताल प्रदर्शन डेटा।'
-              : 'ગુજરાત ભરમાં લાઇવ કન્સલ્ટેશન, કાર્ડિયાક મોનિટરિંગ, 30 મિનિટમાં ડોરસ્ટેપ લેબ સેમ્પલ અને પ્રમાણિક આંકડાઓનું વિઝ્યુઅલ રિપ્રેઝન્ટેશન.'}
-          </p>
+                ? 'गुजरात भर में लाइव परामर्श, कार्डियक वाइटल्स, 30-मिनट डोरस्टेप लैब डिलीवरी और अस्पताल प्रदर्शन डेटा।'
+                : 'ગુજરાત ભરમાં લાઇવ કન્સલ્ટેશન, કાર્ડિયાક મોનિટરિંગ, 30 મિનિટમાં ડોરસ્ટેપ લેબ સેમ્પલ અને પ્રમાણિક આંકડાઓનું વિઝ્યુઅલ રિપ્રેઝન્ટેશન.'}
+            </p>
+          </ScrollReveal>
 
           {/* Timeframe Switcher */}
-          <div className={styles.timeFilterGroup} role="group" aria-label="Chart time range">
-            <button
-              type="button"
-              className={`${styles.timeBtn} ${timeRange === '7d' ? styles.activeTime : ''}`}
-              onClick={() => setTimeRange('7d')}
-            >
-              {language === 'en' ? '7 Days' : language === 'hi' ? '7 दिन' : '7 દિવસ'}
-            </button>
-            <button
-              type="button"
-              className={`${styles.timeBtn} ${timeRange === '30d' ? styles.activeTime : ''}`}
-              onClick={() => setTimeRange('30d')}
-            >
-              {language === 'en' ? 'Last 30 Days' : language === 'hi' ? '30 दिन' : 'છેલ્લા 30 દિવસ'}
-            </button>
-            <button
-              type="button"
-              className={`${styles.timeBtn} ${timeRange === '12m' ? styles.activeTime : ''}`}
-              onClick={() => setTimeRange('12m')}
-            >
-              {language === 'en' ? '12 Months' : language === 'hi' ? '12 महीने' : '12 મહિના'}
-            </button>
-          </div>
+          <ScrollReveal variant="up" delayMs={480}>
+            <div className={styles.timeFilterGroup} role="group" aria-label="Chart time range">
+              <button
+                type="button"
+                className={`${styles.timeBtn} ${timeRange === '7d' ? styles.activeTime : ''}`}
+                onClick={() => setTimeRange('7d')}
+              >
+                {language === 'en' ? '7 Days' : language === 'hi' ? '7 दिन' : '7 દિવસ'}
+              </button>
+              <button
+                type="button"
+                className={`${styles.timeBtn} ${timeRange === '30d' ? styles.activeTime : ''}`}
+                onClick={() => setTimeRange('30d')}
+              >
+                {language === 'en' ? 'Last 30 Days' : language === 'hi' ? '30 दिन' : 'છેલ્લા 30 દિવસ'}
+              </button>
+              <button
+                type="button"
+                className={`${styles.timeBtn} ${timeRange === '12m' ? styles.activeTime : ''}`}
+                onClick={() => setTimeRange('12m')}
+              >
+                {language === 'en' ? '12 Months' : language === 'hi' ? '12 महीने' : '12 મહિના'}
+              </button>
+            </div>
+          </ScrollReveal>
         </div>
 
-        {/* 1. KPI Telemetry Stat Cards */}
+        {/* 1. KPI Telemetry Stat Cards — sequential one by one */}
         <div className={styles.kpiStatsRow}>
           {/* Card 1: Consultations */}
-          <div className={`${styles.kpiCard} ${styles.kpiCardGreen}`}>
+          <ScrollReveal variant="up" delayMs={0}>
+          <div className={`${styles.kpiCard} ${styles.kpiCardGreen}`} style={{ height: '100%' }}>
             <div className={styles.kpiMainRow}>
               <div className={`${styles.kpiIconWrap} ${styles.kpiIconGreen}`} aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
@@ -356,7 +408,7 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 </svg>
               </div>
               <div className={styles.kpiInfo}>
-                <span className={styles.kpiValue}>{kpiData.consults}</span>
+                <AnimatedCounter value={kpiData.consults} className={styles.kpiValue} />
                 <span className={styles.kpiLabel}>
                   {language === 'en'
                     ? 'Consultations Completed'
@@ -382,9 +434,11 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
               </span>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Card 2: Doctors on duty */}
-          <div className={`${styles.kpiCard} ${styles.kpiCardTeal}`}>
+          <ScrollReveal variant="up" delayMs={260}>
+          <div className={`${styles.kpiCard} ${styles.kpiCardTeal}`} style={{ height: '100%' }}>
             <div className={styles.kpiMainRow}>
               <div className={`${styles.kpiIconWrap} ${styles.kpiIconTeal}`} aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
@@ -394,7 +448,7 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 </svg>
               </div>
               <div className={styles.kpiInfo}>
-                <span className={styles.kpiValue}>{kpiData.specialists}</span>
+                <AnimatedCounter value={kpiData.specialists} className={styles.kpiValue} />
                 <span className={styles.kpiLabel}>
                   {language === 'en'
                     ? 'On-Duty Verified Doctors'
@@ -419,9 +473,11 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
               </span>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Card 3: Doorstep lab pickup */}
-          <div className={`${styles.kpiCard} ${styles.kpiCardEmerald}`}>
+          <ScrollReveal variant="up" delayMs={520}>
+          <div className={`${styles.kpiCard} ${styles.kpiCardEmerald}`} style={{ height: '100%' }}>
             <div className={styles.kpiMainRow}>
               <div className={`${styles.kpiIconWrap} ${styles.kpiIconEmerald}`} aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
@@ -430,7 +486,7 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 </svg>
               </div>
               <div className={styles.kpiInfo}>
-                <span className={styles.kpiValue}>{kpiData.pickupSpeed}</span>
+                <AnimatedCounter value={kpiData.pickupSpeed} className={styles.kpiValue} />
                 <span className={styles.kpiLabel}>
                   {language === 'en'
                     ? 'Avg Doorstep Sample Pickup'
@@ -455,9 +511,11 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
               </span>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Card 4: Patient satisfaction */}
-          <div className={`${styles.kpiCard} ${styles.kpiCardAmber}`}>
+          <ScrollReveal variant="up" delayMs={780}>
+          <div className={`${styles.kpiCard} ${styles.kpiCardAmber}`} style={{ height: '100%' }}>
             <div className={styles.kpiMainRow}>
               <div className={`${styles.kpiIconWrap} ${styles.kpiIconAmber}`} aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
@@ -465,7 +523,7 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 </svg>
               </div>
               <div className={styles.kpiInfo}>
-                <span className={styles.kpiValue}>{kpiData.satisfaction}</span>
+                <AnimatedCounter value={kpiData.satisfaction} className={styles.kpiValue} />
                 <span className={styles.kpiLabel}>
                   {language === 'en'
                     ? 'Patient Satisfaction Rating'
@@ -487,14 +545,15 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
               </span>
             </div>
           </div>
+          </ScrollReveal>
         </div>
 
         {/* 2. LIVE CARDIAC ECG & PATIENT VITALS TELEMETRY COCKPIT */}
-        <div className={styles.ecgMonitorContainer}>
+        <ScrollReveal variant="up" className={styles.ecgMonitorContainer}>
           <div className={styles.ecgGridOverlay} aria-hidden="true" />
 
           {/* Header Bar */}
-          <div className={styles.ecgHeaderBar}>
+          <ScrollReveal variant="up" delayMs={100} className={styles.ecgHeaderBar}>
             <div className={styles.ecgTitleBadge}>
               <span className={styles.ecgStatusDot} aria-hidden="true" />
               <span className={styles.ecgTitleText}>
@@ -506,7 +565,7 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
               </span>
             </div>
             <div className={styles.ecgHospitalTag} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#047857" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12.55a11 11 0 0 1 14.08 0" />
                 <path d="M1.42 9a16 16 0 0 1 21.16 0" />
                 <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
@@ -514,19 +573,20 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
               </svg>
               <span>LIVE FEED • APOLLO, STERLING &amp; ZYDUS NETWORKS</span>
             </div>
-          </div>
+          </ScrollReveal>
 
-          {/* Real-time ECG Oscilloscope Wave + Vitals Readouts */}
+          {/* Real-time ECG Oscilloscope Wave + Vitals Readouts — one by one */}
           <div className={styles.ecgVitalsGrid}>
             {/* Animated Medical Waveform */}
-            <div className={styles.ecgWaveWrap}>
+            <ScrollReveal variant="up" delayMs={200} className={styles.ecgWaveWrap}>
               <svg viewBox="0 0 560 90" className={styles.ecgSvgWave} preserveAspectRatio="none">
                 <path d={ecgPathString} />
               </svg>
               <div className={styles.ecgSweepBeam} aria-hidden="true" />
-            </div>
+            </ScrollReveal>
 
             {/* Vital 1: Heart Rate */}
+            <ScrollReveal variant="up" delayMs={400}>
             <div className={styles.vitalCard}>
               <div className={styles.vitalHeader}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f43f5e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={styles.vitalHeartIcon} aria-hidden="true">
@@ -541,8 +601,10 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 <span>●</span> Normal Sinus
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Vital 2: SpO2 */}
+            <ScrollReveal variant="up" delayMs={600}>
             <div className={styles.vitalCard}>
               <div className={styles.vitalHeader}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -557,8 +619,10 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 <span>●</span> Optimal Saturation
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Vital 3: Blood Pressure */}
+            <ScrollReveal variant="up" delayMs={800}>
             <div className={styles.vitalCard}>
               <div className={styles.vitalHeader}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -573,8 +637,10 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 <span>●</span> Balanced mmHg
               </div>
             </div>
+            </ScrollReveal>
 
             {/* Vital 4: Body Temp */}
+            <ScrollReveal variant="up" delayMs={1000}>
             <div className={styles.vitalCard}>
               <div className={styles.vitalHeader}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -589,10 +655,11 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 <span>●</span> Afebrile / Normal
               </div>
             </div>
+            </ScrollReveal>
           </div>
 
           {/* Live Dispatch Marquee Ticker */}
-          <div className={styles.telemetryTickerWrap}>
+          <ScrollReveal variant="up" delayMs={1160} className={styles.telemetryTickerWrap}>
             <div className={styles.tickerBadgeShield}>
               <span className={styles.tickerLabelTag}>LIVE DISPATCH</span>
             </div>
@@ -625,13 +692,13 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </ScrollReveal>
+        </ScrollReveal>
 
-        {/* 3. Main Visual Charts Grid (Area Chart + Interactive Donut) */}
-        <div className={styles.chartsGrid}>
-          {/* Chart 1: SVG Multi-Curve Animated Trend Chart */}
-          <div className={styles.chartCard}>
+        {/* 3. Main Visual Charts Grid (Grouped Bar Chart + Semi-Circular Arc Gauge) */}
+        <div ref={chartsSectionRef} className={styles.chartsGrid}>
+          {/* Chart 1: Animated Minimalist Grouped Bar Chart */}
+          <ScrollReveal variant="up" delayMs={0} className={styles.chartCard}>
             <div className={styles.chartCardHeader}>
               <div className={styles.chartTitleWrap}>
                 <h3>
@@ -674,144 +741,69 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
               </div>
             </div>
 
-            {/* SVG Area and Line Visual with Keyframe Animation */}
-            <div className={styles.svgChartWrap}>
-              <svg
-                key={timeRange}
-                viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-                className={styles.svgChart}
-                preserveAspectRatio="none"
-                aria-label="Clinical Consultations Line Chart"
-              >
-                <defs>
-                  {/* Emerald Green Area Gradient */}
-                  <linearGradient id="chartGreenGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#10b981" stopOpacity="0.32" />
-                    <stop offset="100%" stopColor="#10b981" stopOpacity="0.0" />
-                  </linearGradient>
-                </defs>
+            <div
+              key={`bars-${timeRange}`}
+              className={`${styles.groupedBarChart} ${chartsVisible ? styles.chartsAnimated : ''}`}
+              role="img"
+              aria-label="Clinical Consultations and Lab Tests Comparison Bar Chart"
+            >
+              {currentData.points.map((pt, idx) => {
+                const consultPct = Math.max(12, Math.round((pt.consultations / currentData.maxVal) * 100));
+                const labPct = Math.max(10, Math.round((pt.labTests / currentData.maxVal) * 100));
+                const isHovered = hoveredPointIndex === idx;
+                const isDimmed = hoveredPointIndex !== null && hoveredPointIndex !== idx;
 
-                {/* Horizontal Dashed Gridlines */}
-                {[0.25, 0.5, 0.75, 1.0].map((ratio, i) => {
-                  const y = chartHeight - paddingY - ratio * availableHeight;
-                  return (
-                    <line
-                      key={i}
-                      x1={paddingX}
-                      y1={y}
-                      x2={chartWidth - paddingX}
-                      y2={y}
-                      className={styles.chartGridLine}
-                    />
-                  );
-                })}
-
-                {/* Green Consultations Shaded Area (Fade in) */}
-                <path
-                  d={consultAreaPath}
-                  fill="url(#chartGreenGrad)"
-                  className={styles.animatedSvgArea}
-                />
-
-                {/* Sky Blue Lab Tests Line (Animated Draw) */}
-                <path
-                  d={labLinePath}
-                  fill="none"
-                  stroke="#0ea5e9"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  className={styles.animatedSvgLineBlue}
-                />
-
-                {/* Green Doctor Consultations Line (Animated Draw) */}
-                <path
-                  d={consultLinePath}
-                  fill="none"
-                  stroke="#10b981"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  className={styles.animatedSvgLineGreen}
-                />
-
-                {/* Data Points - Consultations with Interactive Tooltip */}
-                {consultCoords.map((pt, idx) => (
-                  <g
-                    key={`c-${idx}`}
+                return (
+                  <div
+                    key={pt.label}
+                    className={`${styles.barGroup} ${isHovered ? styles.barGroupActive : ''} ${
+                      isDimmed ? styles.barGroupDimmed : ''
+                    }`}
                     onMouseEnter={() => setHoveredPointIndex(idx)}
                     onMouseLeave={() => setHoveredPointIndex(null)}
-                    style={{ cursor: 'pointer' }}
+                    onFocus={() => setHoveredPointIndex(idx)}
+                    onBlur={() => setHoveredPointIndex(null)}
+                    tabIndex={0}
                   >
-                    <circle
-                      cx={pt.x}
-                      cy={pt.y}
-                      r={hoveredPointIndex === idx ? '7' : '4.5'}
-                      fill="#ffffff"
-                      stroke="#10b981"
-                      strokeWidth={hoveredPointIndex === idx ? '3.5' : '2.5'}
-                      style={{ transition: 'all 0.2s ease' }}
-                    />
-                    {/* Tooltip on Hover */}
-                    {hoveredPointIndex === idx && (
-                      <g>
-                        <rect
-                          x={pt.x - 48}
-                          y={pt.y - 38}
-                          width="96"
-                          height="26"
-                          rx="8"
-                          fill="#090d16"
-                          stroke="#10b981"
-                          strokeWidth="1"
-                        />
-                        <text
-                          x={pt.x}
-                          y={pt.y - 21}
-                          textAnchor="middle"
-                          fill="#ffffff"
-                          fontSize="11"
-                          fontWeight="800"
-                        >
-                          {pt.value} visits
-                        </text>
-                      </g>
-                    )}
-                  </g>
-                ))}
+                    {/* Hover Tooltip */}
+                    <div className={`${styles.barTooltip} ${isHovered ? styles.barTooltipVisible : ''}`}>
+                      <span className={styles.barTooltipTitle}>{pt.label}</span>
+                      <span className={styles.barTooltipRow}>
+                        <span className={styles.barTooltipDotGreen} />
+                        {pt.consultations.toLocaleString()}
+                      </span>
+                      <span className={styles.barTooltipRow}>
+                        <span className={styles.barTooltipDotBlue} />
+                        {pt.labTests.toLocaleString()}
+                      </span>
+                    </div>
 
-                {/* Data Points - Lab Tests */}
-                {labCoords.map((pt, idx) => (
-                  <circle
-                    key={`l-${idx}`}
-                    cx={pt.x}
-                    cy={pt.y}
-                    r="3.5"
-                    fill="#ffffff"
-                    stroke="#0ea5e9"
-                    strokeWidth="2"
-                  />
-                ))}
+                    <div className={styles.barTrack}>
+                      <div
+                        className={`${styles.barColumn} ${styles.barGreen}`}
+                        style={{
+                          height: `${consultPct}%`,
+                          animationDelay: `${idx * 90}ms`,
+                        }}
+                      />
+                      <div
+                        className={`${styles.barColumn} ${styles.barBlue}`}
+                        style={{
+                          height: `${labPct}%`,
+                          animationDelay: `${idx * 90 + 110}ms`,
+                        }}
+                      />
+                    </div>
 
-                {/* X-Axis Labels */}
-                {currentData.points.map((p, idx) => {
-                  const x = paddingX + (idx / (currentData.points.length - 1)) * availableWidth;
-                  return (
-                    <text
-                      key={idx}
-                      x={x}
-                      y={chartHeight - 4}
-                      textAnchor="middle"
-                      className={styles.chartAxisLabel}
-                    >
-                      {p.label}
-                    </text>
-                  );
-                })}
-              </svg>
+                    <span className={styles.barGroupLabel}>{pt.label}</span>
+                  </div>
+                );
+              })}
             </div>
-          </div>
+          </ScrollReveal>
 
-          {/* Chart 2: SVG Donut Chart with Department Capacity Meters */}
-          <div className={styles.chartCard}>
+          {/* Chart 2: Semi-Circular Segmented Arc Gauge + 5 Stat Cards */}
+          <ScrollReveal variant="up" delayMs={320} className={styles.chartCard}>
             <div className={styles.chartCardHeader}>
               <div className={styles.chartTitleWrap}>
                 <h3>
@@ -831,50 +823,73 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
               </div>
             </div>
 
-            <div className={styles.donutChartContainer}>
-              {/* SVG Donut Visual */}
-              <div className={styles.donutSvgWrap}>
+            <div className={styles.arcGaugeWrapper}>
+              {/* SVG Semi-Circle Arc */}
+              <div className={styles.arcSvgWrap}>
                 <svg
-                  viewBox="0 0 160 160"
-                  style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}
-                  aria-label="Department Distribution Donut Chart"
+                  key={`arc-${timeRange}`}
+                  viewBox="0 0 360 192"
+                  className={`${styles.arcSvg} ${chartsVisible ? styles.chartsAnimated : ''}`}
+                  aria-label="Patient Volume by Specialty Semi-Circular Gauge"
                 >
-                  {donutSegments.map((segment, idx) => {
-                    const strokeDash = (segment.pct / 100) * circumference;
-                    const strokeOffset = -((accumulatedDonutPct / 100) * circumference);
-                    accumulatedDonutPct += segment.pct;
-
-                    const isHovered = selectedDeptIndex === idx;
-
-                    return (
-                      <circle
-                        key={idx}
-                        cx="80"
-                        cy="80"
-                        r={radius}
-                        fill="transparent"
-                        stroke={segment.color}
-                        strokeWidth={isHovered ? '24' : '20'}
-                        strokeDasharray={`${strokeDash} ${circumference - strokeDash}`}
-                        strokeDashoffset={strokeOffset}
-                        strokeLinecap="round"
-                        style={{
-                          transition: 'all 0.3s ease',
-                          cursor: 'pointer',
-                          filter: isHovered ? `drop-shadow(0 0 8px ${segment.color})` : 'none',
-                        }}
-                        onMouseEnter={() => setSelectedDeptIndex(idx)}
-                        onMouseLeave={() => setSelectedDeptIndex(null)}
+                  <defs>
+                    <mask id={`arcRevealMask-${timeRange}`}>
+                      <path
+                        d={`M ${arcCenterX - arcMidR} ${arcCenterY} A ${arcMidR} ${arcMidR} 0 0 1 ${
+                          arcCenterX + arcMidR
+                        } ${arcCenterY}`}
+                        fill="none"
+                        stroke="#ffffff"
+                        strokeWidth={arcOuterR - arcInnerR + 28}
+                        strokeDasharray={arcRevealLength}
+                        strokeDashoffset={arcRevealLength}
+                        className={styles.arcRevealStroke}
                       />
-                    );
-                  })}
+                    </mask>
+                  </defs>
+
+                  <g mask={`url(#arcRevealMask-${timeRange})`}>
+                    {arcSegments.map((segment, idx) => {
+                      const isActive = selectedDeptIndex === idx;
+                      const isDimmed = selectedDeptIndex !== null && selectedDeptIndex !== idx;
+                      return (
+                        <path
+                          key={segment.label}
+                          d={segment.path}
+                          fill={segment.color}
+                          className={styles.arcSegmentPath}
+                          style={{
+                            opacity: isDimmed ? 0.35 : 1,
+                            transform: isActive
+                              ? `translate(${segment.offsetX.toFixed(1)}px, ${segment.offsetY.toFixed(1)}px)`
+                              : 'translate(0px, 0px)',
+                            filter: isActive ? `drop-shadow(0 0 14px ${segment.color}99)` : 'none',
+                          }}
+                          onMouseEnter={() => setSelectedDeptIndex(idx)}
+                          onMouseLeave={() => setSelectedDeptIndex(null)}
+                        />
+                      );
+                    })}
+                  </g>
                 </svg>
 
-                {/* Center Total Count Label */}
-                <div className={styles.donutCenterLabel}>
-                  <div className={styles.donutCenterValue}>18.5k+</div>
-                  <div className={styles.donutCenterSub}>
-                    {language === 'en'
+                {/* Centered Readout inside Arch */}
+                <div className={styles.arcCenterReadout}>
+                  <div
+                    key={activeSegment ? activeSegment.label : timeRange}
+                    className={styles.arcCenterValue}
+                    style={activeSegment ? { color: activeSegment.color } : undefined}
+                  >
+                    {activeSegment ? (
+                      `${activeSegment.pct}%`
+                    ) : (
+                      <AnimatedCounter value={kpiData.shortTotal} durationMs={950} />
+                    )}
+                  </div>
+                  <div className={styles.arcCenterSub}>
+                    {activeSegment
+                      ? activeSegment.label
+                      : language === 'en'
                       ? 'Total Patients'
                       : language === 'hi'
                       ? 'कुल मरीज'
@@ -883,45 +898,43 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 </div>
               </div>
 
-              {/* Department Color Legend List + Capacity Bars */}
-              <div className={styles.donutLegendList}>
+              {/* 5 Mini Stat Cards with Colored Top Borders — one by one */}
+              <div className={styles.specialtyMiniGrid}>
                 {donutSegments.map((seg, idx) => {
                   const isActive = selectedDeptIndex === idx;
+                  const isDimmed = selectedDeptIndex !== null && selectedDeptIndex !== idx;
                   return (
-                    <div
-                      key={idx}
-                      className={`${styles.donutLegendRow} ${isActive ? styles.activeRow : ''}`}
+                    <ScrollReveal key={seg.label} variant="up" delayMs={idx * 160}>
+                    <button
+                      type="button"
+                      className={`${styles.specialtyMiniCard} ${
+                        isActive ? styles.specialtyMiniCardActive : ''
+                      } ${isDimmed ? styles.specialtyMiniCardDimmed : ''}`}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        borderTopColor: seg.color,
+                        boxShadow: isActive ? `0 8px 20px -6px ${seg.color}55` : undefined,
+                        borderColor: isActive ? `${seg.color}80` : undefined,
+                      }}
                       onMouseEnter={() => setSelectedDeptIndex(idx)}
                       onMouseLeave={() => setSelectedDeptIndex(null)}
+                      onFocus={() => setSelectedDeptIndex(idx)}
+                      onBlur={() => setSelectedDeptIndex(null)}
                     >
-                      <div className={styles.donutLegendTop}>
-                        <div className={styles.donutDeptName}>
-                          <span className={styles.colorIndicator} style={{ background: seg.color }} />
-                          <span>{seg.label}</span>
-                        </div>
-                        <span className={styles.donutPercent}>{seg.pct}%</span>
-                      </div>
-
-                      {/* Mini Volume Bar */}
-                      <div className={styles.deptCapacityBar}>
-                        <div
-                          className={styles.deptCapacityFill}
-                          style={{
-                            width: `${Math.min(100, Math.round((seg.pct / 32) * 100))}%`,
-                            background: seg.color,
-                          }}
-                        />
-                      </div>
-                    </div>
+                      <span className={styles.specialtyMiniPct}>{seg.pct}%</span>
+                      <span className={styles.specialtyMiniLabel}>{seg.label}</span>
+                    </button>
+                    </ScrollReveal>
                   );
                 })}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* 4. Patient-Friendly Time-Saved Comparison & Quick Booking */}
-        <div className={styles.benchmarkCard}>
+        <ScrollReveal variant="up" className={styles.benchmarkCard}>
           <div className={styles.benchmarkHeader}>
             <div className={styles.chartTitleWrap}>
               <h3>
@@ -955,8 +968,9 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
           </div>
 
           <div className={styles.benchmarkBarsGrid}>
-            {comparisonCards.map((card) => (
-              <div key={card.id} className={styles.benchmarkItem}>
+            {comparisonCards.map((card, cardIdx) => (
+              <ScrollReveal key={card.id} variant="up" delayMs={cardIdx * 300}>
+                <div className={styles.benchmarkItem} style={{ height: '100%' }}>
                 <div className={styles.benchmarkTopRow}>
                   <div className={styles.benchmarkMetricTitle}>
                     <span className={styles.benchmarkIconBadge} aria-hidden="true">
@@ -972,7 +986,7 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                 <div className={styles.compareStack}>
                   <div className={styles.compareRowSetu}>
                     <span className={styles.compareLabelGroup}>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#047857" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
                         <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                         <polyline points="22 4 12 14.01 9 11.01" />
                       </svg>
@@ -1013,10 +1027,11 @@ export const HealthAnalyticsSection: React.FC<HealthAnalyticsSectionProps> = ({
                   <span>{card.ctaLabel}</span>
                   <span>→</span>
                 </button>
-              </div>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

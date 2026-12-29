@@ -1,23 +1,103 @@
 .labsSection {
+  --lab-scroll: 0;
+  --lab-parallax: 0;
   position: relative;
-  padding: 3.25rem 0 3rem 0;
-  background: #f8fbf9;
+  padding: 3.75rem 0 3.5rem 0;
+  background: linear-gradient(180deg, #f8fbf9 0%, #f2f8f4 52%, #f8fbf9 100%);
   overflow: hidden;
 }
 
+/* Scroll-linked ambient halos & diagnostic ring accents */
 .ambientHalo {
-  display: none;
+  position: absolute;
+  bottom: -115px;
+  left: -115px;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 86, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(
+    calc(var(--lab-parallax) * 28px),
+    calc(var(--lab-parallax) * -52px),
+    0
+  ) scale(calc(1 + var(--lab-scroll) * 0.08));
+  will-change: transform;
+}
+
+.ambientHaloRight {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 154, 115, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(
+    calc(var(--lab-parallax) * -26px),
+    calc(var(--lab-parallax) * 46px),
+    0
+  );
+  will-change: transform;
+}
+
+.decorRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px dashed rgba(59, 130, 86, 0.14);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+}
+
+.decorRingOne {
+  top: 72px;
+  left: 4.5%;
+  width: 96px;
+  height: 96px;
+  transform: translate3d(0, calc(var(--lab-parallax) * -42px), 0)
+    rotate(calc(var(--lab-scroll) * 140deg));
+}
+
+.decorRingTwo {
+  bottom: 84px;
+  right: 4%;
+  width: 120px;
+  height: 120px;
+  transform: translate3d(0, calc(var(--lab-parallax) * 44px), 0)
+    rotate(calc(var(--lab-scroll) * -120deg));
+}
+
+.decorOrb {
+  position: absolute;
+  top: 42%;
+  left: 2.8%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary-green);
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+  box-shadow: 0 0 0 10px rgba(59, 130, 86, 0.06);
+  transform: translate3d(0, calc(var(--lab-parallax) * -68px), 0);
+  will-change: transform;
 }
 
 .sectionHeader {
   text-align: center;
   max-width: 780px;
-  margin: 0 auto 1.65rem auto;
+  margin: 0 auto 1.75rem auto;
   position: relative;
   z-index: 2;
 }
 
 .sectionBadge {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -27,10 +107,46 @@
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  padding: 0.4rem 1.15rem;
+  padding: 0.42rem 1.2rem;
   border-radius: var(--radius-pill);
-  margin-bottom: 0.9rem;
-  box-shadow: 0 2px 8px rgba(59, 130, 86, 0.08);
+  margin-bottom: 0.95rem;
+  box-shadow: 0 4px 14px rgba(59, 130, 86, 0.12);
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.92);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sectionBadge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.72) 50%, transparent 75%);
+  transform: translateX(-130%);
+}
+
+.sectionInView .sectionBadge {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.sectionInView .sectionBadge::after {
+  animation: labBadgeSheen 4.4s ease-in-out 0.8s infinite;
+}
+
+@keyframes labBadgeSheen {
+  0%, 72% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
+}
+
+.badgePulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+  animation: pulseGreenDot 2.1s infinite;
 }
 
 .sectionTitle {
@@ -41,11 +157,62 @@
   color: var(--text-main);
   letter-spacing: -0.025em;
   margin-bottom: 0.7rem;
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.sectionInView .sectionTitle {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .sectionTitle span {
+  display: inline-block;
   color: var(--primary-green);
   font-style: italic;
+  background: linear-gradient(120deg, var(--primary-green-dark), var(--primary-green), #4fae78, var(--primary-green-dark));
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.96);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+}
+
+.sectionInView .sectionTitle span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  animation: labTextGradient 6s ease-in-out infinite;
+}
+
+@keyframes labTextGradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.titleAccentLine {
+  width: 84px;
+  height: 4px;
+  border-radius: 9999px;
+  margin: 0 auto 0.95rem auto;
+  background: linear-gradient(90deg, var(--primary-green), var(--secondary-teal));
+  transform-origin: center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
+    opacity 0.5s ease 0.3s;
+}
+
+.sectionInView .titleAccentLine {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 .sectionSubtitle {
@@ -53,27 +220,58 @@
   font-size: 1.02rem;
   color: var(--text-muted);
   line-height: 1.6;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s,
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+.sectionInView .sectionSubtitle {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 /* ---------------- DEDICATED LAB SEARCH BAR ---------------- */
 .labSearchWrapper {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   background: #ffffff;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 14px;
-  padding: 0.5rem 0.6rem;
-  box-shadow: 0 10px 30px rgba(22, 41, 30, 0.06);
-  margin-bottom: 2rem;
+  border: 1.5px solid #8ea395;
+  border-radius: 9999px;
+  padding: 0.44rem 0.48rem 0.44rem 0.56rem;
+  min-height: 62px;
+  box-shadow: 0 8px 24px rgba(22, 41, 30, 0.05);
+  margin-bottom: 2.1rem;
   position: relative;
   z-index: 10;
-  transition: all var(--transition-normal);
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.975);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.34s,
+    border-color 0.25s ease,
+    box-shadow 0.28s ease;
 }
 
-.labSearchWrapper:focus-within {
+.sectionInView .labSearchWrapper {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.sectionInView .labSearchWrapper:hover {
+  transition-delay: 0s;
+  transform: translateY(-2px);
   border-color: var(--primary-green);
-  box-shadow: 0 12px 34px var(--green-glow);
+  box-shadow: 0 14px 34px rgba(59, 130, 86, 0.14);
+}
+
+.sectionInView .labSearchWrapper:focus-within {
+  transition-delay: 0s;
+  transform: translateY(-2px);
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 4px rgba(59, 130, 86, 0.13), 0 18px 38px rgba(59, 130, 86, 0.18);
 }
 
 .labBadgePill {
@@ -83,11 +281,16 @@
   background: var(--primary-green-light);
   border: 1px solid var(--border-green);
   color: var(--primary-green-dark);
-  padding: 0.55rem 0.85rem;
-  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  border-radius: 9999px;
   font-weight: 700;
   font-size: 0.86rem;
   flex-shrink: 0;
+  transition: background-color 0.22s ease;
+}
+
+.labSearchWrapper:focus-within .labBadgePill {
+  background: var(--primary-green-tint);
 }
 
 .labCountBadge {
@@ -121,22 +324,28 @@
   gap: 0.6rem;
   background: var(--bg-cream);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border-radius: 9999px;
   font-family: var(--font-sans);
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-main);
   cursor: pointer;
-  padding: 0.6rem 0.85rem;
+  padding: 0.64rem 1.05rem;
   text-align: left;
-  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .labDropdownTrigger:hover,
 .labDropdownTriggerOpen {
   border-color: var(--primary-green);
   background: #ffffff;
-  box-shadow: 0 0 0 3px rgba(59, 130, 86, 0.08);
+  box-shadow: 0 0 0 3px rgba(59, 130, 86, 0.1);
+}
+
+.labDropdownTrigger:focus-visible {
+  outline: none;
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgba(59, 130, 86, 0.16);
 }
 
 .labDropdownTriggerLabel {
@@ -151,7 +360,7 @@
   justify-content: center;
   color: #64748b;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
 }
 
 .dropdownArrowOpen {
@@ -159,26 +368,52 @@
   color: var(--primary-green-dark);
 }
 
-.labDropdownMenu {
+/* Invisible hover bridge keeps cursor connected between trigger and menu */
+.labDropdownPanel {
   position: absolute;
-  top: calc(100% + 0.45rem);
+  top: 100%;
   left: 0;
+  padding-top: 0.5rem;
   min-width: 100%;
   width: max-content;
-  max-width: min(340px, calc(100vw - 3rem));
-  max-height: 270px;
+  max-width: min(360px, calc(100vw - 3rem));
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -10px, 0) scale(0.95);
+  transform-origin: top left;
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.24s ease;
+}
+
+.labDropdownPanelOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.labDropdownMenu {
+  width: 100%;
+  max-height: 290px;
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  background: #ffffff;
-  border: 1px solid rgba(59, 130, 86, 0.16);
-  border-radius: 14px;
-  box-shadow: 0 16px 40px rgba(15, 32, 22, 0.13);
-  padding: 0.4rem;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(59, 130, 86, 0.22);
+  border-radius: 16px;
+  box-shadow:
+    0 20px 44px rgba(15, 32, 22, 0.14),
+    0 4px 14px rgba(59, 130, 86, 0.08);
+  padding: 0.45rem;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  z-index: 50;
+  gap: 0.18rem;
 }
 
 .labDropdownMenu::-webkit-scrollbar {
@@ -186,31 +421,69 @@
 }
 
 .labDropdownOption {
+  --opt-i: 0;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.8rem;
   border: none;
   background: transparent;
-  padding: 0.55rem 0.78rem;
-  border-radius: 9px;
+  padding: 0.56rem 0.8rem;
+  border-radius: 10px;
   font-family: var(--font-sans);
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--text-main);
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  opacity: 0;
+  transform: translate3d(-10px, 4px, 0);
+  transition:
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    color 0.18s ease;
+  transition-delay: 0ms;
 }
 
-.labDropdownOption:hover {
-  background: #f3faf5;
+.labDropdownPanelOpen .labDropdownOption {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: calc(min(var(--opt-i), 10) * 32ms);
+}
+
+.labOptionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.labOptionDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-green-tint);
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+}
+
+.labDropdownPanelOpen .labDropdownOption:hover {
+  transition-delay: 0ms;
+  background: #eff8f2;
   color: var(--primary-green-dark);
+  transform: translate3d(4px, 0, 0);
+}
+
+.labDropdownOption:hover .labOptionDot,
+.labDropdownOptionActive .labOptionDot {
+  background: var(--primary-green);
+  transform: scale(1.35);
 }
 
 .labDropdownOptionActive {
-  background: #eaf6ee;
+  background: #e7f5ec;
   color: var(--primary-green-dark);
   font-weight: 700;
 }
@@ -220,6 +493,18 @@
   font-size: 0.85rem;
   font-weight: 800;
   flex-shrink: 0;
+  animation: labCheckPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes labCheckPop {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 .searchInputWrap {
@@ -246,43 +531,60 @@
   color: var(--text-main);
 }
 
+.searchInput:focus,
+.searchInput:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 .searchInput::placeholder {
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .clearSearchBtn {
-  background: #e2e8f0;
+  background: var(--primary-green-light);
   border: none;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
-  color: #475569;
+  color: var(--primary-green-dark);
   cursor: pointer;
 }
 
 .searchActionBtn {
-  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
+  background: var(--primary-hover);
   color: #ffffff;
   border: none;
-  padding: 0.68rem 1.45rem;
-  border-radius: 10px;
+  min-height: 46px;
+  padding: 0.68rem 1.75rem;
+  border-radius: 9999px;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: 0.94rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: all var(--transition-normal);
-  box-shadow: 0 4px 14px var(--green-glow);
+  transition:
+    background-color 0.24s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+  box-shadow: 0 4px 14px rgba(47, 107, 70, 0.22);
   flex-shrink: 0;
 }
 
 .searchActionBtn:hover {
-  background: linear-gradient(135deg, var(--primary-green-hover) 0%, var(--primary-green-dark) 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px var(--green-glow);
+  background: var(--primary-dark);
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 10px 22px rgba(36, 84, 55, 0.32);
+}
+
+.searchActionBtn:focus-visible,
+.clearSearchBtn:focus-visible {
+  outline: 2px solid var(--primary-green-dark);
+  outline-offset: 2px;
+  border-radius: 9999px;
 }
 
 /* ---------------- HORIZONTAL CAROUSEL (EXACTLY 4 LAB CARDS + ARROWS) ---------------- */
@@ -332,21 +634,70 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: 1.15rem;
-  padding: 0.45rem 0 0.75rem;
+  padding: 0.5rem 0 0.9rem;
+  perspective: 1200px;
+}
+
+/* Outer slot delegates per-row sequential reveal to ScrollReveal so inner card owns hover + 3D tilt cleanly */
+.labCardSlot {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+}
+
+@keyframes labCardWaveIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .labPassCard {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  width: 100%;
   background: #ffffff;
   border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--primary-green);
-  border-radius: 20px;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(22, 41, 30, 0.05);
-  transition: all var(--transition-normal);
+  box-shadow: 0 10px 28px -8px rgba(22, 41, 30, 0.08);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   flex-direction: column;
   position: relative;
   min-width: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cardSpotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  background: radial-gradient(
+    300px circle at var(--mx) var(--my),
+    rgba(59, 130, 86, 0.14),
+    transparent 62%
+  );
+  transition: opacity 0.3s ease;
+}
+
+.labPassCard:hover .cardSpotlight {
+  opacity: 1;
 }
 
 @media (max-width: 1180px) {
@@ -368,73 +719,119 @@
 }
 
 .labPassCard:hover {
-  transform: translateY(-4px);
-  border-color: rgba(59, 130, 86, 0.38);
-  border-top-color: var(--primary-green);
-  box-shadow: 0 18px 40px rgba(22, 41, 30, 0.09);
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, -7px, 0);
+  border-color: var(--primary-green);
+  box-shadow:
+    0 26px 52px -12px rgba(22, 41, 30, 0.17),
+    0 10px 24px -8px rgba(59, 130, 86, 0.24);
+}
+
+.labPassCard:hover .labIconCircle {
+  transform: translate3d(0, -2px, 0) scale(1.09) rotate(-3deg);
+  background: var(--primary-green-tint);
+  box-shadow: 0 8px 18px rgba(59, 130, 86, 0.18);
+}
+
+.labPassCard:hover .discountBadgePill {
+  background: var(--primary-green);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.labPassCard:hover .perksList {
+  border-color: var(--primary-green);
+  background: var(--primary-green-light);
+}
+
+.labPassCard:hover .labTopRibbon svg {
+  transform: scale(1.16);
 }
 
 .labTopRibbon {
-  padding: 0.75rem 1.15rem 0.25rem;
+  min-height: auto;
+  padding: 0.95rem 1.05rem 0.35rem;
   background: transparent;
   border-bottom: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.72rem;
-  font-weight: 700;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 800;
   color: var(--primary-green-dark);
+}
+
+.labTopRibbon svg {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.labTopRibbon > span:first-child {
+  background: var(--primary-green-light) !important;
+  color: var(--primary-green-dark) !important;
+  padding: 0.28rem 0.68rem !important;
+  border-radius: 9999px;
 }
 
 .discountBadgePill {
-  background: #fef08a;
-  color: #854d0e;
-  padding: 0.15rem 0.5rem;
+  background: var(--primary-green-light);
+  color: var(--primary-green-dark);
+  border: 1px solid var(--primary-green);
+  padding: 0.24rem 0.65rem;
   border-radius: var(--radius-pill);
   font-weight: 800;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  transition: background-color 0.24s ease, color 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .labProfileHeader {
-  padding: 0.75rem 1.1rem 0.65rem 1.1rem;
+  padding: 0.55rem 1.05rem 0.45rem;
+  margin-top: 0;
   display: flex;
+  flex-direction: row;
   gap: 0.85rem;
   align-items: flex-start;
+  text-align: left;
+  position: relative;
+  z-index: 2;
 }
 
 .labIconCircle {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
   background: var(--primary-green-light);
   color: var(--primary-green-dark);
-  border: 1px solid var(--border-green);
+  border: none;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .labInfoMain {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   min-width: 0;
   flex: 1;
 }
 
 .labName {
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   font-weight: 800;
   color: var(--text-main);
   line-height: 1.25;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.18rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 2.6rem;
+  min-height: 0;
 }
 
 .labTagline {
@@ -450,22 +847,25 @@
 }
 
 .labAccreditationRow {
-  font-size: 0.73rem;
-  font-weight: 700;
-  color: var(--primary-green);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--primary-hover);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  line-height: 1.35;
-  min-height: 1.98rem;
+  line-height: 1.32;
+  min-height: 0;
 }
 
 .ratingRow {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  font-size: 0.82rem;
+  justify-content: flex-start;
+  gap: 0.38rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-main);
 }
@@ -477,26 +877,30 @@
 .reviewsCount {
   font-weight: 500;
   color: var(--text-muted);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
 }
 
 /* Lab Card Body */
 .labCardBody {
-  padding: 0 1rem 0.85rem 1rem;
+  padding: 0.15rem 1.05rem 0.9rem;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.68rem;
 }
 
 .perksList {
-  background: var(--primary-green-light);
-  border: none;
-  border-radius: 10px;
-  padding: 0.45rem 0.7rem;
+  background: #f8fbf9;
+  border: 1.5px dashed rgba(59, 130, 86, 0.42);
+  border-radius: 14px;
+  padding: 0.65rem 0.85rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   gap: 0.25rem;
+  transition: background-color 0.26s ease, border-color 0.26s ease;
 }
 
 .perkItem {
@@ -504,9 +908,11 @@
   font-weight: 600;
   color: var(--primary-green-dark);
   display: flex;
-  align-items: flex-start;
-  gap: 0.4rem;
-  line-height: 1.35;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.38rem;
+  line-height: 1.38;
   white-space: normal;
 }
 
@@ -564,13 +970,13 @@
 .labCardFooter {
   margin-block-start: auto;
   flex-wrap: wrap;
-  padding: 0.85rem 1.15rem;
+  padding: 0.85rem 1.05rem 1.05rem;
   background: #ffffff;
-  border-top: 1px solid var(--border-light);
+  border-top: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .labPriceBlock {
@@ -585,34 +991,181 @@
 }
 
 .labPriceAmount {
-  font-size: 1.25rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: var(--primary-green-dark);
-  line-height: 1.1;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 
 .bookLabBtn {
-  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-hover) 100%);
   color: #ffffff;
   border: none;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.86rem;
   font-weight: 700;
-  padding: 0.6rem 1.1rem;
-  border-radius: var(--radius-pill);
+  min-height: 44px;
+  padding: 0.65rem 1.3rem;
+  border-radius: 9999px;
   cursor: pointer;
-  transition: all var(--transition-normal);
-  box-shadow: 0 4px 12px rgba(59, 130, 86, 0.22);
-  display: flex;
+  transition:
+    background-color 0.24s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+  box-shadow: 0 6px 18px rgba(47, 107, 70, 0.24);
+  display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.38rem;
   white-space: nowrap;
 }
 
+.bookLabBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.32) 50%, transparent 80%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.bookBtnLabel,
+.bookBtnArrow {
+  position: relative;
+  z-index: 1;
+}
+
+.bookBtnArrow {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .bookLabBtn:hover {
-  background: linear-gradient(135deg, var(--primary-green-hover) 0%, var(--primary-green-dark) 100%);
+  background: var(--primary-dark);
+  transform: translateY(-2px) scale(1.035);
+  box-shadow: 0 12px 26px rgba(36, 84, 55, 0.34);
+}
+
+.bookLabBtn:hover::after {
+  animation: labBtnSheen 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes labBtnSheen {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(130%); }
+}
+
+.bookLabBtn:hover .bookBtnArrow {
+  transform: translateX(4px);
+}
+
+.bookLabBtn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Shimmer Skeleton Loading Cards */
+.skeletonCard {
+  --sk-i: 0;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 22px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  animation: labCardWaveIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--sk-i) * 55ms);
+}
+
+.skeletonTopRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.skeletonPill,
+.skeletonPillSm,
+.skeletonIcon,
+.skeletonLine,
+.skeletonPerk,
+.skeletonPrice,
+.skeletonBtn {
+  background: linear-gradient(90deg, #e7f0ea 25%, #f3f8f5 50%, #e7f0ea 75%);
+  background-size: 200% 100%;
+  animation: labShimmerLoad 1.35s ease-in-out infinite;
+}
+
+.skeletonPill { width: 112px; height: 22px; border-radius: 9999px; }
+.skeletonPillSm { width: 62px; height: 22px; border-radius: 9999px; }
+
+.skeletonHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.skeletonIcon { width: 54px; height: 54px; border-radius: 15px; flex-shrink: 0; }
+.skeletonMeta { flex: 1; display: flex; flex-direction: column; gap: 0.45rem; }
+.skeletonLine { height: 12px; border-radius: 9999px; }
+.skeletonLineLg { width: 80%; height: 14px; }
+.skeletonLineSm { width: 55%; }
+.skeletonLineFull { width: 100%; }
+.skeletonPerk { width: 100%; height: 48px; border-radius: 14px; }
+
+.skeletonFooter {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skeletonPrice { width: 64px; height: 24px; border-radius: 9999px; }
+.skeletonBtn { width: 104px; height: 42px; border-radius: 9999px; }
+
+@keyframes labShimmerLoad {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.emptyStateBox {
+  text-align: center;
+  padding: 2.75rem 1.25rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  animation: labEmptyFade 0.3s ease both;
+}
+
+@keyframes labEmptyFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.resetFilterBtn {
+  padding: 0.58rem 1.3rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--primary-green);
+  background: #ffffff;
+  color: var(--primary-green-dark);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resetFilterBtn:hover {
+  background: var(--primary-green-light);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(59, 130, 86, 0.32);
+  box-shadow: 0 8px 18px rgba(59, 130, 86, 0.14);
 }
 
 /* Explore More Centered Button */
@@ -643,8 +1196,65 @@
 .exploreMoreBtn:hover {
   background: var(--primary-green-light);
   border-color: var(--primary-green);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(59, 130, 86, 0.18);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(59, 130, 86, 0.2);
+}
+
+.exploreMoreBtn > span:last-child {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exploreMoreBtn:hover > span:last-child {
+  transform: translateY(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambientHalo,
+  .ambientHaloRight,
+  .decorRing,
+  .decorOrb,
+  .sectionBadge,
+  .badgePulseDot,
+  .sectionTitle,
+  .sectionTitle span,
+  .titleAccentLine,
+  .sectionSubtitle,
+  .labSearchWrapper,
+  .labCardSlot,
+  .labPassCard,
+  .skeletonPill,
+  .skeletonPillSm,
+  .skeletonIcon,
+  .skeletonLine,
+  .skeletonPerk,
+  .skeletonPrice,
+  .skeletonBtn {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sectionBadge::after,
+  .bookLabBtn::after,
+  .cardSpotlight {
+    display: none !important;
+  }
+
+  .labDropdownPanel,
+  .labDropdownOption,
+  .labOptionDot,
+  .labDropdownCheck,
+  .dropdownArrow {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .labDropdownPanelOpen .labDropdownOption {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* Responsive */
@@ -668,6 +1278,10 @@
   }
   .labCategoryDropdownWrap {
     min-width: 100%;
+  }
+  .labDropdownPanel {
+    width: 100%;
+    max-width: 100%;
   }
   .labDropdownMenu {
     width: 100%;

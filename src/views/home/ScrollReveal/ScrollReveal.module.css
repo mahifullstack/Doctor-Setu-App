@@ -1,0 +1,61 @@
+.reveal {
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.up.hidden {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+}
+
+.down.hidden {
+  opacity: 0;
+  transform: translate3d(0, -28px, 0);
+}
+
+.left.hidden {
+  opacity: 0;
+  transform: translate3d(-28px, 0, 0);
+}
+
+.right.hidden {
+  opacity: 0;
+  transform: translate3d(28px, 0, 0);
+}
+
+.fade.hidden {
+  opacity: 0;
+  transform: none;
+}
+
+.scale.hidden {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.97);
+}
+
+.zoom.hidden {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .up.hidden,
+  .down.hidden,
+  .left.hidden,
+  .right.hidden,
+  .fade.hidden,
+  .scale.hidden,
+  .zoom.hidden,
+  .visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

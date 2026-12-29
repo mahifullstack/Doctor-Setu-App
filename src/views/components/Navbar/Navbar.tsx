@@ -26,7 +26,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBookingModal }) => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     fetch('/api/auth/me')
       .then((res) => (res.ok ? res.json() : null))
       .then((json: { success?: boolean; data?: { user?: { role: 'admin' | 'provider' | 'patient'; name: string } } } | null) => {

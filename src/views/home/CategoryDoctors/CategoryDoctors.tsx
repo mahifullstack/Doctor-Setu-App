@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Speciality, Doctor } from '@/models';
 import { useLanguage } from '@/context/LanguageContext';
+import { ScrollReveal } from '@/views/home/ScrollReveal/ScrollReveal';
 import styles from './CategoryDoctors.module.css';
 
 interface CategoryDoctorsProps {
@@ -21,11 +22,103 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
   onBookDoctor,
 }) => {
   const { language } = useLanguage();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState<boolean>(false);
+  const [displayCount, setDisplayCount] = useState<number>(totalApprovedDoctors ?? allDoctors.length);
+  const hasCountedRef = useRef<boolean>(false);
 
   // 1. Department / Specialty dropdown selection
   const [selectedDeptSlug, setSelectedDeptSlug] = useState<string>('all');
   const [deptMenuOpen, setDeptMenuOpen] = useState<boolean>(false);
   const deptDropdownRef = useRef<HTMLDivElement>(null);
+  const deptCloseTimerRef = useRef<number | null>(null);
+
+  const clearDeptCloseTimer = () => {
+    if (deptCloseTimerRef.current !== null) {
+      window.clearTimeout(deptCloseTimerRef.current);
+      deptCloseTimerRef.current = null;
+    }
+  };
+
+  const handleDeptMouseEnter = () => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return;
+    clearDeptCloseTimer();
+    setDeptMenuOpen(true);
+  };
+
+  const handleDeptMouseLeave = () => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return;
+    clearDeptCloseTimer();
+    deptCloseTimerRef.current = window.setTimeout(() => {
+      setDeptMenuOpen(false);
+    }, 160);
+  };
+
+  // Scroll-reveal observer + continuous scroll-linked parallax CSS var (zero React re-renders)
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      const rafId = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            setInView(true);
+            io?.disconnect();
+          }
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      );
+      io.observe(section);
+    } else {
+      const rafId = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    let rafPending = false;
+    const updateScrollVars = () => {
+      rafPending = false;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      // 0 when section top enters bottom of viewport, 1 when section bottom leaves top (for parallax)
+      const raw = (vh - rect.top) / (vh + rect.height);
+      const progress = Math.max(0, Math.min(1, raw));
+      // 0 when rail enters bottom of viewport, 1 when rail reaches the navbar area so it completes while visible
+      const railStart = vh * 0.95;
+      const railEnd = vh * 0.1;
+      const railProgress = Math.max(0, Math.min(1, (railStart - rect.top) / (railStart - railEnd)));
+      section.style.setProperty('--doc-scroll', progress.toFixed(4));
+      section.style.setProperty('--doc-rail', railProgress.toFixed(4));
+      section.style.setProperty('--doc-parallax', ((progress - 0.5) * 2).toFixed(4));
+    };
+
+    const onScroll = () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(updateScrollVars);
+      }
+    };
+
+    updateScrollVars();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      io?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -39,6 +132,7 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('keydown', handleEsc);
     return () => {
+      clearDeptCloseTimer();
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('keydown', handleEsc);
     };
@@ -107,15 +201,81 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
 
   const displayedDoctors = doctors;
   const totalCount = totalApprovedDoctors ?? allDoctors.length;
+  const cardsBatchKey = `${selectedDeptSlug}-${debouncedQuery}-${limit}-${page}`;
+
+  // Animated count-up for the verified doctors badge pill when section enters view
+  useEffect(() => {
+    if (!inView || totalCount <= 0) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || hasCountedRef.current) {
+      const id = requestAnimationFrame(() => setDisplayCount(totalCount));
+      return () => cancelAnimationFrame(id);
+    }
+
+    hasCountedRef.current = true;
+    const duration = 950;
+    const start = performance.now();
+    let rafId = 0;
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplayCount(Math.max(1, Math.round(eased * totalCount)));
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, totalCount]);
+
+  // Pointer-tracked 3D card tilt + radial spotlight glow (DOM CSS vars, no React re-render)
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const px = x / rect.width - 0.5;
+    const py = y / rect.height - 0.5;
+    card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+    card.style.setProperty('--my', `${y.toFixed(1)}px`);
+    card.style.setProperty('--rx', `${(-py * 5.5).toFixed(2)}deg`);
+    card.style.setProperty('--ry', `${(px * 6.5).toFixed(2)}deg`);
+  };
+
+  const handleCardPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+  };
 
   return (
-    <section className={styles.departmentSection} id="doctor-booking">
-      <div className={styles.ambientHalo}></div>
+    <section
+      ref={sectionRef}
+      className={`${styles.departmentSection} ${inView ? styles.sectionInView : ''}`}
+      id="doctor-booking"
+    >
+      {/* Scroll-linked ambient background glows & subtle medical accents */}
+      <div className={styles.ambientHalo} aria-hidden="true"></div>
+      <div className={styles.ambientHaloLeft} aria-hidden="true"></div>
+      <span className={`${styles.decorCross} ${styles.decorCrossOne}`} aria-hidden="true">+</span>
+      <span className={`${styles.decorCross} ${styles.decorCrossTwo}`} aria-hidden="true">+</span>
+      <span className={styles.decorOrb} aria-hidden="true"></span>
+      <div className={styles.scrollRail} aria-hidden="true">
+        <span className={styles.scrollRailFill}></span>
+      </div>
 
       <div className="container">
         {/* Section Header */}
         <div className={styles.sectionHeader}>
           <div className={styles.sectionBadge}>
+            <span className={styles.badgePulseDot} aria-hidden="true"></span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               <path d="m9 12 2 2 4-4" />
@@ -145,6 +305,8 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
             )}
           </h2>
 
+          <div className={styles.titleAccentLine} aria-hidden="true"></div>
+
           <p className={styles.sectionSubtitle}>
             {language === 'en'
               ? 'Find top verified doctors for in-clinic visits with guaranteed zero waiting time & transparent consultation fees.'
@@ -163,18 +325,26 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
               <circle cx="12" cy="7" r="4" />
             </svg>
             <span>{language === 'en' ? 'Doctors' : language === 'hi' ? 'डॉक्टर्स' : 'ડૉક્ટર્સ'}</span>
-            <span className={styles.doctorCountBadge}>{totalCount}+</span>
+            <span className={styles.doctorCountBadge}>{displayCount}+</span>
           </div>
 
           {/* Search Box with Department Dropdown */}
           <div className={styles.searchBoxInner}>
-            <div className={styles.deptDropdownWrap} ref={deptDropdownRef}>
+            <div
+              className={styles.deptDropdownWrap}
+              ref={deptDropdownRef}
+              onMouseEnter={handleDeptMouseEnter}
+              onMouseLeave={handleDeptMouseLeave}
+            >
               <button
                 type="button"
                 className={`${styles.deptDropdownTrigger} ${
                   deptMenuOpen ? styles.deptDropdownTriggerOpen : ''
                 }`}
-                onClick={() => setDeptMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  clearDeptCloseTimer();
+                  setDeptMenuOpen((prev) => !prev);
+                }}
                 aria-haspopup="listbox"
                 aria-expanded={deptMenuOpen}
                 aria-label="Select Clinical Department"
@@ -205,33 +375,44 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                 </span>
               </button>
 
-              {deptMenuOpen && (
+              <div
+                className={`${styles.deptDropdownPanel} ${
+                  deptMenuOpen ? styles.deptDropdownPanelOpen : ''
+                }`}
+                aria-hidden={!deptMenuOpen}
+              >
                 <div className={styles.deptDropdownMenu} role="listbox">
                   <button
                     type="button"
                     role="option"
                     aria-selected={selectedDeptSlug === 'all'}
+                    tabIndex={deptMenuOpen ? 0 : -1}
+                    style={{ '--opt-i': 0 } as React.CSSProperties}
                     className={`${styles.deptDropdownOption} ${
                       selectedDeptSlug === 'all' ? styles.deptDropdownOptionActive : ''
                     }`}
                     onClick={() => {
+                      clearDeptCloseTimer();
                       setSelectedDeptSlug('all');
                       setPage(1);
                       setDeptMenuOpen(false);
                     }}
                   >
-                    <span>
-                      {language === 'en'
-                        ? 'All Departments'
-                        : language === 'hi'
-                        ? 'सभी विभाग'
-                        : 'બધા વિભાગો'}
+                    <span className={styles.deptOptionLabel}>
+                      <span className={styles.deptOptionDot} aria-hidden="true" />
+                      <span>
+                        {language === 'en'
+                          ? 'All Departments'
+                          : language === 'hi'
+                          ? 'सभी विभाग'
+                          : 'બધા વિભાગો'}
+                      </span>
                     </span>
                     {selectedDeptSlug === 'all' && (
                       <span className={styles.deptDropdownCheck}>✓</span>
                     )}
                   </button>
-                  {specialities.map((dept) => {
+                  {specialities.map((dept, deptIdx) => {
                     const label = `${language === 'en' ? dept.title : dept.titleHi} (${dept.onlineCount} ${
                       language === 'en' ? 'Online' : 'ઓનલાઇન'
                     })`;
@@ -242,22 +423,28 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                         type="button"
                         role="option"
                         aria-selected={isActive}
+                        tabIndex={deptMenuOpen ? 0 : -1}
+                        style={{ '--opt-i': deptIdx + 1 } as React.CSSProperties}
                         className={`${styles.deptDropdownOption} ${
                           isActive ? styles.deptDropdownOptionActive : ''
                         }`}
                         onClick={() => {
+                          clearDeptCloseTimer();
                           setSelectedDeptSlug(dept.slug);
                           setPage(1);
                           setDeptMenuOpen(false);
                         }}
                       >
-                        <span>{label}</span>
+                        <span className={styles.deptOptionLabel}>
+                          <span className={styles.deptOptionDot} aria-hidden="true" />
+                          <span>{label}</span>
+                        </span>
                         {isActive && <span className={styles.deptDropdownCheck}>✓</span>}
                       </button>
                     );
                   })}
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Search text input */}
@@ -308,31 +495,39 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
 
         {/* 2. Verified Doctor Cards (NO VIDEO CALL) */}
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-            Loading verified doctors...
+          <div className={styles.doctorsDeckGrid} aria-busy="true" aria-label="Loading verified doctors">
+            {Array.from({ length: Math.min(limit, 6) }).map((_, skIdx) => (
+              <div
+                key={`sk-${skIdx}`}
+                className={styles.skeletonCard}
+                style={{ '--sk-i': skIdx } as React.CSSProperties}
+              >
+                <div className={styles.skeletonRibbon} />
+                <div className={styles.skeletonAvatar} />
+                <div className={`${styles.skeletonLine} ${styles.skeletonLineLg}`} />
+                <div className={`${styles.skeletonLine} ${styles.skeletonLineSm}`} />
+                <div className={`${styles.skeletonLine} ${styles.skeletonLineMd}`} />
+                <div className={styles.skeletonSlot} />
+                <div className={styles.skeletonFooter}>
+                  <div className={`${styles.skeletonLine} ${styles.skeletonLineFee}`} />
+                  <div className={styles.skeletonBtn} />
+                </div>
+              </div>
+            ))}
           </div>
         ) : displayedDoctors.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+          <div className={styles.emptyStateBox}>
             <p style={{ marginBottom: '0.85rem' }}>
               No approved doctors matched your search. Try another department or keyword.
             </p>
             <button
               type="button"
+              className={styles.resetFilterBtn}
               onClick={() => {
                 setSelectedDeptSlug('all');
                 setSearchQuery('');
                 setDebouncedQuery('');
                 setPage(1);
-              }}
-              style={{
-                padding: '0.55rem 1.2rem',
-                borderRadius: '9999px',
-                border: '1.5px solid var(--primary-green)',
-                background: '#ffffff',
-                color: 'var(--primary-green-dark)',
-                fontWeight: 700,
-                fontSize: '0.85rem',
-                cursor: 'pointer',
               }}
             >
               Reset Filters
@@ -340,17 +535,29 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
           </div>
         ) : (
         <>
-          <div className={styles.doctorsDeckGrid}>
-          {displayedDoctors.map((doctor) => {
+          <div key={cardsBatchKey} className={styles.doctorsDeckGrid}>
+          {displayedDoctors.map((doctor, cardIndex) => {
             const clinicFee = doctor.clinicVisit?.fee || doctor.consultationFee;
             const nextSlot = doctor.clinicVisit?.nextSlot || doctor.nextSlotTime;
             const clinicName = doctor.clinicVisit?.clinicName || doctor.hospital;
             const clinicAddress = doctor.clinicVisit?.address || doctor.city;
 
             return (
-              <div key={doctor.id} className={styles.doctorPassCard}>
+              <ScrollReveal
+                key={doctor.id}
+                variant="up"
+                delayMs={(cardIndex % 3) * 260}
+                className={styles.cardSlot}
+              >
+              <div
+                className={styles.doctorPassCard}
+                onPointerMove={handleCardPointerMove}
+                onPointerLeave={handleCardPointerLeave}
+              >
+                <span className={styles.cardSpotlight} aria-hidden="true"></span>
                 {/* Top Verification Ribbon */}
                 <div className={styles.cardTopRibbon}>
+                  <span className={styles.ribbonSheen} aria-hidden="true"></span>
                   <div
                     className={styles.verifiedShield}
                     style={
@@ -541,17 +748,18 @@ export const CategoryDoctors: React.FC<CategoryDoctorsProps> = ({
                     className={styles.bookDoctorBtn}
                     onClick={() => onBookDoctor(doctor)}
                   >
-                    <span>
+                    <span className={styles.bookBtnLabel}>
                       {language === 'en'
                         ? 'Book Slot'
                         : language === 'hi'
                         ? 'स्लॉट बुक करें'
                         : 'સ્લોટ બુક કરો'}
                     </span>
-                    <span>→</span>
+                    <span className={styles.bookBtnArrow} aria-hidden="true">→</span>
                   </button>
                 </div>
               </div>
+              </ScrollReveal>
             );
           })}
           </div>

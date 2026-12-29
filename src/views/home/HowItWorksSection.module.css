@@ -6,7 +6,14 @@
 }
 
 .ambientBackdropGlow {
-  display: none;
+  position: absolute;
+  top: -120px;
+  left: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 86, 0.08) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .sectionHeader {
@@ -54,37 +61,281 @@
 /* Process Timeline Grid */
 .stepsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: 1fr 56px 1fr 56px 1fr;
+  gap: 0;
+  align-items: stretch;
   position: relative;
   z-index: 2;
 }
 
-/* Timeline Track Line hidden for clean card layout */
-.timelineTrack {
-  display: none;
+/* Joint Connector Bridge between Cards */
+.jointConnector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  z-index: 3;
 }
 
-/* Individual Step Card */
+.jointLineTrack {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(59, 130, 86, 0.16);
+  overflow: hidden;
+}
+
+.jointLineFill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--primary-green-dark) 0%, var(--primary-green) 55%, var(--secondary-teal) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  opacity: 0.7;
+}
+
+.stepsVisible .jointLineFill {
+  transform: scaleX(1);
+  transition-delay: 0.36s;
+}
+
+.stepsVisible .jointConnectorSecond .jointLineFill {
+  transition-delay: 0.96s;
+}
+
+/* Continuous flowing bead along the joint line */
+.jointFlowPulse {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 45%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.9) 50%, transparent 100%);
+  opacity: 0;
+}
+
+.stepsVisible .jointFlowPulse {
+  opacity: 0.85;
+  animation: jointFlowHorizontal 2.4s ease-in-out infinite;
+}
+
+.stepsVisible .jointConnectorSecond .jointFlowPulse {
+  animation-delay: 1.2s;
+}
+
+@keyframes jointFlowHorizontal {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+/* Center circular node with arrow */
+.jointNode {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid rgba(59, 130, 86, 0.38);
+  color: var(--primary-green-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px -4px rgba(22, 41, 30, 0.16);
+  transform: scale(0.72);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.stepsVisible .jointNode {
+  transform: scale(1);
+  opacity: 1;
+  transition-delay: 0.56s;
+}
+
+.stepsVisible .jointConnectorSecond .jointNode {
+  transition-delay: 1.16s;
+}
+
+.jointChevron {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Active Hover Highlight when adjacent card is hovered */
+.jointConnectorActive .jointLineFill {
+  opacity: 1;
+  box-shadow: 0 0 12px rgba(59, 130, 86, 0.55);
+}
+
+.jointConnectorActive .jointFlowPulse {
+  animation-duration: 1.15s;
+}
+
+.jointConnectorActive .jointNode {
+  background: var(--primary-green);
+  border-color: var(--primary-green);
+  color: #ffffff;
+  transform: scale(1.16);
+  transition-delay: 0s;
+  box-shadow: 0 0 0 6px rgba(59, 130, 86, 0.18), 0 8px 20px rgba(36, 84, 55, 0.28);
+}
+
+.jointConnectorActive .jointChevron {
+  transform: translateX(2px);
+}
+
+/* Individual Step Card — reveals sequentially 01 -> 02 -> 03 */
 .stepCard {
   background: #ffffff;
   border: 1px solid var(--border-subtle);
   border-top: 3px solid var(--primary-green);
-  border-radius: 20px;
-  padding: 1.65rem 1.5rem 1.5rem;
-  box-shadow: 0 8px 24px rgba(22, 41, 30, 0.05);
+  border-radius: 22px;
+  padding: 1.75rem 1.55rem 1.55rem;
+  box-shadow: 0 10px 28px rgba(22, 41, 30, 0.055);
   display: flex;
   flex-direction: column;
   position: relative;
+  overflow: hidden;
   z-index: 2;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.38s ease,
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepsVisible .stepCard {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0s, 0s, 0s, 0s;
+}
+
+.stepsVisible .stepCardSecond {
+  transition-delay: 0.62s, 0.62s, 0s, 0s;
+}
+
+.stepsVisible .stepCardThird {
+  transition-delay: 1.24s, 1.24s, 0s, 0s;
+}
+
+.stepCard > :not(.cardLightGlow):not(.cardLightSweep) {
+  position: relative;
+  z-index: 2;
+}
+
+.cardLightGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background:
+    radial-gradient(280px circle at 50% 0%, rgba(16, 185, 129, 0.2) 0%, rgba(59, 130, 86, 0.07) 48%, transparent 78%);
+  transition: opacity 0.45s ease;
+}
+
+.cardLightSweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(167, 243, 208, 0.34) 56%,
+    transparent 76%
+  );
+  transform: translateX(-130%);
+}
+
+@keyframes stepLightSweep {
+  0% {
+    opacity: 1;
+    transform: translateX(-130%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(130%);
+  }
+}
+
+/* Auto-highlighted & hovered active luminous card */
+.stepCardActive,
+.stepsVisible .stepCardActive {
+  opacity: 1;
+  transform: translateY(-8px);
+  transition-delay: 0s, 0s, 0s, 0s;
+  border-color: rgba(16, 185, 129, 0.65);
+  border-top-color: #10b981;
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.3),
+    0 0 38px -6px rgba(16, 185, 129, 0.42),
+    0 24px 48px -14px rgba(22, 41, 30, 0.14);
+}
+
+.stepCardActive .cardLightGlow {
+  opacity: 1;
+}
+
+.stepCardActive .cardLightSweep {
+  animation: stepLightSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stepCardActive .stepNumberPill {
+  background: linear-gradient(135deg, #10b981 0%, var(--primary-green) 100%);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.55);
+}
+
+.stepCardActive .stepIconWrap {
+  background: linear-gradient(135deg, #10b981 0%, var(--primary-green) 100%);
+  border-color: #10b981;
+  color: #ffffff;
+  box-shadow:
+    0 0 0 6px rgba(16, 185, 129, 0.18),
+    0 10px 22px -6px rgba(16, 185, 129, 0.45);
+  transform: translateY(-2px) rotate(-3deg);
+}
+
+.stepCardActive .checkDot {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.42);
 }
 
 .stepCard:hover {
-  transform: translateY(-4px);
-  border-color: rgba(59, 130, 86, 0.35);
-  border-top-color: var(--primary-green);
-  box-shadow: 0 18px 36px rgba(22, 41, 30, 0.08);
+  transform: translateY(-8px);
+  border-color: rgba(16, 185, 129, 0.65);
+  border-top-color: #10b981;
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.3),
+    0 0 38px -6px rgba(16, 185, 129, 0.42),
+    0 24px 48px -14px rgba(22, 41, 30, 0.14);
+}
+
+.stepCard:hover .stepIconWrap {
+  background: linear-gradient(135deg, #10b981 0%, var(--primary-green) 100%);
+  border-color: #10b981;
+  color: #ffffff;
+  transform: translateY(-2px) rotate(-3deg);
 }
 
 /* Step Card Top Header */
@@ -106,6 +357,7 @@
   font-weight: 800;
   font-size: 0.72rem;
   letter-spacing: 0.06em;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .stepIconWrap {
@@ -118,7 +370,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+  transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stepCard:hover .stepIconWrap {
@@ -173,19 +425,88 @@
   border: 1px solid rgba(59, 130, 86, 0.22);
   color: var(--primary-green-dark);
   flex-shrink: 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
   .stepsGrid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 0;
     max-width: 550px;
     margin: 0 auto;
   }
 
-  .timelineTrack {
-    display: none;
+  .jointConnector {
+    height: 44px;
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .jointLineTrack {
+    width: 3px;
+    height: 100%;
+  }
+
+  .jointLineFill {
+    transform-origin: top center;
+    transform: scaleY(0);
+    background: linear-gradient(180deg, var(--primary-green-dark) 0%, var(--primary-green) 55%, var(--secondary-teal) 100%);
+  }
+
+  .stepsVisible .jointLineFill {
+    transform: scaleY(1);
+  }
+
+  .jointFlowPulse {
+    left: 0;
+    right: 0;
+    top: -45%;
+    bottom: auto;
+    width: 100%;
+    height: 45%;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.9) 50%, transparent 100%);
+  }
+
+  .stepsVisible .jointFlowPulse {
+    animation-name: jointFlowVertical;
+  }
+
+  @keyframes jointFlowVertical {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(340%);
+    }
+  }
+
+  .jointChevron {
+    transform: rotate(90deg);
+  }
+
+  .jointConnectorActive .jointChevron {
+    transform: rotate(90deg) translateX(2px);
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .jointLineFill,
+  .jointNode {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .jointFlowPulse,
+  .cardLightSweep {
+    animation: none !important;
+    opacity: 0 !important;
+    display: none !important;
+  }
+  .stepCard,
+  .stepCardActive {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

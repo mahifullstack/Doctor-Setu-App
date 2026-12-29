@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Lab } from '@/models';
 import { useLanguage } from '@/context/LanguageContext';
+import { ScrollReveal } from '@/views/home/ScrollReveal/ScrollReveal';
 import styles from './CategoryLabs.module.css';
 
 interface CategoryLabsProps {
@@ -13,11 +14,97 @@ interface CategoryLabsProps {
 
 export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }) => {
   const { language } = useLanguage();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState<boolean>(false);
+  const [displayLabCount, setDisplayLabCount] = useState<number>(allLabs.length);
+  const hasCountedRef = useRef<boolean>(false);
 
   // 1. Diagnostic test category dropdown selection
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [categoryMenuOpen, setCategoryMenuOpen] = useState<boolean>(false);
   const categoryDropdownRef = useRef<HTMLDivElement>(null);
+  const categoryCloseTimerRef = useRef<number | null>(null);
+
+  // Scroll-reveal observer + continuous scroll-linked parallax & top rail progress (zero React re-renders)
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      const rafId = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    let io: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            setInView(true);
+            io?.disconnect();
+          }
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      );
+      io.observe(section);
+    } else {
+      const rafId = requestAnimationFrame(() => setInView(true));
+      return () => cancelAnimationFrame(rafId);
+    }
+
+    let rafPending = false;
+    const updateScrollVars = () => {
+      rafPending = false;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const raw = (vh - rect.top) / (vh + rect.height);
+      const progress = Math.max(0, Math.min(1, raw));
+      section.style.setProperty('--lab-scroll', progress.toFixed(4));
+      section.style.setProperty('--lab-parallax', ((progress - 0.5) * 2).toFixed(4));
+    };
+
+    const onScroll = () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(updateScrollVars);
+      }
+    };
+
+    updateScrollVars();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      io?.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  const clearCategoryCloseTimer = () => {
+    if (categoryCloseTimerRef.current !== null) {
+      window.clearTimeout(categoryCloseTimerRef.current);
+      categoryCloseTimerRef.current = null;
+    }
+  };
+
+  const handleCategoryMouseEnter = () => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return;
+    clearCategoryCloseTimer();
+    setCategoryMenuOpen(true);
+  };
+
+  const handleCategoryMouseLeave = () => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return;
+    clearCategoryCloseTimer();
+    categoryCloseTimerRef.current = window.setTimeout(() => {
+      setCategoryMenuOpen(false);
+    }, 160);
+  };
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -31,6 +118,7 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('keydown', handleEsc);
     return () => {
+      clearCategoryCloseTimer();
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('keydown', handleEsc);
     };
@@ -128,6 +216,60 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
   }, []);
 
   const displayedLabs = labs;
+  const labsBatchKey = `${selectedCategory}-${debouncedQuery}-${limit}-${page}`;
+
+  // Animated count-up for the NABL labs badge pill when section enters view
+  useEffect(() => {
+    const target = allLabs.length;
+    if (!inView || target <= 0) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || hasCountedRef.current) {
+      const id = requestAnimationFrame(() => setDisplayLabCount(target));
+      return () => cancelAnimationFrame(id);
+    }
+
+    hasCountedRef.current = true;
+    const duration = 900;
+    const start = performance.now();
+    let rafId = 0;
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplayLabCount(Math.max(1, Math.round(eased * target)));
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      }
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, allLabs.length]);
+
+  // Pointer-tracked 3D card tilt + radial spotlight glow (DOM CSS vars, no React re-render)
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const px = x / rect.width - 0.5;
+    const py = y / rect.height - 0.5;
+    card.style.setProperty('--mx', `${x.toFixed(1)}px`);
+    card.style.setProperty('--my', `${y.toFixed(1)}px`);
+    card.style.setProperty('--rx', `${(-py * 5.2).toFixed(2)}deg`);
+    card.style.setProperty('--ry', `${(px * 6.2).toFixed(2)}deg`);
+  };
+
+  const handleCardPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+  };
 
   const handleBookClick = (lab: Lab) => {
     if (onBookLab) {
@@ -138,13 +280,23 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
   };
 
   return (
-    <section className={styles.labsSection} id="lab-booking">
-      <div className={styles.ambientHalo}></div>
+    <section
+      ref={sectionRef}
+      className={`${styles.labsSection} ${inView ? styles.sectionInView : ''}`}
+      id="lab-booking"
+    >
+      {/* Scroll-linked ambient background glows & subtle diagnostic ring accents */}
+      <div className={styles.ambientHalo} aria-hidden="true"></div>
+      <div className={styles.ambientHaloRight} aria-hidden="true"></div>
+      <span className={`${styles.decorRing} ${styles.decorRingOne}`} aria-hidden="true"></span>
+      <span className={`${styles.decorRing} ${styles.decorRingTwo}`} aria-hidden="true"></span>
+      <span className={styles.decorOrb} aria-hidden="true"></span>
 
       <div className="container">
         {/* Section Header */}
         <div className={styles.sectionHeader}>
           <div className={styles.sectionBadge}>
+            <span className={styles.badgePulseDot} aria-hidden="true"></span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M9 3h6" />
               <path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" />
@@ -181,6 +333,8 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
             )}
           </h2>
 
+          <div className={styles.titleAccentLine} aria-hidden="true"></div>
+
           <p className={styles.sectionSubtitle}>
             {language === 'en'
               ? 'Certified NABL diagnostic pathology centers with 30-min doorstep sample pickup & digital reports on WhatsApp.'
@@ -199,18 +353,26 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
               <path d="M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3" />
             </svg>
             <span>{language === 'en' ? 'Labs' : language === 'hi' ? 'लैब्स' : 'લેબ્સ'}</span>
-            <span className={styles.labCountBadge}>{allLabs.length} NABL</span>
+            <span className={styles.labCountBadge}>{displayLabCount} NABL</span>
           </div>
 
           {/* Search Box with Diagnostic Category Dropdown */}
           <div className={styles.searchBoxInner}>
-            <div className={styles.labCategoryDropdownWrap} ref={categoryDropdownRef}>
+            <div
+              className={styles.labCategoryDropdownWrap}
+              ref={categoryDropdownRef}
+              onMouseEnter={handleCategoryMouseEnter}
+              onMouseLeave={handleCategoryMouseLeave}
+            >
               <button
                 type="button"
                 className={`${styles.labDropdownTrigger} ${
                   categoryMenuOpen ? styles.labDropdownTriggerOpen : ''
                 }`}
-                onClick={() => setCategoryMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  clearCategoryCloseTimer();
+                  setCategoryMenuOpen((prev) => !prev);
+                }}
                 aria-haspopup="listbox"
                 aria-expanded={categoryMenuOpen}
                 aria-label="Select Diagnostic Category"
@@ -243,33 +405,44 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
                 </span>
               </button>
 
-              {categoryMenuOpen && (
+              <div
+                className={`${styles.labDropdownPanel} ${
+                  categoryMenuOpen ? styles.labDropdownPanelOpen : ''
+                }`}
+                aria-hidden={!categoryMenuOpen}
+              >
                 <div className={styles.labDropdownMenu} role="listbox">
                   <button
                     type="button"
                     role="option"
                     aria-selected={selectedCategory === 'all'}
+                    tabIndex={categoryMenuOpen ? 0 : -1}
+                    style={{ '--opt-i': 0 } as React.CSSProperties}
                     className={`${styles.labDropdownOption} ${
                       selectedCategory === 'all' ? styles.labDropdownOptionActive : ''
                     }`}
                     onClick={() => {
+                      clearCategoryCloseTimer();
                       setSelectedCategory('all');
                       setPage(1);
                       setCategoryMenuOpen(false);
                     }}
                   >
-                    <span>
-                      {language === 'en'
-                        ? 'All Diagnostic Categories'
-                        : language === 'hi'
-                        ? 'सभी लैब श्रेणियां'
-                        : 'બધી લેબ કેટેગરીઝ'}
+                    <span className={styles.labOptionLabel}>
+                      <span className={styles.labOptionDot} aria-hidden="true" />
+                      <span>
+                        {language === 'en'
+                          ? 'All Diagnostic Categories'
+                          : language === 'hi'
+                          ? 'सभी लैब श्रेणियां'
+                          : 'બધી લેબ કેટેગરીઝ'}
+                      </span>
                     </span>
                     {selectedCategory === 'all' && (
                       <span className={styles.labDropdownCheck}>✓</span>
                     )}
                   </button>
-                  {labCategories.map((cat) => {
+                  {labCategories.map((cat, catIdx) => {
                     const label =
                       language === 'en'
                         ? cat.name
@@ -283,22 +456,28 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
                         type="button"
                         role="option"
                         aria-selected={isActive}
+                        tabIndex={categoryMenuOpen ? 0 : -1}
+                        style={{ '--opt-i': catIdx + 1 } as React.CSSProperties}
                         className={`${styles.labDropdownOption} ${
                           isActive ? styles.labDropdownOptionActive : ''
                         }`}
                         onClick={() => {
+                          clearCategoryCloseTimer();
                           setSelectedCategory(cat.slug);
                           setPage(1);
                           setCategoryMenuOpen(false);
                         }}
                       >
-                        <span>{label}</span>
+                        <span className={styles.labOptionLabel}>
+                          <span className={styles.labOptionDot} aria-hidden="true" />
+                          <span>{label}</span>
+                        </span>
                         {isActive && <span className={styles.labDropdownCheck}>✓</span>}
                       </button>
                     );
                   })}
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Search text input */}
@@ -349,31 +528,47 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
 
         {/* 2. Verified Lab Cards Grid */}
         {loading ? (
-          <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>
-            Loading verified labs...
+          <div className={styles.labsDeckGrid} aria-busy="true" aria-label="Loading verified labs">
+            {Array.from({ length: Math.min(limit, 4) }).map((_, skIdx) => (
+              <div
+                key={`lab-sk-${skIdx}`}
+                className={styles.skeletonCard}
+                style={{ '--sk-i': skIdx } as React.CSSProperties}
+              >
+                <div className={styles.skeletonTopRow}>
+                  <div className={styles.skeletonPill} />
+                  <div className={styles.skeletonPillSm} />
+                </div>
+                <div className={styles.skeletonHeader}>
+                  <div className={styles.skeletonIcon} />
+                  <div className={styles.skeletonMeta}>
+                    <div className={`${styles.skeletonLine} ${styles.skeletonLineLg}`} />
+                    <div className={`${styles.skeletonLine} ${styles.skeletonLineSm}`} />
+                  </div>
+                </div>
+                <div className={styles.skeletonPerk} />
+                <div className={`${styles.skeletonLine} ${styles.skeletonLineFull}`} />
+                <div className={`${styles.skeletonLine} ${styles.skeletonLineFull}`} />
+                <div className={styles.skeletonFooter}>
+                  <div className={styles.skeletonPrice} />
+                  <div className={styles.skeletonBtn} />
+                </div>
+              </div>
+            ))}
           </div>
         ) : displayedLabs.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '2.5rem 1rem', color: 'var(--text-muted)', fontWeight: 600 }}>
+          <div className={styles.emptyStateBox}>
             <p style={{ marginBottom: '0.85rem' }}>
               No approved diagnostic labs matched your filter.
             </p>
             <button
               type="button"
+              className={styles.resetFilterBtn}
               onClick={() => {
                 setSelectedCategory('all');
                 setSearchQuery('');
                 setDebouncedQuery('');
                 setPage(1);
-              }}
-              style={{
-                padding: '0.55rem 1.2rem',
-                borderRadius: '9999px',
-                border: '1.5px solid var(--primary-green)',
-                background: '#ffffff',
-                color: 'var(--primary-green-dark)',
-                fontWeight: 700,
-                fontSize: '0.85rem',
-                cursor: 'pointer',
               }}
             >
               Reset Filters
@@ -381,9 +576,20 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
           </div>
         ) : (
         <>
-          <div className={styles.labsDeckGrid}>
-          {displayedLabs.map((lab) => (
-            <div key={lab.id} className={styles.labPassCard}>
+          <div key={labsBatchKey} className={styles.labsDeckGrid}>
+          {displayedLabs.map((lab, labIdx) => (
+            <ScrollReveal
+              key={lab.id}
+              variant="up"
+              delayMs={(labIdx % 4) * 260}
+              className={styles.labCardSlot}
+            >
+            <div
+              className={styles.labPassCard}
+              onPointerMove={handleCardPointerMove}
+              onPointerLeave={handleCardPointerLeave}
+            >
+              <span className={styles.cardSpotlight} aria-hidden="true"></span>
               {/* Top Ribbon */}
               <div className={styles.labTopRibbon}>
                 <span
@@ -509,17 +715,18 @@ export const CategoryLabs: React.FC<CategoryLabsProps> = ({ allLabs, onBookLab }
                   className={styles.bookLabBtn}
                   onClick={() => handleBookClick(lab)}
                 >
-                  <span>
+                  <span className={styles.bookBtnLabel}>
                     {language === 'en'
                       ? 'Book Test'
                       : language === 'hi'
                       ? 'टेस्ट बुक करें'
                       : 'ટેસ્ટ બુક કરો'}
                   </span>
-                  <span>→</span>
+                  <span className={styles.bookBtnArrow} aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
+            </ScrollReveal>
           ))}
           </div>
 

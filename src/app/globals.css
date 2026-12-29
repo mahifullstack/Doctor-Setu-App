@@ -49,7 +49,7 @@
   --shadow-float: 0 22px 48px -10px rgba(59, 130, 86, 0.16);
 
   /* Typography */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: var(--font-sans);
   --content-width: 1280px;
   --control-height: 44px;
@@ -99,6 +99,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 textarea {
@@ -371,6 +374,36 @@ button:disabled {
 .page-state p {
   max-width: 40ch;
   color: var(--text-muted);
+}
+
+.page-loading {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 6rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 600;
+  background: var(--bg-cream);
+}
+
+.page-loading-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid var(--primary-green-tint);
+  border-top-color: var(--primary-green);
+  animation: pageLoadingSpin 0.8s linear infinite;
+}
+
+@keyframes pageLoadingSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

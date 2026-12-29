@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/models/language';
 import type { SiteSettingsMap } from '@/lib/home-data';
+import { ScrollReveal } from '@/views/home/ScrollReveal/ScrollReveal';
 import styles from './Footer.module.css';
 
 interface FooterProps {
@@ -50,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ settings, departments = [] }) =>
     <footer className={styles.footerMain} id="contact">
       <div className="container">
         <div className={styles.footerGrid}>
-          <div className={styles.footerBrand}>
+          <ScrollReveal variant="up" delayMs={0} className={styles.footerBrand}>
             <Link href="/" className={styles.brandLogo} aria-label="Doctor Setu Home">
               <div className={styles.footerLogoBadge}>
                 <Image
@@ -112,9 +113,9 @@ export const Footer: React.FC<FooterProps> = ({ settings, departments = [] }) =>
                 </svg>
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal variant="up" delayMs={80}>
             <h3 className={styles.footerHeading}>{t.quickLinksTitle}</h3>
             <ul className={styles.footerLinks}>
               <li><Link href="/#home">Home</Link></li>
@@ -123,9 +124,9 @@ export const Footer: React.FC<FooterProps> = ({ settings, departments = [] }) =>
               <li><Link href="/#how-it-works">How It Works</Link></li>
               <li><a href="tel:18002007388">Emergency Support</a></li>
             </ul>
-          </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal variant="up" delayMs={160}>
             <h3 className={styles.footerHeading}>{t.servicesTitle}</h3>
             <ul className={styles.footerLinks}>
               {serviceLinks.map((dept) => (
@@ -134,9 +135,9 @@ export const Footer: React.FC<FooterProps> = ({ settings, departments = [] }) =>
                 </li>
               ))}
             </ul>
-          </div>
+          </ScrollReveal>
 
-          <div>
+          <ScrollReveal variant="up" delayMs={240}>
             <h3 className={styles.footerHeading}>{t.contactTitle}</h3>
             <ul className={styles.footerContactList}>
               <li className={styles.footerContactItem}>
@@ -181,16 +182,16 @@ export const Footer: React.FC<FooterProps> = ({ settings, departments = [] }) =>
                 </Link>
               </li>
             </ul>
-          </div>
+          </ScrollReveal>
         </div>
 
-        <div className={styles.footerBottom}>
+        <ScrollReveal variant="fade" delayMs={280} className={styles.footerBottom}>
           <p>&copy; 2026 Doctor Setu. {t.copyright}</p>
           <div style={{ display: 'flex', gap: '1.5rem' }}>
             <a href={`mailto:${settings?.contactEmail || 'care@doctorsetu.in'}?subject=Terms%20of%20Service`}>{t.terms}</a>
             <a href={`mailto:${settings?.contactEmail || 'care@doctorsetu.in'}?subject=Privacy%20Policy`}>{t.privacy}</a>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
 
       {showTop && (

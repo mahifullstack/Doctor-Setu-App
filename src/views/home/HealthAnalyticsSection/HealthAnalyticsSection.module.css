@@ -1,13 +1,31 @@
 .analyticsSection {
   position: relative;
   padding: 5.5rem 0 6rem 0;
-  background: #ffffff;
+  background: #f8fbf9;
+  color: var(--text-main);
   overflow: hidden;
 }
 
-.ambientGlow,
+.ambientGlow {
+  position: absolute;
+  top: -100px;
+  right: -120px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 86, 0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+
 .ambientGlowLeft {
-  display: none;
+  position: absolute;
+  bottom: -120px;
+  left: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(90, 154, 115, 0.08) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .sectionHeader {
@@ -93,11 +111,11 @@
   display: inline-flex;
   align-items: center;
   background: #ffffff;
-  border: 1.5px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid #d4e8da;
   border-radius: var(--radius-pill);
   padding: 0.35rem;
   gap: 0.35rem;
-  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.08);
+  box-shadow: 0 8px 24px rgba(22, 41, 30, 0.07);
   margin-top: 1.4rem;
 }
 
@@ -109,19 +127,19 @@
   font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all var(--transition-fast);
 }
 
 .timeBtn:hover {
-  color: var(--text-main);
+  color: var(--primary-green-dark);
 }
 
 .timeBtn.activeTime {
-  background: linear-gradient(135deg, var(--primary-green) 0%, #059669 100%);
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-hover) 100%);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 4px 12px rgba(59, 130, 86, 0.3);
   transform: scale(1.02);
 }
 
@@ -137,11 +155,10 @@
 
 .kpiCard {
   background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--primary-green);
+  border: 1px solid rgba(59, 130, 86, 0.2);
   border-radius: 20px;
   padding: 1.2rem 1.3rem 1rem;
-  box-shadow: 0 8px 24px rgba(22, 41, 30, 0.05);
+  box-shadow: 0 10px 26px rgba(22, 41, 30, 0.055);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -156,18 +173,16 @@
 }
 
 .kpiCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(22, 41, 30, 0.08);
-  border-color: rgba(59, 130, 86, 0.34);
-  border-top-color: var(--primary-green);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -12px rgba(22, 41, 30, 0.14), 0 0 0 1px rgba(59, 130, 86, 0.12);
+  border-color: var(--primary-green);
 }
 
 .kpiCardGreen:hover,
 .kpiCardTeal:hover,
 .kpiCardEmerald:hover,
 .kpiCardAmber:hover {
-  border-color: rgba(59, 130, 86, 0.34);
-  border-top-color: var(--primary-green);
+  border-color: var(--primary-green);
 }
 
 .kpiMainRow {
@@ -200,9 +215,9 @@
 .kpiIconTeal,
 .kpiIconEmerald,
 .kpiIconAmber {
-  background: #eef6f0;
-  color: var(--primary-green-dark);
-  border: 1px solid rgba(59, 130, 86, 0.18);
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.25);
   box-shadow: none;
 }
 
@@ -232,7 +247,7 @@
 
 .kpiFooter {
   padding-top: 0.65rem;
-  border-top: 1px dashed rgba(22, 41, 30, 0.09);
+  border-top: 1px dashed rgba(59, 130, 86, 0.18);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -247,40 +262,40 @@
   align-items: center;
   gap: 0.34rem;
   white-space: nowrap;
-  padding: 0.24rem 0.65rem;
+  padding: 0.28rem 0.72rem;
   border-radius: 9999px;
-  background: #f3faf5;
-  border: 1px solid rgba(59, 130, 86, 0.14);
+  background: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.28);
 }
 
 .kpiTagGreen,
 .kpiTagTeal,
 .kpiTagEmerald,
 .kpiTagAmber {
-  color: var(--primary-green-dark);
+  color: #047857;
 }
 
 /* ---------------- LIVE CARDIAC & PATIENT TELEMETRY MONITOR ---------------- */
 .ecgMonitorContainer {
-  background: #090d16;
-  border: 1.5px solid rgba(16, 185, 129, 0.4);
+  background: #ffffff;
+  border: 1.5px solid rgba(59, 130, 86, 0.24);
   border-radius: 24px;
   padding: 1.75rem 2rem;
   margin-bottom: 2.75rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 38px rgba(22, 41, 30, 0.065);
   position: relative;
   z-index: 5;
   overflow: hidden;
 }
 
-/* Authentic medical cathode oscilloscope glow background grid */
+/* Subtle clinical oscilloscope grid overlay */
 .ecgGridOverlay {
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(rgba(16, 185, 129, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image:
+    linear-gradient(rgba(59, 130, 86, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 86, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
   pointer-events: none;
 }
 
@@ -306,7 +321,7 @@
   height: 10px;
   border-radius: 50%;
   background: #10b981;
-  box-shadow: 0 0 12px #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
   animation: radarPing 1.5s infinite;
 }
 
@@ -314,15 +329,15 @@
   font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 800;
-  color: #34d399;
+  color: #047857;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .ecgHospitalTag {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  color: #a7f3d0;
+  background: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #047857;
   font-size: 0.74rem;
   font-weight: 700;
   padding: 0.25rem 0.75rem;
@@ -343,8 +358,8 @@
 .ecgWaveWrap {
   width: 100%;
   height: 90px;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  background: #f1f8f4;
+  border: 1px solid rgba(59, 130, 86, 0.22);
   border-radius: 16px;
   position: relative;
   overflow: hidden;
@@ -361,7 +376,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   animation: scrollEcg 4s linear infinite;
-  filter: drop-shadow(0 0 6px #10b981);
+  filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.45));
 }
 
 @keyframes scrollEcg {
@@ -379,13 +394,13 @@
   bottom: 0;
   right: 0;
   width: 60px;
-  background: linear-gradient(90deg, transparent 0%, rgba(9, 13, 22, 0.95) 100%);
+  background: linear-gradient(90deg, transparent 0%, #f1f8f4 100%);
   pointer-events: none;
 }
 
 .vitalCard {
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #f8fbf9;
+  border: 1px solid #dce8e0;
   border-radius: 16px;
   padding: 0.85rem 1rem;
   display: flex;
@@ -394,8 +409,9 @@
 }
 
 .vitalCard:hover {
-  background: rgba(15, 23, 42, 0.95);
-  border-color: rgba(16, 185, 129, 0.4);
+  background: #ffffff;
+  border-color: var(--primary-green);
+  box-shadow: 0 10px 22px -10px rgba(22, 41, 30, 0.12);
   transform: translateY(-2px);
 }
 
@@ -405,7 +421,7 @@
   gap: 0.4rem;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 0.3rem;
@@ -435,13 +451,13 @@
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--text-main);
   line-height: 1;
 }
 
 .vitalUnit {
   font-size: 0.72rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 600;
   margin-left: 0.25rem;
 }
@@ -456,19 +472,19 @@
 }
 
 .statusGreen {
-  color: #34d399;
+  color: #047857;
 }
 .statusCyan {
-  color: #38bdf8;
+  color: #0369a1;
 }
 .statusAmber {
-  color: #fbbf24;
+  color: #b45309;
 }
 
 /* Real-time Telemetry Dispatch Marquee Ticker */
 .telemetryTickerWrap {
-  background: rgba(15, 23, 42, 0.7);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #f1f8f4;
+  border: 1px solid #dce8e0;
   padding: 0.6rem 0.75rem;
   display: flex;
   align-items: center;
@@ -482,16 +498,16 @@
 .tickerBadgeShield {
   position: relative;
   z-index: 10;
-  background: #090d16;
+  background: #f1f8f4;
   padding-right: 1.25rem;
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  box-shadow: 15px 0 20px 5px #090d16;
+  box-shadow: 15px 0 20px 5px #f1f8f4;
 }
 
 .tickerLabelTag {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-hover) 100%);
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 900;
@@ -499,7 +515,7 @@
   border-radius: var(--radius-pill);
   letter-spacing: 0.06em;
   white-space: nowrap;
-  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 3px 10px rgba(59, 130, 86, 0.28);
 }
 
 .tickerViewport {
@@ -530,7 +546,7 @@
 
 .tickerFeedItem {
   font-size: 0.78rem;
-  color: #cbd5e1;
+  color: #2f4438;
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -541,34 +557,35 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #34d399;
+  background: var(--primary-green);
 }
 
 /* ---------------- MAIN CHARTS SPLIT GRID ---------------- */
 .chartsGrid {
   display: grid;
-  grid-template-columns: 1.32fr 0.98fr;
-  gap: 1.5rem;
+  grid-template-columns: 1.28fr 0.96fr;
+  gap: 1.35rem;
   margin-bottom: 2.25rem;
   position: relative;
   z-index: 5;
 }
 
 .chartCard {
-  background: linear-gradient(180deg, #ffffff 0%, #fbfdfc 100%);
-  border: 1px solid rgba(59, 130, 86, 0.14);
+  background: #ffffff;
+  border: 1px solid #dce8e0;
   border-radius: 20px;
-  padding: 1.75rem 1.85rem;
-  box-shadow: 0 10px 30px rgba(22, 41, 30, 0.045);
+  padding: 1.65rem 1.8rem 1.55rem;
+  box-shadow: 0 12px 32px rgba(22, 41, 30, 0.055);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   position: relative;
-  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .chartCard:hover {
-  border-color: rgba(59, 130, 86, 0.28);
-  box-shadow: 0 14px 36px rgba(22, 41, 30, 0.07);
+  border-color: rgba(59, 130, 86, 0.42);
+  box-shadow: 0 18px 40px -12px rgba(22, 41, 30, 0.12), 0 0 22px rgba(59, 130, 86, 0.08);
 }
 
 .chartCardHeader {
@@ -576,250 +593,399 @@
   align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
-  margin-bottom: 1.25rem;
-  gap: 0.85rem 1rem;
+  margin-bottom: 1.2rem;
+  gap: 0.7rem 1rem;
 }
 
 .chartTitleWrap {
   min-width: 0;
-  flex: 1 1 240px;
+  flex: 1 1 220px;
 }
 
 .chartTitleWrap h3 {
   font-family: var(--font-display);
-  font-size: 1.22rem;
+  font-size: 1.24rem;
   font-weight: 800;
   color: var(--text-main);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.28rem;
   line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 .chartTitleWrap p {
   font-size: 0.82rem;
   color: var(--text-muted);
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .chartLegendGroup {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.95rem;
   flex-shrink: 0;
+  padding-top: 0.2rem;
 }
 
 .legendItem {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  font-size: 0.76rem;
+  gap: 0.4rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--text-main);
-  background: #f4f8f5;
-  border: 1px solid rgba(59, 130, 86, 0.14);
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
   white-space: nowrap;
 }
 
 .legendDotGreen {
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.45);
+  background: #00c97f;
+  box-shadow: 0 0 8px rgba(0, 201, 127, 0.65);
   flex-shrink: 0;
 }
 
 .legendDotTeal {
-  width: 9px;
-  height: 9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #0ea5e9;
-  box-shadow: 0 0 6px rgba(14, 165, 233, 0.45);
+  background: #06a8f5;
+  box-shadow: 0 0 8px rgba(6, 168, 245, 0.65);
   flex-shrink: 0;
 }
 
-/* SVG Area Chart Container */
-.svgChartWrap {
-  width: 100%;
-  height: 245px;
+/* ---- Animated Grouped Vertical Bar Chart ---- */
+.groupedBarChart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 1rem;
+  height: 270px;
+  padding: 2.2rem 0.5rem 0.35rem;
+  margin-top: auto;
   position: relative;
-  margin-top: 0.25rem;
-  background: #f9fcfb;
-  border: 1px solid rgba(59, 130, 86, 0.08);
-  border-radius: 14px;
-  padding: 0.5rem 0.25rem 0.25rem;
 }
 
-.svgChart {
-  width: 100%;
+.barGroup {
+  flex: 1 1 0;
+  min-width: 0;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.25s ease;
+}
+
+.barGroupDimmed {
+  opacity: 0.45;
+}
+
+.barGroupLabel {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.barGroupActive .barGroupLabel {
+  color: var(--text-main);
+}
+
+.barTrack {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+}
+
+.barColumn {
+  width: clamp(16px, 34%, 38px);
+  border-radius: 6px 6px 4px 4px;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  position: relative;
+  overflow: hidden;
+  transition: filter 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  will-change: transform;
+}
+
+.barColumn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, transparent 45%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.chartsAnimated .barColumn {
+  animation: barGrowUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.barGreen {
+  background: linear-gradient(180deg, #10e093 0%, #00b872 100%);
+  box-shadow: 0 4px 16px rgba(0, 201, 127, 0.16);
+}
+
+.barBlue {
+  background: linear-gradient(180deg, #22b8ff 0%, #0098e6 100%);
+  box-shadow: 0 4px 16px rgba(6, 168, 245, 0.16);
+}
+
+.barGroupActive .barGreen {
+  filter: brightness(1.1);
+  box-shadow: 0 0 22px rgba(0, 201, 127, 0.42);
+}
+
+.barGroupActive .barBlue {
+  filter: brightness(1.1);
+  box-shadow: 0 0 22px rgba(6, 168, 245, 0.42);
+}
+
+.barGroupActive .barColumn::after {
+  opacity: 1;
+}
+
+@keyframes barGrowUp {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.4;
+  }
+  75% {
+    transform: scaleY(1.03);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.barTooltip {
+  position: absolute;
+  top: -0.25rem;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.36rem 0.68rem;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #dce8e0;
+  box-shadow: 0 10px 26px rgba(22, 41, 30, 0.14);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 12;
+}
+
+.barTooltipVisible {
+  opacity: 1;
+  transform: translate(-50%, -14px);
+}
+
+.barTooltipTitle {
+  color: var(--text-muted);
+  font-weight: 600;
+  padding-right: 0.25rem;
+  border-right: 1px solid rgba(59, 130, 86, 0.22);
+}
+
+.barTooltipRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.barTooltipDotGreen,
+.barTooltipDotBlue {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.barTooltipDotGreen {
+  background: #00c97f;
+}
+
+.barTooltipDotBlue {
+  background: #06a8f5;
+}
+
+/* ---- Semi-Circular Segmented Arc Gauge ---- */
+.arcGaugeWrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.15rem;
+  flex: 1 1 auto;
+}
+
+.arcSvgWrap {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin: 0.2rem auto 0;
+}
+
+.arcSvg {
+  width: 100%;
+  height: auto;
+  display: block;
   overflow: visible;
 }
 
-.chartGridLine {
-  stroke: #f1f5f9;
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
+.chartsAnimated .arcRevealStroke {
+  animation: sweepArcReveal 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.chartAxisLabel {
-  font-size: 11px;
-  font-weight: 700;
-  fill: #94a3b8;
-  font-family: var(--font-sans);
-}
-
-/* Animated SVG Path Drawing */
-.animatedSvgLineGreen {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: drawLine 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animatedSvgLineBlue {
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: drawLine 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
-}
-
-.animatedSvgArea {
-  opacity: 0;
-  animation: fadeInArea 1s ease-out 0.6s forwards;
-}
-
-@keyframes drawLine {
+@keyframes sweepArcReveal {
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes fadeInArea {
+.arcSegmentPath {
+  cursor: pointer;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    filter 0.24s ease;
+}
+
+.arcCenterReadout {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  width: 58%;
+}
+
+.arcCenterValue {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.9rem, 2.7vw, 2.35rem);
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  animation: readoutPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arcCenterSub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@keyframes readoutPop {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.95);
+  }
   to {
     opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-/* Donut Chart Visual */
-.donutChartContainer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  flex-grow: 1;
-}
-
-.donutSvgWrap {
-  position: relative;
-  width: 188px;
-  height: 188px;
-  flex-shrink: 0;
-}
-
-.donutCenterLabel {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  pointer-events: none;
-}
-
-.donutCenterValue {
-  font-family: var(--font-sans);
-  font-variant-numeric: tabular-nums;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.donutCenterSub {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-weight: 600;
-  margin-top: 0.25rem;
-}
-
-.donutLegendList {
-  display: flex;
-  flex-direction: column;
+/* 5 Mini Stat Cards Row */
+.specialtyMiniGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.55rem;
-  flex-grow: 1;
-  min-width: 0;
 }
 
-.donutLegendRow {
+.specialtyMiniCard {
+  background: #f8fbf9;
+  border: 1px solid #dce8e0;
+  border-top: 2.5px solid #00c97f;
+  border-radius: 9px;
+  padding: 0.62rem 0.5rem 0.6rem;
   display: flex;
   flex-direction: column;
-  gap: 0.32rem;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.22rem;
   cursor: pointer;
-  padding: 0.42rem 0.65rem;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  transition: all 0.2s ease;
+  transition: transform 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease,
+    border-color 0.22s ease, background 0.22s ease;
 }
 
-.donutLegendRow:hover,
-.donutLegendRow.activeRow {
-  background: #f4faf6;
-  border-color: rgba(59, 130, 86, 0.14);
+.specialtyMiniCard:hover,
+.specialtyMiniCardActive {
+  transform: translateY(-3px);
+  background: #ffffff;
 }
 
-.donutLegendTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+.specialtyMiniCardDimmed {
+  opacity: 0.45;
 }
 
-.donutDeptName {
-  display: flex;
-  align-items: center;
-  gap: 0.48rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.colorIndicator {
-  width: 9px;
-  height: 9px;
-  border-radius: 3px;
-  flex-shrink: 0;
-}
-
-.donutPercent {
+.specialtyMiniPct {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--text-main);
+  line-height: 1.1;
 }
 
-/* Department volume meter mini bar */
-.deptCapacityBar {
-  width: 100%;
-  height: 6px;
-  background: #eef2f0;
-  border-radius: var(--radius-pill);
+.specialtyMiniLabel {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.deptCapacityFill {
-  height: 100%;
-  border-radius: var(--radius-pill);
-  transition: width 0.6s ease;
+@media (prefers-reduced-motion: reduce) {
+  .barColumn,
+  .chartsAnimated .barColumn {
+    animation: none;
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  .arcRevealStroke,
+  .chartsAnimated .arcRevealStroke {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .arcCenterValue {
+    animation: none;
+  }
 }
 
 /* ---------------- PATIENT-FRIENDLY TIME SAVED COMPARISON ---------------- */
 .benchmarkCard {
-  background: linear-gradient(180deg, #ffffff 0%, #f9fcfb 100%);
-  border: 1px solid rgba(59, 130, 86, 0.14);
+  background: #ffffff;
+  border: 1px solid rgba(59, 130, 86, 0.22);
   border-radius: 22px;
   padding: 2rem;
-  box-shadow: 0 10px 30px rgba(22, 41, 30, 0.045);
+  box-shadow: 0 12px 32px rgba(22, 41, 30, 0.06);
   position: relative;
   z-index: 5;
 }
@@ -839,9 +1005,9 @@
   gap: 0.4rem;
   padding: 0.36rem 0.85rem;
   border-radius: 999px;
-  background: var(--primary-green-light);
-  border: 1px solid rgba(59, 130, 86, 0.22);
-  color: var(--primary-green-dark);
+  background: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #047857;
   font-size: 0.76rem;
   font-weight: 700;
   white-space: nowrap;
@@ -854,12 +1020,12 @@
 }
 
 .benchmarkItem {
-  background: #ffffff;
-  border: 1px solid rgba(59, 130, 86, 0.14);
+  background: #f8fbf9;
+  border: 1px solid rgba(59, 130, 86, 0.2);
   border-top: 3px solid var(--primary-green);
   border-radius: 18px;
   padding: 1.35rem 1.4rem;
-  box-shadow: 0 6px 20px rgba(22, 41, 30, 0.04);
+  box-shadow: 0 8px 22px rgba(22, 41, 30, 0.045);
   display: flex;
   flex-direction: column;
   gap: 0.95rem;
@@ -867,9 +1033,9 @@
 }
 
 .benchmarkItem:hover {
-  transform: translateY(-4px);
-  border-color: rgba(59, 130, 86, 0.34);
-  box-shadow: 0 14px 28px rgba(36, 84, 55, 0.09);
+  transform: translateY(-6px);
+  border-color: var(--primary-green);
+  box-shadow: 0 18px 34px -10px rgba(22, 41, 30, 0.14), 0 0 0 1px rgba(59, 130, 86, 0.1);
 }
 
 .benchmarkTopRow {
@@ -895,9 +1061,9 @@
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: var(--primary-green-light);
-  border: 1px solid rgba(59, 130, 86, 0.18);
-  color: var(--primary-green-dark);
+  background: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: #047857;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -907,7 +1073,7 @@
 .timeSavedPill {
   background: #ecfdf5;
   color: #047857;
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  border: 1px solid rgba(16, 185, 129, 0.35);
   padding: 0.24rem 0.65rem;
   border-radius: 999px;
   font-size: 0.72rem;
@@ -937,8 +1103,8 @@
   gap: 0.65rem;
   padding: 0.7rem 0.85rem;
   border-radius: 12px;
-  background: #eff8f2;
-  border: 1px solid rgba(59, 130, 86, 0.22);
+  background: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.32);
 }
 
 .compareRowOther {
@@ -948,8 +1114,8 @@
   gap: 0.65rem;
   padding: 0.62rem 0.85rem;
   border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border: 1px solid #dce8e0;
 }
 
 .compareLabelGroup {
@@ -962,15 +1128,15 @@
 .compareSetuLabel {
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--primary-green-dark);
+  color: #065f46;
 }
 
 .compareSetuValue {
   font-size: 0.8rem;
   font-weight: 800;
-  color: var(--primary-green-dark);
+  color: #047857;
   background: #ffffff;
-  border: 1px solid rgba(59, 130, 86, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.35);
   padding: 0.2rem 0.58rem;
   border-radius: 999px;
   white-space: nowrap;
@@ -979,13 +1145,13 @@
 .compareOtherLabel {
   font-size: 0.78rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .compareOtherValue {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
@@ -1045,8 +1211,15 @@
   .ecgWaveWrap {
     grid-column: 1 / -1;
   }
-  .donutChartContainer {
-    flex-direction: column;
+  .specialtyMiniGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .groupedBarChart {
+    height: 225px;
+    gap: 0.5rem;
+  }
+  .barColumn {
+    width: clamp(12px, 38%, 26px);
   }
   .chartCard {
     padding: 1.5rem 1.25rem;

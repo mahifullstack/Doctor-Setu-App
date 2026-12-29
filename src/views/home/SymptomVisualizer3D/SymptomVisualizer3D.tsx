@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
 import type { Doctor } from '@/models';
+import { ScrollReveal } from '@/views/home/ScrollReveal/ScrollReveal';
 import styles from './SymptomVisualizer3D.module.css';
 
 type SystemId = 'cardio' | 'pediatric' | 'ortho' | 'derma';
@@ -48,38 +49,28 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
 }) => {
   const { language } = useLanguage();
   const [activeSystem, setActiveSystem] = useState<SystemId>('cardio');
+  const [isVisible, setIsVisible] = useState(false);
+  const deckRef = useRef<HTMLDivElement | null>(null);
 
-  const renderSystemIcon = (id: SystemId, size = 17) => {
-    switch (id) {
-      case 'cardio':
-        return (
-          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-          </svg>
-        );
-      case 'pediatric':
-        return (
-          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-            <line x1="9" y1="9" x2="9.01" y2="9" />
-            <line x1="15" y1="9" x2="15.01" y2="9" />
-          </svg>
-        );
-      case 'ortho':
-        return (
-          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-          </svg>
-        );
-      case 'derma':
-        return (
-          <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-          </svg>
-        );
+  useEffect(() => {
+    const node = deckRef.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      const rafId = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(rafId);
     }
-  };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const systemsData: Record<SystemId, SystemDetail> = {
     cardio: {
@@ -301,156 +292,151 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
       <div className={styles.ambient3dGlow2} aria-hidden="true" />
 
       <div className="container">
-        {/* Section Header */}
+        {/* Section Header — reveals one by one */}
         <div className={styles.sectionHeader}>
-          <div className={styles.sectionBadge}>
-            <span className={styles.badgePulseDot} aria-hidden="true" />
-            <span>
+          <ScrollReveal variant="up" delayMs={0}>
+            <div className={styles.sectionBadge}>
+              <span className={styles.badgePulseDot} aria-hidden="true" />
+              <span>
+                {language === 'en'
+                  ? '3D ANATOMICAL DIAGNOSTIC INTELLIGENCE'
+                  : language === 'hi'
+                    ? '3D शारीरिक स्वास्थ्य एवं विशेषज्ञ डॉक्टर'
+                    : '3D ઓર્ગન હેલ્થ અને નિષ્ણાત તબીબી સારવાર'}
+              </span>
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal variant="up" delayMs={160}>
+            <h2 className={styles.sectionTitle}>
+              {language === 'en' ? (
+                <>
+                  Targeted Care for Every <span>Organ System in 3D</span>
+                </>
+              ) : language === 'hi' ? (
+                <>
+                  हर अंग के लिए विशेष <span>3D विशेषज्ञ देखभाल</span>
+                </>
+              ) : (
+                <>
+                  શરીરના દરેક અંગ માટે <span>3D વિઝ્યુઅલ કેર અને નિષ્ણાતો</span>
+                </>
+              )}
+            </h2>
+          </ScrollReveal>
+
+          <ScrollReveal variant="up" delayMs={320}>
+            <p className={styles.sectionSubtitle}>
               {language === 'en'
-                ? '3D ANATOMICAL DIAGNOSTIC INTELLIGENCE'
+                ? 'Select an organ system to inspect live clinical biomarker meters, certified specialist doctors, and 30-min doorstep diagnostic tests.'
                 : language === 'hi'
-                  ? '3D शारीरिक स्वास्थ्य एवं विशेषज्ञ डॉक्टर'
-                  : '3D ઓર્ગન હેલ્થ અને નિષ્ણાત તબીબી સારવાર'}
-            </span>
-          </div>
-
-          <h2 className={styles.sectionTitle}>
-            {language === 'en' ? (
-              <>
-                Targeted Care for Every <span>Organ System in 3D</span>
-              </>
-            ) : language === 'hi' ? (
-              <>
-                हर अंग के लिए विशेष <span>3D विशेषज्ञ देखभाल</span>
-              </>
-            ) : (
-              <>
-                શરીરના દરેક અંગ માટે <span>3D વિઝ્યુઅલ કેર અને નિષ્ણાતો</span>
-              </>
-            )}
-          </h2>
-
-          <p className={styles.sectionSubtitle}>
-            {language === 'en'
-              ? 'Select an organ system to inspect live clinical biomarker meters, certified specialist doctors, and 30-min doorstep diagnostic tests.'
-              : language === 'hi'
-                ? 'शरीर के प्रमुख अंगों के अनुसार लाइव बायोमार्कर, सत्यापित डॉक्टर और 30 मिनट में घर बैठे लैब टेस्ट देखें।'
-                : 'તમારા લક્ષણ અનુસાર અંગ પસંદ કરો અને લાઇવ બાયોમાર્કર મીટર્સ, વેરિફાઇડ ડૉક્ટર્સ અને 30-મિનિટ લેબ સેમ્પલ કલેક્શનની વિગતો જુઓ.'}
-          </p>
+                  ? 'शरीर के प्रमुख अंगों के अनुसार लाइव बायोमार्कर, सत्यापित डॉक्टर और 30 मिनट में घर बैठे लैब टेस्ट देखें।'
+                  : 'તમારા લક્ષણ અનુસાર અંગ પસંદ કરો અને લાઇવ બાયોમાર્કર મીટર્સ, વેરિફાઇડ ડૉક્ટર્સ અને 30-મિનિટ લેબ સેમ્પલ કલેક્શનની વિગતો જુઓ.'}
+            </p>
+          </ScrollReveal>
 
           {/* System Tabs Selector */}
-          <div className={styles.systemTabsRow} role="tablist">
-            {(Object.keys(systemsData) as SystemId[]).map((sysId) => {
-              const item = systemsData[sysId];
-              const isActive = activeSystem === sysId;
-              return (
-                <button
-                  key={sysId}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`${styles.systemTabBtn} ${isActive ? styles.activeTab : ''}`}
-                  onClick={() => setActiveSystem(sysId)}
-                >
-                  {renderSystemIcon(sysId, 17)}
-                  <span>
-                    {language === 'en'
-                      ? item.tabLabel
-                      : language === 'hi'
-                        ? item.tabLabelHi
-                        : item.tabLabelGu}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+          <ScrollReveal variant="up" delayMs={480}>
+            <div className={styles.systemTabsRow} role="tablist">
+              {(Object.keys(systemsData) as SystemId[]).map((sysId) => {
+                const item = systemsData[sysId];
+                const isActive = activeSystem === sysId;
+                return (
+                  <button
+                    key={sysId}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`${styles.systemTabBtn} ${isActive ? styles.activeTab : ''}`}
+                    onClick={() => setActiveSystem(sysId)}
+                  >
+                    <span>
+                      {language === 'en'
+                        ? item.tabLabel
+                        : language === 'hi'
+                          ? item.tabLabelHi
+                          : item.tabLabelGu}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </ScrollReveal>
         </div>
 
-        {/* 3D Hologram Deck Grid */}
-        <div className={styles.hologramDeckGrid}>
-          {/* Left Column: 3D Doctor Perspective Card */}
-          <div className={styles.doctor3dCardWrap}>
-            <div className={styles.doctor3dCard}>
+        {/* Stacked Clean Diagnostic Cards */}
+        <div
+          ref={deckRef}
+          className={`${styles.stackedDeck} ${isVisible ? styles.deckVisible : ''}`}
+        >
+          {/* Card 1: Horizontal Doctor Profile Card */}
+          <ScrollReveal key={`doc-${activeSystem}`} variant="up" delayMs={0}>
+          <div className={styles.doctorRowCard}>
+            <div className={styles.doctorAvatarWrap}>
+              <div className={styles.doctorAvatarRing} aria-hidden="true" />
               <div className={styles.doctorImageFrame}>
-                {/* 3D Scanning Line Animation */}
-                <div className={styles.laserScannerLine} aria-hidden="true" />
-
-                {/* Floating 3D Badges */}
-                <div className={styles.floatingTopBadge}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  </svg>
-                  <span>{cardExperience}</span>
-                </div>
-
-                <div className={styles.floatingBottomBadge}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  <span>
-                    {language === 'en'
-                      ? 'Slot in 15 Mins'
-                      : language === 'hi'
-                        ? '15 मिनट में स्લોट'
-                        : '15 મિનિટમાં સ્લોટ'}
-                  </span>
-                </div>
-
                 <Image
                   src={cardImage}
                   alt={cardDoctorName}
                   fill
                   className={styles.doctorPhoto}
-                  sizes="(max-width: 768px) 100vw, 420px"
+                  sizes="140px"
                   priority
                 />
               </div>
+            </div>
 
-              {/* Doctor Details */}
-              <div className={styles.doctorInfoBlock}>
-                <div className={styles.doctorName}>{cardDoctorName}</div>
-                <div className={styles.doctorSpecialty}>{cardDoctorTitle}</div>
-                <div className={styles.doctorHospitalMeta}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
-                    <path d="M3 21h18" />
-                    <path d="M5 21V7l8-4v18" />
-                    <path d="M19 21V11l-6-4" />
+            <div className={styles.doctorInfoBlock}>
+              <div className={styles.doctorName}>{cardDoctorName}</div>
+              <div className={styles.doctorSpecialty}>{cardDoctorTitle}</div>
+              <div className={styles.doctorHospitalMeta}>{cardHospital}</div>
 
-                  </svg>
-                  <span>{cardHospital}</span>
-                </div>
-
-                <button
-                  type="button"
-                  className={styles.bookSpecialistCta}
-                  onClick={() => onSelectDoctor?.(cardDoctorName)}
-                >
-                  <span>
-                    {language === 'en'
-                      ? `Book Priority Slot with ${cardFirstName}`
-                      : language === 'hi'
-                        ? `डॉक्टर के साथ तुरंत अपॉइंटमेंट लें`
-                        : `ડૉક્ટર સાથે તાત્કાલિક સ્લોટ બુક કરો`}
-                  </span>
-                  <span>→</span>
-                </button>
+              <div className={styles.doctorBadgesRow}>
+                <span className={styles.expBadgePill}>{cardExperience}</span>
+                <span className={styles.slotBadgePill}>
+                  {language === 'en'
+                    ? 'Slot in 15 Mins'
+                    : language === 'hi'
+                      ? '15 मिनट में स्लॉट'
+                      : '15 મિનિટમાં સ્લોટ'}
+                </span>
               </div>
             </div>
-          </div>
 
-          {/* Right Column: 3D Telemetry & Visual Biomarker Cockpit */}
+            <div className={styles.doctorActionCol}>
+              <div className={styles.ratingBadgePill}>
+                <span>{currentSystem.rating}</span>
+              </div>
+
+              <button
+                type="button"
+                className={styles.bookSpecialistCta}
+                onClick={() => onSelectDoctor?.(cardDoctorName)}
+              >
+                <span>
+                  {language === 'en'
+                    ? `Book Priority Slot with ${cardFirstName}`
+                    : language === 'hi'
+                      ? 'डॉक्टर के साथ तुरंत अपॉइंटमेंट लें'
+                      : 'ડૉક્ટર સાથે તાત્કાલિક સ્લોટ બુક કરો'}
+                </span>
+                <span className={styles.ctaArrow}>→</span>
+              </button>
+            </div>
+          </div>
+          </ScrollReveal>
+
+          {/* Card 2: Biomarker Telemetry & Info Panel */}
+          <ScrollReveal key={`telemetry-${activeSystem}`} variant="up" delayMs={180}>
           <div className={styles.telemetryCockpitCard}>
             <div className={styles.cockpitHeader}>
               <div className={styles.systemTitleGroup}>
                 <h3>
-                  <span>
-                    {language === 'en'
-                      ? `${currentSystem.tabLabel} Biomarker Telemetry`
-                      : language === 'hi'
-                        ? `${currentSystem.tabLabelHi} बायोमार्कर डेटा`
-                        : `${currentSystem.tabLabelGu} બાયોમાર્કર વિશ્લેષણ`}
-                  </span>
+                  {language === 'en'
+                    ? `${currentSystem.tabLabel} Biomarker Telemetry`
+                    : language === 'hi'
+                      ? `${currentSystem.tabLabelHi} बायोमार्कर डेटा`
+                      : `${currentSystem.tabLabelGu} બાયોમાર્કર વિશ્લેષણ`}
                 </h3>
                 <p>
                   {language === 'en'
@@ -460,11 +446,6 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
                       : 'NABL પ્રમાણિત લેબ સ્ટાન્ડર્ડ અનુસાર ક્લિનિકલ પરિણામો.'}
                 </p>
               </div>
-
-              <div className={styles.hologramStatusBadge}>
-                <span>●</span>
-                <span>{currentSystem.rating}</span>
-              </div>
             </div>
 
             {/* 3 Circular Animated SVG Biomarker Gauges */}
@@ -472,37 +453,48 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
               {currentSystem.gauges.map((gauge, idx) => {
                 const radius = 38;
                 const circumference = 2 * Math.PI * radius;
-                const strokeDash = (gauge.pct / 100) * circumference;
+                const targetOffset = circumference * (1 - gauge.pct / 100);
 
                 return (
-                  <div key={idx} className={styles.gaugeCard}>
+                  <ScrollReveal key={gauge.label} variant="up" delayMs={idx * 260}>
+                  <div
+                    className={styles.gaugeCard}
+                    style={
+                      {
+                        '--gauge-accent': gauge.color,
+                        height: '100%',
+                        animationDelay: `${idx * 260}ms`,
+                      } as React.CSSProperties
+                    }
+                  >
                     <div className={styles.gaugeSvgWrap}>
-                      <svg
-                        viewBox="0 0 95 95"
-                        style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}
-                      >
-                        {/* Background Track */}
+                      <svg viewBox="0 0 96 96" className={styles.gaugeSvg}>
                         <circle
-                          cx="47.5"
-                          cy="47.5"
+                          cx="48"
+                          cy="48"
                           r={radius}
                           fill="transparent"
-                          stroke="#e2e8f0"
-                          strokeWidth="8"
+                          stroke="#e6ebef"
+                          strokeWidth="7.5"
                         />
-                        {/* Active Progress */}
                         <circle
-                          cx="47.5"
-                          cy="47.5"
+                          cx="48"
+                          cy="48"
                           r={radius}
                           fill="transparent"
                           stroke={gauge.color}
-                          strokeWidth="8"
-                          strokeDasharray={`${strokeDash} ${circumference - strokeDash}`}
+                          strokeWidth="7.5"
+                          strokeDasharray={circumference}
+                          strokeDashoffset={isVisible ? targetOffset : circumference}
                           strokeLinecap="round"
-                          style={{
-                            transition: 'stroke-dasharray 1s ease',
-                          }}
+                          className={styles.gaugeProgressRing}
+                          style={
+                            {
+                              '--ring-circumference': `${circumference}`,
+                              '--ring-offset': `${targetOffset}`,
+                              animationDelay: `${140 + idx * 120}ms`,
+                            } as React.CSSProperties
+                          }
                         />
                       </svg>
                       <div className={styles.gaugeCenterValue}>{gauge.value}</div>
@@ -515,74 +507,64 @@ export const SymptomVisualizer3D: React.FC<SymptomVisualizer3DProps> = ({
                           ? gauge.labelHi
                           : gauge.labelGu}
                     </div>
-                    <div className={styles.gaugeStatus}>
-                      {gauge.status}
-                    </div>
+                    <div className={styles.gaugeStatus}>{gauge.status}</div>
                   </div>
+                  </ScrollReveal>
                 );
               })}
             </div>
 
-            {/* Symptoms & Doorstep Diagnostic Tests */}
+            {/* Symptoms & Doorstep Diagnostic Tests — one by one */}
             <div className={styles.symptomChecksGrid}>
-              {/* Box 1: Symptoms Covered */}
-              <div className={styles.symptomBlock}>
+              {/* Box 1: Common Symptoms Treated */}
+              <ScrollReveal variant="up" delayMs={0}>
+              <div className={styles.symptomBlock} style={{ height: '100%' }}>
                 <div className={styles.symptomBlockTitle}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-green)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                  </svg>
-                  <span>
-                    {language === 'en'
-                      ? 'Common Symptoms Treated'
-                      : language === 'hi'
-                        ? 'प्रमुख लक्षण जिनका इलाज होता है'
-                        : 'તપાસવામાં આવતા મુખ્ય લક્ષણો'}
-                  </span>
+                  {language === 'en'
+                    ? 'Common Symptoms Treated'
+                    : language === 'hi'
+                      ? 'प्रमुख लक्षण जिनका इलाज होता है'
+                      : 'તપાસવામાં આવતા મુખ્ય લક્ષણો'}
                 </div>
                 <div className={styles.symptomTagsList}>
                   {currentSystem.symptoms.map((sym, sIdx) => (
-                    <span key={sIdx} className={styles.symptomTagItem}>
+                    <span
+                      key={sym}
+                      className={styles.symptomTagItem}
+                      style={{ animationDelay: `${220 + sIdx * 60}ms` }}
+                    >
                       ✓ {sym}
                     </span>
                   ))}
                 </div>
               </div>
+              </ScrollReveal>
 
-              {/* Box 2: Doorstep Test Availability */}
-              <div className={styles.doorstepDiagnosticCallout}>
-                <div>
-                  <div className={styles.doorstepTitle}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M9 3h6" />
-                      <path d="M10 3v6l-4 9a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-9V3" />
-                    </svg>
-                    <span>
-                      {language === 'en'
-                        ? 'Doorstep Lab Test Available'
-                        : language === 'hi'
-                          ? 'घर बैठे लैब टेस्ट उपलब्ध'
-                          : 'ઘરબેઠા લેબ ટેસ્ટ ઉપલબ્ધ'}
-                    </span>
-                  </div>
-                  <div className={styles.doorstepDesc}>
-                    {language === 'en'
-                      ? currentSystem.doorstepTest
-                      : language === 'hi'
-                        ? currentSystem.doorstepTestHi
-                        : currentSystem.doorstepTestGu}
-                  </div>
+              {/* Box 2: Doorstep Lab Test Available */}
+              <ScrollReveal variant="up" delayMs={280}>
+              <div className={styles.doorstepDiagnosticCallout} style={{ height: '100%' }}>
+                <div className={styles.doorstepTitle}>
+                  {language === 'en'
+                    ? 'Doorstep Lab Test Available'
+                    : language === 'hi'
+                      ? 'घर बैठे लैब टेस्ट उपलब्ध'
+                      : 'ઘરબેઠા લેબ ટેસ્ટ ઉપલબ્ધ'}
                 </div>
-
-                <div className={styles.doorstepPickupPill} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  <span>30 Mins Pickup Guaranteed</span>
+                <div className={styles.doorstepDesc}>
+                  {language === 'en'
+                    ? currentSystem.doorstepTest
+                    : language === 'hi'
+                      ? currentSystem.doorstepTestHi
+                      : currentSystem.doorstepTestGu}
+                </div>
+                <div className={styles.doorstepPickupLink}>
+                  30 Mins Pickup Guaranteed
                 </div>
               </div>
+              </ScrollReveal>
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

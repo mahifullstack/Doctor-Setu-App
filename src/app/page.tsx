@@ -23,7 +23,14 @@ async function HomeContent() {
 
 export default function HomePage() {
   return (
-    <Suspense fallback={<div style={{ padding: '4rem 1.5rem', textAlign: 'center', color: '#506658' }}>Loading Doctor Setu...</div>}>
+    <Suspense
+      fallback={
+        <main id="main-content" tabIndex={-1} className="page-loading" aria-busy="true">
+          <span className="page-loading-spinner" aria-hidden="true" />
+          <span>Loading Doctor Setu...</span>
+        </main>
+      }
+    >
       <HomeContent />
     </Suspense>
   );

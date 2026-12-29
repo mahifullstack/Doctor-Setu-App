@@ -11,6 +11,7 @@ import type {
 } from '@/lib/home-data';
 import { HeroSection } from './HeroSection';
 import { FeaturesMarquee } from './FeaturesMarquee/FeaturesMarquee';
+import { BrowseSpecialties } from './BrowseSpecialties/BrowseSpecialties';
 import { CategoryDoctors } from './CategoryDoctors/CategoryDoctors';
 import { CategoryLabs } from './CategoryLabs/CategoryLabs';
 import { HealthAnalyticsSection } from './HealthAnalyticsSection';
@@ -21,6 +22,7 @@ import { EmergencyCtaSection } from './EmergencyCtaSection';
 import { BookingModal } from '../components/BookingModal/BookingModal';
 import { LabBookingModal } from '../components/LabBookingModal/LabBookingModal';
 import { AdSection } from './AdSection';
+import { ScrollReveal } from './ScrollReveal/ScrollReveal';
 
 interface HomeViewProps {
   initialDoctors: Doctor[];
@@ -106,6 +108,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 2. Platform features */}
       <FeaturesMarquee />
 
+      {/* Browse by Specialties */}
+      <BrowseSpecialties specialities={specialities} />
+
       {/* 3. Dedicated Verified Doctors Section */}
       <CategoryDoctors
         specialities={specialities}
@@ -129,7 +134,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
       />
 
       {/* 5. 3-Step Simple Process (Easy to understand right after Doctors & Labs) */}
-      <HowItWorksSection />
+      <ScrollReveal variant="up">
+        <HowItWorksSection />
+      </ScrollReveal>
 
       {/* 6. Real-Time Graphical Analytics & Health Telemetry Charts */}
       <HealthAnalyticsSection
@@ -183,16 +190,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="container">
             {testimonials.length > 0 && (
               <div style={{ marginBottom: faqs.length > 0 ? '3rem' : 0 }}>
-                <h2
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '1.8rem',
-                    marginBottom: '1.25rem',
-                    textAlign: 'center',
-                  }}
-                >
-                  Trusted by Patients
-                </h2>
+                <ScrollReveal variant="up">
+                  <h2
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '1.8rem',
+                      marginBottom: '1.25rem',
+                      textAlign: 'center',
+                    }}
+                  >
+                    Trusted by Patients
+                  </h2>
+                </ScrollReveal>
                 <div
                   style={{
                     display: 'grid',
@@ -200,26 +209,28 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     gap: '1.25rem',
                   }}
                 >
-                  {testimonials.map((item) => (
-                    <div
-                      key={item.id}
-                      style={{
-                        background: 'var(--bg-surface)',
-                        border: '1px solid var(--border-light)',
-                        borderRadius: 'var(--radius-card)',
-                        padding: '1.35rem',
-                        boxShadow: 'var(--shadow-sm)',
-                      }}
-                    >
-                      <div style={{ color: 'var(--accent-amber)', marginBottom: '0.5rem' }}>
-                        {'★'.repeat(item.rating)}
+                  {testimonials.map((item, idx) => (
+                    <ScrollReveal key={item.id} variant="up" delayMs={idx * 75}>
+                      <div
+                        style={{
+                          background: 'var(--bg-surface)',
+                          border: '1px solid var(--border-light)',
+                          borderRadius: 'var(--radius-card)',
+                          padding: '1.35rem',
+                          boxShadow: 'var(--shadow-sm)',
+                          height: '100%',
+                        }}
+                      >
+                        <div style={{ color: 'var(--accent-amber)', marginBottom: '0.5rem' }}>
+                          {'★'.repeat(item.rating)}
+                        </div>
+                        <p style={{ color: 'var(--text-main)', fontSize: '0.94rem', marginBottom: '0.75rem' }}>
+                          “{item.quote}”
+                        </p>
+                        <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>{item.name}</div>
+                        <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{item.role}</div>
                       </div>
-                      <p style={{ color: 'var(--text-main)', fontSize: '0.94rem', marginBottom: '0.75rem' }}>
-                        “{item.quote}”
-                      </p>
-                      <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>{item.name}</div>
-                      <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{item.role}</div>
-                    </div>
+                    </ScrollReveal>
                   ))}
                 </div>
               </div>
@@ -227,16 +238,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
             {faqs.length > 0 && (
               <div>
-                <h2
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '1.8rem',
-                    marginBottom: '1.25rem',
-                    textAlign: 'center',
-                  }}
-                >
-                  Frequently Asked Questions
-                </h2>
+                <ScrollReveal variant="up">
+                  <h2
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: '1.8rem',
+                      marginBottom: '1.25rem',
+                      textAlign: 'center',
+                    }}
+                  >
+                    Frequently Asked Questions
+                  </h2>
+                </ScrollReveal>
                 <div
                   style={{
                     maxWidth: '820px',
@@ -246,23 +259,24 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     gap: '0.85rem',
                   }}
                 >
-                  {faqs.map((faq) => (
-                    <details
-                      key={faq.id}
-                      style={{
-                        background: 'var(--bg-surface)',
-                        border: '1px solid var(--border-light)',
-                        borderRadius: 'var(--radius-md)',
-                        padding: '1rem 1.25rem',
-                      }}
-                    >
-                      <summary style={{ fontWeight: 700, cursor: 'pointer', color: 'var(--text-main)' }}>
-                        {faq.question}
-                      </summary>
-                      <p style={{ marginTop: '0.6rem', color: 'var(--text-muted)', fontSize: '0.92rem' }}>
-                        {faq.answer}
-                      </p>
-                    </details>
+                  {faqs.map((faq, idx) => (
+                    <ScrollReveal key={faq.id} variant="up" delayMs={idx * 60}>
+                      <details
+                        style={{
+                          background: 'var(--bg-surface)',
+                          border: '1px solid var(--border-light)',
+                          borderRadius: 'var(--radius-md)',
+                          padding: '1rem 1.25rem',
+                        }}
+                      >
+                        <summary style={{ fontWeight: 700, cursor: 'pointer', color: 'var(--text-main)' }}>
+                          {faq.question}
+                        </summary>
+                        <p style={{ marginTop: '0.6rem', color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+                          {faq.answer}
+                        </p>
+                      </details>
+                    </ScrollReveal>
                   ))}
                 </div>
               </div>

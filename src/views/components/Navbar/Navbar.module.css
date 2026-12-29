@@ -1,35 +1,52 @@
 .headerWrapper {
   position: sticky;
-  top: 14px;
+  top: 6px;
   left: 0;
   width: 100%;
   z-index: 1000;
   padding: 0 1.25rem;
   pointer-events: none;
+  animation: navSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes navSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .pillNav {
   pointer-events: auto;
   max-width: 1240px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(16, 185, 129, 0.18);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  padding: 0.55rem 0.85rem 0.55rem 1.35rem;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  padding: 0.52rem 0.7rem 0.52rem 1.35rem;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  transition: all var(--transition-normal);
+  gap: clamp(0.6rem, 1.25vw, 1.25rem);
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
 }
 
 .pillNav.scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 12px 35px rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.28);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.54) 100%);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border-color: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 14px 36px rgba(22, 41, 30, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(59, 130, 86, 0.08);
 }
 
 /* Brand Logo */
@@ -85,34 +102,43 @@
   font-weight: 600;
   color: var(--text-muted);
   position: relative;
-  padding: 0.35rem 0;
+  padding: 0.45rem 0.78rem;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
   cursor: pointer;
-  background: none;
+  background: transparent;
   border: none;
-  transition: color var(--transition-fast);
+  transition: color 0.24s ease, background-color 0.24s ease, transform 0.24s ease;
 }
 
-.navLinkItem:hover,
+.navLinkItem:hover {
+  color: var(--primary-green-dark);
+  background: var(--primary-green-light);
+  transform: translateY(-1px);
+}
+
 .navLinkItem.active {
   color: var(--primary-green-dark);
+  background: var(--primary-green-light);
+  font-weight: 700;
 }
 
 .navLinkItem::after {
   content: '';
   position: absolute;
-  bottom: -2px;
-  left: 0;
+  bottom: 4px;
+  left: 50%;
   width: 0;
   height: 2px;
   background: var(--primary-green);
   border-radius: 2px;
-  transition: width var(--transition-fast);
+  transform: translateX(-50%);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .navLinkItem:hover::after,
 .navLinkItem.active::after {
-  width: 100%;
+  width: calc(100% - 1.56rem);
 }
 
 /* Right Nav Controls */
@@ -208,6 +234,18 @@
 
   .navLinksList.open {
     display: flex;
+    animation: mobileMenuDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes mobileMenuDrop {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
   }
 
   .mobileToggleBtn {
@@ -269,33 +307,51 @@
   display: none;
 }
 
-.pillNav {
-  background: var(--bg-surface);
-  border-color: var(--border-subtle);
-  border-radius: var(--radius-card-lg);
-  gap: clamp(0.6rem, 1.25vw, 1.25rem);
-  box-shadow: var(--shadow-sm);
-}
-
-.pillNav.scrolled {
-  box-shadow: var(--shadow-md);
-}
-
-.navCtaBtn,
-.navCtaBtn:hover {
+.navCtaBtn {
   background: var(--primary-hover);
-  border-radius: var(--radius-sm);
-  box-shadow: none;
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 6px 18px rgba(59, 130, 86, 0.22);
+  transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.navCtaBtn > span:last-child {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navCtaBtn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 26px rgba(36, 84, 55, 0.3);
+}
+
+.navCtaBtn:hover > span:last-child {
+  transform: translateX(4px);
 }
 
 .langToggleBtn,
 .mobileToggleBtn,
 .loginBtn {
   min-height: var(--control-height);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.langToggleBtn:hover {
+  background: var(--primary-green-tint);
+  border-color: var(--primary-green);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(59, 130, 86, 0.14);
 }
 
 .mobileToggleBtn {
   min-width: var(--control-height);
+}
+
+.mobileToggleBtn:hover {
+  background: var(--primary-green-light);
+  border-radius: var(--radius-sm);
+  color: var(--primary-green-dark);
 }
 
 @media (max-width: 1180px) {
@@ -317,6 +373,18 @@
 
   .navLinksList.open {
     display: flex;
+    animation: mobileMenuDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes mobileMenuDrop {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -10px, 0) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
   }
 
   .mobileToggleBtn,

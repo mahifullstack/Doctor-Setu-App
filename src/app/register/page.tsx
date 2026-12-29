@@ -3,11 +3,10 @@
 import { FormEvent, Suspense, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import styles from '@/views/auth/Auth.module.css';
 
 function PatientRegisterForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTarget = searchParams.get('redirect');
   const [name, setName] = useState('');
@@ -41,8 +40,11 @@ function PatientRegisterForm() {
         return;
       }
 
-      router.push(redirectTarget || '/patient');
-      router.refresh();
+      const nextPath =
+        redirectTarget && redirectTarget.startsWith('/') && !redirectTarget.startsWith('//')
+          ? redirectTarget
+          : '/patient';
+      window.location.assign(nextPath);
     } catch {
       setError('Network error. Please try again.');
       setLoading(false);

@@ -49,6 +49,13 @@
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.feature:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-green);
+  box-shadow: 0 8px 18px rgba(59, 130, 86, 0.12);
 }
 
 .featureIcon {
@@ -74,10 +81,13 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
 }
 
 .motionButton:hover {
   background: var(--primary-light);
+  border-color: var(--primary-green);
+  transform: scale(1.05);
 }
 
 @keyframes slide {

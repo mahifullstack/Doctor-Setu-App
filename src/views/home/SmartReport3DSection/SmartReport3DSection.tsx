@@ -1,21 +1,45 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/context/LanguageContext';
+import { ScrollReveal } from '@/views/home/ScrollReveal/ScrollReveal';
 import styles from './SmartReport3DSection.module.css';
 
 export const SmartReport3DSection: React.FC = () => {
   const { language } = useLanguage();
+  const [isVisible, setIsVisible] = useState(false);
+  const dashboardRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const node = dashboardRef.current;
+    if (!node) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      const rafId = requestAnimationFrame(() => setIsVisible(true));
+      return () => cancelAnimationFrame(rafId);
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   const biomarkerMetrics = [
     {
       title: 'Blood Sugar (HbA1c)',
       titleHi: 'रक्त शर्करा (HbA1c)',
       titleGu: 'બ્લડ સુગર (HbA1c)',
-      value: '5.4%',
+      value: '5.4',
+      unit: '%',
       pct: 54,
-      color: '#10b981',
+      color: '#22d38a',
       status: 'Normal / Controlled',
       statusHi: 'सामान्य / नियंत्रित',
       statusGu: 'સામાન્ય / નિયંત્રિત',
@@ -24,9 +48,10 @@ export const SmartReport3DSection: React.FC = () => {
       title: 'Total Cholesterol',
       titleHi: 'कोलेस्ट्रॉल स्तर',
       titleGu: 'કુલ કોલેસ્ટ્રોલ',
-      value: '168 mg/dL',
+      value: '168',
+      unit: 'mg/dL',
       pct: 68,
-      color: '#0ea5e9',
+      color: '#38bdf8',
       status: 'Optimal Lipid Level',
       statusHi: 'उत्तम लिपिड स्तर',
       statusGu: 'યોગ્ય લિપિડ લેવલ',
@@ -35,9 +60,10 @@ export const SmartReport3DSection: React.FC = () => {
       title: 'Vitamin D3',
       titleHi: 'विटामिन डी3',
       titleGu: 'વિટામિન ડી3',
-      value: '46 ng/mL',
+      value: '46',
+      unit: 'ng/mL',
       pct: 76,
-      color: '#f59e0b',
+      color: '#fbbf24',
       status: 'Adequate Reserve',
       statusHi: 'पर्याप्त स्तर',
       statusGu: 'પર્યાપ્ત પ્રમાણ',
@@ -46,12 +72,61 @@ export const SmartReport3DSection: React.FC = () => {
       title: 'Hemoglobin (CBC)',
       titleHi: 'हीमोग्लोबिन (CBC)',
       titleGu: 'હિમોગ્લોબિન (CBC)',
-      value: '14.2 g/dL',
+      value: '14.2',
+      unit: 'g/dL',
       pct: 85,
-      color: '#f43f5e',
+      color: '#a78bfa',
       status: 'Healthy Red Count',
       statusHi: 'स्वस्थ रक्त कोशिकाएं',
       statusGu: 'સ્વસ્થ કાઉન્ટ',
+    },
+  ];
+
+  const diagnosticSteps = [
+    {
+      num: 1,
+      heading:
+        language === 'en'
+          ? '30-Min Doorstep Pickup'
+          : language === 'hi'
+          ? '30 मिनट में घर पर पिकअप'
+          : '30 મિનિટમાં ઘરબેઠા સેમ્પલ',
+      desc:
+        language === 'en'
+          ? 'Certified NABL phlebotomist collects blood samples safely at home.'
+          : language === 'hi'
+          ? 'प्रमाणित फ्लेबोटोमिस्ट घर आकर सुरक्षित नमूना एकत्र करते हैं।'
+          : 'ટ્રેઇન્ડ ટેકનિશિયન તમારા ઘરે આવીને સેમ્પલ કલેક્ટ કરે છે.',
+    },
+    {
+      num: 2,
+      heading:
+        language === 'en'
+          ? 'Automated Lab Analysis'
+          : language === 'hi'
+          ? 'पूर्ण स्वचालित लैब विश्लेषण'
+          : 'ઓટોમેટેડ ટેસ્ટિંગ એનાલિસિસ',
+      desc:
+        language === 'en'
+          ? 'Processed on high-throughput robotic analyzers with double-verification.'
+          : language === 'hi'
+          ? 'रोबोटिक मशीनों द्वारा डबल-वेरिफिकेशन के साथ सटीक परीक्षण।'
+          : 'અદ્યતન રોબોટિક મશીનો દ્વારા ચોક્કસ લેબ વિશ્લેષણ.',
+    },
+    {
+      num: 3,
+      heading:
+        language === 'en'
+          ? 'WhatsApp PDF in 4 Hours'
+          : language === 'hi'
+          ? '4 घंटे में व्हाट्सएप रिपोर्ट'
+          : '4 કલાકમાં WhatsApp રિપોર્ટ',
+      desc:
+        language === 'en'
+          ? 'Digital smart PDF delivered to WhatsApp with doctor explanation notes.'
+          : language === 'hi'
+          ? 'डॉक्टर के सुझावों के साथ सीधे आपके फोन पर डिजिटल रिपोर्ट।'
+          : 'ડૉક્ટર અભિપ્રાય અને QR વેરિફિકેશન સાથે સીધો રિપોર્ટ.',
     },
   ];
 
@@ -61,7 +136,7 @@ export const SmartReport3DSection: React.FC = () => {
 
       <div className="container">
         {/* Section Header */}
-        <div className={styles.sectionHeader}>
+        <ScrollReveal variant="up" className={styles.sectionHeader}>
           <div className={styles.sectionBadge}>
             <span>
               {language === 'en'
@@ -95,12 +170,12 @@ export const SmartReport3DSection: React.FC = () => {
               ? 'लैब रिपोर्ट के लिए दिनों का इंतजार खत्म। सीधे अपने व्हाट्सएप पर डॉक्टर परामर्श नोट और QR सत्यापन के साथ प्रमाणित रिपोर्ट पाएं।'
               : 'રિપોર્ટ માટે દિવસો સુધી રાહ જોવાની જરૂર નથી. ડૉક્ટર નોટ્સ અને QR પ્રમાણપત્ર સાથે સીધો પીડીએફ રિપોર્ટ તમારા WhatsApp પર મેળવો.'}
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* 3D Isometric Showcase Grid */}
         <div className={styles.smart3dGrid}>
           {/* Left: 3D Smartphone Device Mockup with Real Photo */}
-          <div className={styles.phone3dStage}>
+          <ScrollReveal variant="left" className={styles.phone3dStage}>
             <div className={styles.phoneDeviceFrame}>
               {/* Phone Status Bar */}
               <div className={styles.phoneStatusBar}>
@@ -149,10 +224,14 @@ export const SmartReport3DSection: React.FC = () => {
                 <div className={styles.qrStampWrap}>QR VERIFIED</div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
-          {/* Right: Interactive 3D Biomarker Dashboard */}
-          <div className={styles.biomarkerDashboard}>
+          {/* Right: Interactive 2x2 Circular Biomarker Gauges + Vertical 3-Step Flow */}
+          <ScrollReveal variant="right" delayMs={110}>
+          <div
+            ref={dashboardRef}
+            className={`${styles.biomarkerDashboard} ${isVisible ? styles.dashboardVisible : ''}`}
+          >
             <div className={styles.dashboardHeader}>
               <div className={styles.dashTitleWrap}>
                 <h3>
@@ -171,142 +250,136 @@ export const SmartReport3DSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className={styles.turnaroundBadge} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.38rem' }}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10" />
-                  <polyline points="12 6 12 12 16 14" />
-                </svg>
-                <span>4-Hour Turnaround</span>
+              <div className={styles.turnaroundBadge}>
+                {language === 'en'
+                  ? '4-Hour Turnaround'
+                  : language === 'hi'
+                  ? '4 घंटे में रिपोर्ट'
+                  : '4 કલાકમાં રિપોર્ટ'}
               </div>
             </div>
 
-            {/* 4 Circular Animated SVG Gauges */}
-            <div className={styles.biomarkerGaugesGrid}>
-              {biomarkerMetrics.map((gauge, idx) => {
-                const radius = 35;
-                const circumference = 2 * Math.PI * radius;
-                const strokeDash = (gauge.pct / 100) * circumference;
+            <div className={styles.sampleLabel}>
+              {language === 'en'
+                ? 'Sample report values'
+                : language === 'hi'
+                ? 'सैंपल रिपोर्ट मान'
+                : 'સેમ્પલ રિપોર્ટ મૂલ્યો'}
+            </div>
 
-                return (
-                  <div key={idx} className={styles.gaugeBlock}>
-                    <div className={styles.gaugeSvgContainer}>
-                      <svg
-                        viewBox="0 0 84 84"
-                        style={{ width: '100%', height: '100%', transform: 'rotate(-90deg)' }}
-                      >
+            {/* 2x2 Large Circular Animated SVG Gauges */}
+            <div className={styles.biomarkerGaugesFrame}>
+              <div className={styles.biomarkerGaugesGrid}>
+                {biomarkerMetrics.map((gauge, idx) => {
+                  const radius = 92;
+                  const circumference = 2 * Math.PI * radius;
+                  const targetOffset = circumference * (1 - gauge.pct / 100);
+
+                  return (
+                    <div
+                      key={gauge.title}
+                      className={styles.gaugeRingItem}
+                      style={
+                        {
+                          '--ring-color': gauge.color,
+                          animationDelay: `${idx * 90}ms`,
+                        } as React.CSSProperties
+                      }
+                    >
+                      <div className={styles.gaugeRingGlow} aria-hidden="true" />
+                      <svg viewBox="0 0 200 200" className={styles.gaugeRingSvg}>
                         <circle
-                          cx="42"
-                          cy="42"
+                          cx="100"
+                          cy="100"
                           r={radius}
                           fill="transparent"
-                          stroke="rgba(255, 255, 255, 0.08)"
-                          strokeWidth="5.5"
+                          stroke="#202c3f"
+                          strokeWidth="6.5"
                         />
                         <circle
-                          cx="42"
-                          cy="42"
+                          cx="100"
+                          cy="100"
                           r={radius}
                           fill="transparent"
                           stroke={gauge.color}
-                          strokeWidth="5.5"
-                          strokeDasharray={`${strokeDash} ${circumference - strokeDash}`}
+                          strokeWidth="6.5"
+                          strokeDasharray={circumference}
+                          strokeDashoffset={isVisible ? targetOffset : circumference}
                           strokeLinecap="round"
-                          style={{
-                            transition: 'stroke-dasharray 1s ease',
-                          }}
+                          className={styles.gaugeProgressArc}
+                          style={
+                            {
+                              '--arc-circumference': `${circumference}`,
+                              '--arc-offset': `${targetOffset}`,
+                              animationDelay: `${140 + idx * 120}ms`,
+                            } as React.CSSProperties
+                          }
                         />
                       </svg>
-                      <div className={styles.gaugeValueText}>{gauge.value}</div>
-                    </div>
 
-                    <div className={styles.gaugeTitleText}>
-                      {language === 'en'
-                        ? gauge.title
-                        : language === 'hi'
-                        ? gauge.titleHi
-                        : gauge.titleGu}
-                    </div>
+                      <div className={styles.gaugeRingContent}>
+                        <span className={styles.gaugeTitleText}>
+                          {language === 'en'
+                            ? gauge.title
+                            : language === 'hi'
+                            ? gauge.titleHi
+                            : gauge.titleGu}
+                        </span>
 
-                    <div className={styles.gaugeStatusPill} style={{ color: gauge.color }}>
-                      {language === 'en'
-                        ? gauge.status
-                        : language === 'hi'
-                        ? gauge.statusHi
-                        : gauge.statusGu}
+                        <span className={styles.gaugeValueRow}>
+                          <span className={styles.gaugeValueNum}>{gauge.value}</span>
+                          <span className={styles.gaugeValueUnit}>{gauge.unit}</span>
+                        </span>
+
+                        <span
+                          className={styles.gaugeStatusPill}
+                          style={{
+                            color: gauge.color,
+                            borderColor: `${gauge.color}99`,
+                          }}
+                        >
+                          {language === 'en'
+                            ? gauge.status
+                            : language === 'hi'
+                            ? gauge.statusHi
+                            : gauge.statusGu}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Vertical 3-Step Doorstep Timeline */}
+            <div className={styles.timelineSection}>
+              <div className={styles.timelineTitle}>
+                {language === 'en'
+                  ? 'SEAMLESS 3-STEP DIAGNOSTIC FLOW'
+                  : language === 'hi'
+                  ? 'सरल 3-चरणीय डायग्नोस्टिक प्रक्रिया'
+                  : 'સરળ 3-સ્ટેપ લેબ ટેસ્ટિંગ પ્રક્રિયા'}
+              </div>
+
+              <div className={styles.timelineVerticalList}>
+                <div className={styles.timelineConnectorLine} aria-hidden="true" />
+                {diagnosticSteps.map((step, idx) => (
+                  <div
+                    key={step.num}
+                    className={styles.timelineStepRow}
+                    style={{ animationDelay: `${260 + idx * 110}ms` }}
+                  >
+                    <div className={styles.stepNumberBadge}>{step.num}</div>
+                    <div className={styles.stepTextCol}>
+                      <div className={styles.stepHeading}>{step.heading}</div>
+                      <div className={styles.stepDescription}>{step.desc}</div>
                     </div>
                   </div>
-                );
-              })}
-            </div>
-
-            {/* 3-Step Doorstep Timeline */}
-            <div className={styles.timelineTitle}>
-              {language === 'en'
-                ? 'Seamless 3-Step Diagnostic Flow'
-                : language === 'hi'
-                ? 'सरल 3-चरणीय डायग्नोस्टिक प्रक्रिया'
-                : 'સરળ 3-સ્ટેપ લેબ ટેસ્ટિંગ પ્રક્રિયા'}
-            </div>
-
-            <div className={styles.timelineRow}>
-              {/* Step 1 */}
-              <div className={styles.timelineStepCard}>
-                <div className={styles.stepNumberBadge}>1</div>
-                <div className={styles.stepHeading}>
-                  {language === 'en'
-                    ? '30-Min Doorstep Pickup'
-                    : language === 'hi'
-                    ? '30 मिनट में घर पर पिकअप'
-                    : '30 મિનિટમાં ઘરબેઠા સેમ્પલ'}
-                </div>
-                <div className={styles.stepDescription}>
-                  {language === 'en'
-                    ? 'Certified NABL phlebotomist collects blood samples safely at home.'
-                    : language === 'hi'
-                    ? 'प्रमाणित फ्लेबोटोमिस्ट घर आकर सुरक्षित नमूना एकत्र करते हैं।'
-                    : 'ટ્રેઇન્ડ ટેકનિશિયન તમારા ઘરે આવીને સેમ્પલ કલેક્ટ કરે છે.'}
-                </div>
-              </div>
-
-              {/* Step 2 */}
-              <div className={styles.timelineStepCard}>
-                <div className={styles.stepNumberBadge}>2</div>
-                <div className={styles.stepHeading}>
-                  {language === 'en'
-                    ? 'Automated Lab Analysis'
-                    : language === 'hi'
-                    ? 'पूर्ण स्वचालित लैब विश्लेषण'
-                    : 'ઓટોમેટેડ ટેસ્ટિંગ એનાલિસિસ'}
-                </div>
-                <div className={styles.stepDescription}>
-                  {language === 'en'
-                    ? 'Processed on high-throughput robotic analyzers with double-verification.'
-                    : language === 'hi'
-                    ? 'रोबोटिक मशीनों द्वारा डबल-वेरिफिकेशन के साथ सटीक परीक्षण।'
-                    : 'અદ્યતન રોબોટિક મશીનો દ્વારા ચોક્કસ લેબ વિશ્લેષણ.'}
-                </div>
-              </div>
-
-              {/* Step 3 */}
-              <div className={styles.timelineStepCard}>
-                <div className={styles.stepNumberBadge}>3</div>
-                <div className={styles.stepHeading}>
-                  {language === 'en'
-                    ? 'WhatsApp PDF in 4 Hours'
-                    : language === 'hi'
-                    ? '4 घंटे में व्हाट्सएप रिपोर्ट'
-                    : '4 કલાકમાં WhatsApp રિપોર્ટ'}
-                </div>
-                <div className={styles.stepDescription}>
-                  {language === 'en'
-                    ? 'Digital smart PDF delivered to WhatsApp with doctor explanation notes.'
-                    : language === 'hi'
-                    ? 'डॉक्टर के सुझावों के साथ सीधे आपके फोन पर डिजिटल रिपोर्ट।'
-                    : 'ડૉક્ટર અભિપ્રાય અને QR વેરિફિકેશન સાથે સીધો રિપોર્ટ.'}
-                </div>
+                ))}
               </div>
             </div>
           </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@
 import React from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { translations } from '@/models/language';
+import { ScrollReveal } from '@/views/home/ScrollReveal/ScrollReveal';
 import styles from './EmergencyCtaSection.module.css';
 
 interface EmergencyCtaSectionProps {
@@ -22,7 +23,7 @@ export const EmergencyCtaSection: React.FC<EmergencyCtaSectionProps> = ({
       <div className="container">
         <div className={styles.bannerCard}>
           {/* Left Side: 24/7 Hotline & Emergency Doctor Triage */}
-          <div className={styles.leftContent}>
+          <ScrollReveal variant="left" className={styles.leftContent}>
             <div className={styles.liveBadge}>
               <span className={styles.livePulseDot} />
               <span>{t.badge}</span>
@@ -81,10 +82,10 @@ export const EmergencyCtaSection: React.FC<EmergencyCtaSectionProps> = ({
                 <span>{t.ambulanceAssistTag}</span>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Side: Doorstep Lab Sample Pickup Card */}
-          <div className={styles.rightCardWrap}>
+          <ScrollReveal variant="right" delayMs={120} className={styles.rightCardWrap}>
             <div className={styles.labServiceCard}>
               <div className={styles.cardTopRow}>
                 <div className={styles.labBadgeIcon} aria-hidden="true">
@@ -150,7 +151,7 @@ export const EmergencyCtaSection: React.FC<EmergencyCtaSectionProps> = ({
                 <span>→</span>
               </button>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
